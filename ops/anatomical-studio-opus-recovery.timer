@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for eligible Opus recovery every two minutes
+
+[Timer]
+OnActiveSec=5s
+OnUnitActiveSec=2min
+AccuracySec=5s
+Unit=anatomical-studio-opus-recovery.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Check verified Anatomical Studio Opus quota holds
+ConditionPathExists=!/home/alex/Projects/anatomical-studio/runs/return/STOP
+ConditionPathExists=!/home/alex/Projects/anatomical-studio/runs/return/RECOVERY-OFF
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/alex/Projects/anatomical-studio
+ExecStart=/usr/bin/python3 -I /home/alex/Projects/anatomical-studio/tools/opus_recovery.py check
+UMask=0077
+TimeoutStartSec=45

@@ -8,6 +8,7 @@ python3 checks/control_test.py
 python3 checks/dashboard_events.py
 python3 checks/dashboard_publish.py
 python3 checks/return_test.py
+python3 checks/opus_recovery_test.py
 python3 checks/review_queue_test.py
 python3 tools/series_gate_test.py
 python3 tools/transfer_guard_test.py

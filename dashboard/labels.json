@@ -806,6 +806,11 @@
       "AS-159",
       "Resume technical reviews",
       "Start one subscription worker and verify the first returned assignment after the reset."
+    ],
+    "e615db7c978e": [
+      "AS-160",
+      "Automatic Opus recovery",
+      "Resume untouched orders after verified subscription resets, independently of Codex."
     ]
   }
 }
