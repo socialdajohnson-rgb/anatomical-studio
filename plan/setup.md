@@ -4,7 +4,7 @@ Drafted by Claude Code on 13 December 2026 for Codex review. **Do not start unti
 
 ## Order of work
 
-1. **Header venv first** · `.venv/meta`, Python 3.12, pydicom 3.0.2 only (2.3 MiB). It is enough for the AS-009 header gates on A and B: age, spacing, gaps and position order. Pin with `--require-hashes`.
+1. **Header venv first** · `.venv/meta`, Python 3.12, pydicom 3.0.2 only (2.3 MiB). It is enough to feed the AS-011 header gates (tools/series_gate.py) on A and B: age, spacing, gaps and position order. Pin with `--require-hashes`.
 2. **Segmentation venv** · `.venv/seg`. Choose the CPU route (about 2.6 GiB) or the GPU route (about 5.2 GiB) first. Resolve once, save the full requirements with hashes, then install only with `--require-hashes`. Install no source distributions without review, because building them runs their code.
 3. **3D Slicer 5.12.4** · Download the Linux archive (498,717,156 bytes) and check the published SHA-512 before extracting into its own application directory beside Blender. Confirm from Slicer's documentation how to keep its settings and database private before first launch. That option is not verified here.
 
