@@ -1,19 +1,141 @@
 {
-  "milestones": ["Pilot readiness", "Recovery test", "Build on A and B", "Repeat three cases", "Delivery review"],
+  "milestones": [
+    "Pilot readiness",
+    "Recovery test",
+    "Build on A and B",
+    "Repeat three cases",
+    "Delivery review"
+  ],
   "work": {
-    "128de2aaf15c": ["AS-012","Hourly recovery and work queue","Coordinate hourly project callbacks and a finite queue of independently reviewable Opus assignments."],
-    "AS-013": ["opus","Harden scan geometry checks","Check malformed and shuffled synthetic header records without leaking identifiers."],
-    "b23f9921a35c": ["AS-001","Project setup and handoff","Established the local repository and team instructions. Verified both workers with synthetic assignments."],
-    "67766e14927f": ["AS-005","Public CT catalog review","Checked two candidate catalogs and inventoried the workstation. No scans were downloaded."],
-    "a72908e3321d": ["AS-008","CT size check","Read published sizes for every candidate CT scan. Three scans fit well within the proposed 2 GiB cap. No scans downloaded."],
-    "0410576d84f4": ["AS-010","Download safety meter","Built a meter that counts failed attempts and enforces a configurable download limit. Passed nine offline tests."],
-    "ed1eeb221694": ["AS-011","Scan file checks","Tested checks for missing slices, spacing and recorded age on synthetic examples. No scans were downloaded."],
-    "0ecc57f6f2da": ["AS-009","Scan order set in advance","Fixed the order candidate scans will be tried before any download. The first two cases have 80 candidates and the reserved third has 764. No cases selected yet."],
-    "1617de6c6d00": ["AS-006","Agent dashboard","Connected the dashboard to the project ledger and worker receipts. Verified automatic updates during a real Qwen assignment."],
-    "AS-002": ["opus","Blender geometry test","Built a three-object calibration scene and verified the OBJ round trip. The independent checks rejected all three deliberate errors."],
-    "AS-003": ["qwen","Calibration color palette","Selected aqua, amber and violet. The palette passed validation and was applied to a separate Blender scene."],
-    "AS-004": ["qwen","Interface messages","Drafted three short messages for the local guide. Two were kept and one was corrected during review."],
-    "AS-007": ["qwen","Dashboard wording","Proposed two lines about the next pilot decision. Each omitted a condition, so the manager combined and edited them."],
-    "AS-006": ["opus","Agent status logic","Wrote the dashboard logic for active, returned and interrupted assignments. Passed five independent tests."]
+    "128de2aaf15c": [
+      "AS-012",
+      "Hourly recovery and work queue",
+      "Coordinate hourly project callbacks and a finite queue of independently reviewable Opus assignments."
+    ],
+    "AS-013": [
+      "opus",
+      "Harden scan geometry checks",
+      "Check malformed and shuffled synthetic header records without leaking identifiers."
+    ],
+    "b23f9921a35c": [
+      "AS-001",
+      "Project setup and handoff",
+      "Established the local repository and team instructions. Verified both workers with synthetic assignments."
+    ],
+    "67766e14927f": [
+      "AS-005",
+      "Public CT catalog review",
+      "Checked two candidate catalogs and inventoried the workstation. No scans were downloaded."
+    ],
+    "a72908e3321d": [
+      "AS-008",
+      "CT size check",
+      "Read published sizes for every candidate CT scan. Three scans fit well within the proposed 2 GiB cap. No scans downloaded."
+    ],
+    "0410576d84f4": [
+      "AS-010",
+      "Download safety meter",
+      "Built a meter that counts failed attempts and enforces a configurable download limit. Passed nine offline tests."
+    ],
+    "ed1eeb221694": [
+      "AS-011",
+      "Scan file checks",
+      "Tested checks for missing slices, spacing and recorded age on synthetic examples. No scans were downloaded."
+    ],
+    "0ecc57f6f2da": [
+      "AS-009",
+      "Scan order set in advance",
+      "Fixed the order candidate scans will be tried before any download. The first two cases have 80 candidates and the reserved third has 764. No cases selected yet."
+    ],
+    "1617de6c6d00": [
+      "AS-006",
+      "Agent dashboard",
+      "Connected the dashboard to the project ledger and worker receipts. Verified automatic updates during a real Qwen assignment."
+    ],
+    "AS-002": [
+      "opus",
+      "Blender geometry test",
+      "Built a three-object calibration scene and verified the OBJ round trip. The independent checks rejected all three deliberate errors."
+    ],
+    "AS-003": [
+      "qwen",
+      "Calibration color palette",
+      "Selected aqua, amber and violet. The palette passed validation and was applied to a separate Blender scene."
+    ],
+    "AS-004": [
+      "qwen",
+      "Interface messages",
+      "Drafted three short messages for the local guide. Two were kept and one was corrected during review."
+    ],
+    "AS-007": [
+      "qwen",
+      "Dashboard wording",
+      "Proposed two lines about the next pilot decision. Each omitted a condition, so the manager combined and edited them."
+    ],
+    "AS-006": [
+      "opus",
+      "Agent status logic",
+      "Wrote the dashboard logic for active, returned and interrupted assignments. Passed five independent tests."
+    ],
+    "AS-014": [
+      "opus",
+      "Protect partial downloads",
+      "Keep previous partial files intact after failed attempts."
+    ],
+    "AS-015": [
+      "opus",
+      "Check transfer records",
+      "Catch broken or inconsistent budget records before work resumes."
+    ],
+    "AS-016": [
+      "opus",
+      "Verify candidate selection",
+      "Validate the proposed case order and keep the reserve case separate."
+    ],
+    "AS-017": [
+      "opus",
+      "Check a scan against its manifest",
+      "Confirm that the chosen series and the supplied files match."
+    ],
+    "AS-018": [
+      "opus",
+      "Bound memory before decoding",
+      "Estimate memory needs from synthetic scan dimensions."
+    ],
+    "AS-019": [
+      "opus",
+      "Check coordinate conversion",
+      "Verify scan and scene coordinates using asymmetric test points."
+    ],
+    "AS-020": [
+      "opus",
+      "Validate restart evidence",
+      "Prevent a missing or mismatched result from advancing a job twice."
+    ],
+    "AS-021": [
+      "opus",
+      "Check the run manifest",
+      "Verify reproducibility information before a run can count."
+    ],
+    "AS-022": [
+      "opus",
+      "Compare repeated masks",
+      "Measure agreement between paired synthetic masks without loading a full volume."
+    ],
+    "AS-023": [
+      "opus",
+      "Check model placement",
+      "Detect scale errors, reflections and left or right swaps."
+    ],
+    "AS-024": [
+      "opus",
+      "Track visual inspection",
+      "Keep unreviewed or corrected outputs separate from creative acceptance."
+    ],
+    "AS-025": [
+      "opus",
+      "Check the six-run pilot report",
+      "Ensure all six runs and nine structure comparisons use the same frozen setup."
+    ]
   }
 }
