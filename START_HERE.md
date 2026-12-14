@@ -12,7 +12,9 @@
 | Synthetic geometry | Reopened twice, three deliberate faults rejected |
 | CT workflow and local patient guide | Pending |
 
-**Next task AS-005** · Review the candidate sources in [plan/cases.md](plan/cases.md), check targeted public metadata availability and source rights, and establish a bounded acquisition plan plus the isolated CT tool environment. Confirm series eligibility before freezing. No bulk downloads or patient inputs. Never count the calibration scene toward CT progress.
+**AS-005 preflight complete** · [Catalog evidence and workstation inventory](evidence/AS-005.md). Both public sources listed. No individual records or scans retrieved. M1 remains open.
+
+**Next decision** · Scope metadata-only CT size screening and confirm the proposed 2 GiB transfer ceiling and separate tooling budget before acquisition or installation. Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
 **Direction from Alex** · Manage the work, direct Opus for engineering and Qwen for worthwhile small tasks. Keep the guide local, friendly and optional to interact with. Human creative acceptance stays with Alex. One short status on active days plus milestones or blockers.
 
