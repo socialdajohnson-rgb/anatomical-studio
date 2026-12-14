@@ -411,6 +411,106 @@
       "opus",
       "Regression · Reserve exposure histories",
       "Exercise AS-031 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-081": [
+      "opus",
+      "Integration · Selection to series identity",
+      "Rehearse the boundary between AS-016 and AS-017 with synthetic examples."
+    ],
+    "AS-082": [
+      "opus",
+      "Integration · Synthetic identity rehearsal",
+      "Rehearse the boundary between AS-029 and AS-017 with synthetic examples."
+    ],
+    "AS-083": [
+      "opus",
+      "Integration · Synthetic decode rehearsal",
+      "Rehearse the boundary between AS-029 and AS-018 with synthetic examples."
+    ],
+    "AS-084": [
+      "opus",
+      "Integration · Orders and software budgets",
+      "Rehearse the boundary between AS-030 and AS-026 with synthetic examples."
+    ],
+    "AS-085": [
+      "opus",
+      "Integration · Header identity and memory",
+      "Rehearse the boundary between AS-017 and AS-018 with synthetic examples."
+    ],
+    "AS-086": [
+      "opus",
+      "Integration · Oblique phantom landmarks",
+      "Rehearse the boundary between AS-029 and AS-019 with synthetic examples."
+    ],
+    "AS-087": [
+      "opus",
+      "Integration · Affine to scene comparison",
+      "Rehearse the boundary between AS-019 and AS-023 with synthetic examples."
+    ],
+    "AS-088": [
+      "opus",
+      "Integration · Mask grid provenance",
+      "Rehearse the boundary between AS-019 and AS-022 with synthetic examples."
+    ],
+    "AS-089": [
+      "opus",
+      "Integration · Candidate to byte budget",
+      "Rehearse the boundary between AS-016 and AS-026 with synthetic examples."
+    ],
+    "AS-090": [
+      "opus",
+      "Integration · Source stream to archive limits",
+      "Rehearse the boundary between AS-027 and AS-028 with synthetic examples."
+    ],
+    "AS-091": [
+      "opus",
+      "Integration · Archive count to identity",
+      "Rehearse the boundary between AS-028 and AS-017 with synthetic examples."
+    ],
+    "AS-092": [
+      "opus",
+      "Integration · Recovery and frozen versions",
+      "Rehearse the boundary between AS-020 and AS-031 with synthetic examples."
+    ],
+    "AS-093": [
+      "opus",
+      "Integration · Run normalization to scoring",
+      "Rehearse the boundary between AS-021 and AS-025 with synthetic examples."
+    ],
+    "AS-094": [
+      "opus",
+      "Integration · Structure comparison to scoring",
+      "Rehearse the boundary between AS-022 and AS-023 and AS-025 with synthetic examples."
+    ],
+    "AS-095": [
+      "opus",
+      "Integration · Review versus numerical repeatability",
+      "Rehearse the boundary between AS-024 and AS-025 with synthetic examples."
+    ],
+    "AS-096": [
+      "opus",
+      "Integration · Reserve-case audit trail",
+      "Rehearse the boundary between AS-031 and AS-025 with synthetic examples."
+    ],
+    "AS-097": [
+      "opus",
+      "Integration · Transfer failure to restart",
+      "Rehearse the boundary between AS-027 and AS-020 with synthetic examples."
+    ],
+    "AS-098": [
+      "opus",
+      "Integration · Header geometry rehearsal",
+      "Rehearse the boundary between AS-029 and AS-013 with synthetic examples."
+    ],
+    "AS-099": [
+      "opus",
+      "Integration · Software hashes in run records",
+      "Rehearse the boundary between AS-030 and AS-021 with synthetic examples."
+    ],
+    "AS-100": [
+      "opus",
+      "Integration · Admission rehearsal decision table",
+      "Rehearse the boundary between AS-016 and AS-017 and AS-018 and AS-029 with synthetic examples."
     ]
   }
 }
