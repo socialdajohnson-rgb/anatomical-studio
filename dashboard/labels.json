@@ -166,6 +166,16 @@
       "opus",
       "Test the case freeze rules",
       "Keep the reserved case out of development and flag changes to a frozen run."
+    ],
+    "878ee0e8fdf9": [
+      "AS-032",
+      "Opus work reserve",
+      "Increase the supply of approved work and route synthetic verification to Opus."
+    ],
+    "AS-033": [
+      "opus",
+      "Budget validation tests",
+      "Design independent checks for reserved bytes, interrupted transfers and replay."
     ]
   }
 }
