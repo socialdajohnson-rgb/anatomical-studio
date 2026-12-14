@@ -1,0 +1,5 @@
+{
+  "task": "AS-089",
+  "earliest_recheck": "2026-12-14T13:10:00-08:00",
+  "reason": "Five-hour subscription limit. Confirm availability before the next fresh order."
+}

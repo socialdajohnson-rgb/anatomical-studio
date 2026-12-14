@@ -28,6 +28,20 @@ class Queue(unittest.TestCase):
         (attempt/'receipt.json').write_text(json.dumps(dict(task=job,input_sha256=self.jobs[job],tool_access=False,models=[mod.MODEL],status='review',response_sha256=mod.digest(body))))
         return 0
 
+    def test_hold_enforced_before_launch(self):
+        (self.home/'tasks').mkdir()
+        path=self.home/'tasks/opus-hold.json'
+        self.assertIsNone(mod.hold_until())
+        path.write_text(json.dumps({'earliest_recheck':'2026-12-14T13:10:00-08:00'}))
+        self.assertIsNotNone(mod.hold_until(mod.datetime.fromisoformat('2026-12-14T21:09:59+00:00')))
+        self.assertIsNone(mod.hold_until(mod.datetime.fromisoformat('2026-12-14T21:10:00+00:00')))
+        with patch.object(mod,'manifest',return_value={}),patch.object(mod,'hold_until',return_value='future'),patch.object(mod.subprocess,'run') as launch:
+            for action in ('start-batch','batch'):
+                with patch.object(mod.sys,'argv',['script',action]):
+                    with self.assertRaisesRegex(SystemExit,'subscription on hold'):
+                        mod.main()
+            launch.assert_not_called()
+
     def test_no_replay_after_usage_pause(self):
         self.respond('AS-101')
         for _ in range(2):

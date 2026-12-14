@@ -95,6 +95,16 @@ def record(kind, **values):
 def stopped():
     return os.path.lexists(STATE / "STOP")
 
+def hold_until(now=None):
+    path=ROOT/'tasks/opus-hold.json'
+    if not os.path.lexists(path):
+        return None
+    value=read(path)['earliest_recheck']
+    moment=datetime.fromisoformat(value)
+    if moment.tzinfo is None:
+        raise ValueError("Opus hold needs a timezone")
+    return value if moment > (now or datetime.now(timezone.utc)) else None
+
 def report(orders):
     return {job:result(job, pin) for job, pin in orders.items()}
 
@@ -188,7 +198,7 @@ def handoff(states):
             if status in ('inspect','review','working'):
                 pending.append([job,status])
     queued=sum(v=="queued" for v in states.values())
-    return dict(hourly=schedule_status(),waiting=queued,refill_due=queued<=24,
+    return dict(hourly=schedule_status(),opus_hold_until=hold_until(),waiting=queued,refill_due=queued<=24,
                 working=[job for job,status in pending if status=="working"],
                 returned=sum(v=="review" for _,v in pending),
                 jobs=states, outstanding=pending)
@@ -216,6 +226,10 @@ def main():
     if cmd=="tick":
         # Review is independent of worker availability. A tick never resends an order.
         record("hourly-return",jobs=states)
+    if cmd in ("start-batch","batch"):
+        until=hold_until()
+        if until:
+            raise SystemExit("Opus subscription on hold until at least "+until)
     if cmd=="start-batch":
         if "queued" not in states.values() or "inspect" in states.values() or "working" in states.values():
             raise SystemExit("No safe batch start. Check status.")

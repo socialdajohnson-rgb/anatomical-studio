@@ -454,8 +454,8 @@
     ],
     "AS-089": [
       "opus",
-      "Integration · Candidate to byte budget",
-      "Rehearse the boundary between AS-016 and AS-026 with synthetic examples."
+      "Usage limit · Dec 14, 1:10 pm PT",
+      "Opus reported the five-hour subscription limit. The transfer budget rehearsal produced no draft. Hold this attempt and check access at the next eligible hourly return."
     ],
     "AS-090": [
       "opus",
@@ -515,7 +515,7 @@
     "7ba97f6eb252": [
       "AS-101",
       "Check interrupted transfer records",
-      "Test the byte meter against real record formats using synthetic streams. Refill the approved work reserve."
+      "Resolved the saved transfer record mismatch in offline tests. Prepared 33 untouched orders for the next available Opus session."
     ],
     "AS-102": [
       "opus",
@@ -536,6 +536,96 @@
       "opus",
       "Combine synthetic intake decisions",
       "Stop at the first failed synthetic intake gate and keep human review separate."
+    ],
+    "AS-106": [
+      "opus",
+      "Project the remaining transfer budget",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-107": [
+      "opus",
+      "Verify a fixed candidate manifest",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-108": [
+      "opus",
+      "Cross-check public catalog metadata",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-109": [
+      "opus",
+      "Gate source evidence before selection",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-110": [
+      "opus",
+      "Verify the local instance digest set",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-111": [
+      "opus",
+      "Validate archive to instance mapping",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-112": [
+      "opus",
+      "Sequence slices for independent review",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-113": [
+      "opus",
+      "Check rescale values before display",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-114": [
+      "opus",
+      "Prepare orientation review positions",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-115": [
+      "opus",
+      "Validate visual coverage records",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-116": [
+      "opus",
+      "Keep the reserve isolated",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-117": [
+      "opus",
+      "Track exclusions and case replacement",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-118": [
+      "opus",
+      "Reconcile final case slots",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-119": [
+      "opus",
+      "Verify local checkpoint lineage",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-120": [
+      "opus",
+      "Validate evidence before resuming",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-121": [
+      "opus",
+      "Summarize run resources without identifiers",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-122": [
+      "opus",
+      "Keep generated status messages private",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "AS-123": [
+      "opus",
+      "Verify the readiness report",
+      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
     ]
   }
 }
