@@ -1,0 +1,1 @@
+Suggest one soothing sea-glass palette for three abstract calibration blocks in an interactive art viewer. Return only JSON. Assign a unique hex color (#RRGGBB uppercase) to each key Left, Right, Top, contrasting on the dark background #102331. Left should be pale aqua, Right warm amber, Top light violet. Only three keys. No tools or code.

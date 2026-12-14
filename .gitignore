@@ -1,0 +1,14 @@
+runs/
+private/
+data/
+delivery/
+.venv/
+.env*
+__pycache__/
+*.pyc
+*.dcm
+*.nii*
+*.nrrd
+*.blend*
+*.gguf
+*.key
