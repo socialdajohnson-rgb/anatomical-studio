@@ -1,0 +1,75 @@
+import json, sys, tempfile, unittest, subprocess, os
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+import return_to_studio as mod
+
+class Queue(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.home=Path(self.temp.name)
+        for attr,path in [('STATE',self.home/'runs/return'),('ROOT',self.home)]:
+            patcher=patch.object(mod,attr,path)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        mod.STATE.mkdir(parents=True)
+        self.jobs={'AS-101':'abc','AS-102':'def'}
+        self.calls=[]
+
+    def respond(self,job):
+        self.calls.append(job)
+        root=self.home/'runs'/job
+        attempt=root/'attempt-1'
+        attempt.mkdir(parents=True)
+        (root/'dispatch.json').write_text(json.dumps(dict(task=job,role='opus',status='pending-review',packet=self.jobs[job])))
+        body=attempt/'response.txt'
+        body.write_text('synthetic draft')
+        (attempt/'receipt.json').write_text(json.dumps(dict(task=job,input_sha256=self.jobs[job],tool_access=False,models=[mod.MODEL],status='review',response_sha256=mod.digest(body))))
+        return 0
+
+    def test_no_replay_after_usage_pause(self):
+        self.respond('AS-101')
+        for _ in range(2):
+            self.assertEqual(mod.batch(self.jobs,self.respond,lambda:True),'drained')
+        self.assertEqual(self.calls,list(self.jobs))
+        self.assertEqual(set(mod.report(self.jobs).values()),{'review'})
+
+    def test_interrupted_or_changed_response(self):
+        self.respond('AS-101')
+        body=self.home/'runs/AS-101/attempt-1/response.txt'
+        body.write_text("changed")
+        self.assertEqual(mod.batch(self.jobs,self.respond,lambda:True),'inspect')
+        body.unlink()
+        self.assertEqual(mod.batch(self.jobs,self.respond,lambda:True),'inspect')
+        self.assertEqual(self.calls,['AS-101'])
+
+    def test_stop_between_jobs(self):
+        def launch(job):
+            (mod.STATE/'STOP').touch()
+            return self.respond(job)
+        self.assertEqual(mod.batch(self.jobs,launch,lambda:not mod.stopped()),'stopped')
+        self.assertEqual(self.calls,['AS-101'])
+
+    def test_fail_closes_batch(self):
+        def fail(job):
+            self.calls.append(job)
+            return 1
+        self.assertEqual(mod.batch(self.jobs,fail,lambda:True),'inspect')
+        self.assertEqual(self.calls,['AS-101'])
+
+    def test_reject_packet_drift(self):
+        path=self.home/'tasks'
+        path.mkdir()
+        packet=path/'AS-101.txt'
+        packet.write_text("Worker: opus\nSynthetic")
+        (path/'queue.json').write_text(json.dumps({'AS-101':mod.digest(packet)}))
+        for args in [['init','-q'],['add','tasks'],['-c','user.name=QA','-c','user.email=test@example.invalid','commit','-qm','test']]:
+            subprocess.run(['git',*args],cwd=self.home,check=True)
+        self.assertEqual(list(mod.manifest()),['AS-101'])
+        packet.write_text('Changed')
+        with self.assertRaises(ValueError):
+            mod.manifest()
+
+if __name__=='__main__':
+    unittest.main()
