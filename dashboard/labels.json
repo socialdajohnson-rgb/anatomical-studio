@@ -15,7 +15,7 @@
     "AS-013": [
       "opus",
       "Harden scan geometry checks",
-      "Check malformed and shuffled synthetic header records without leaking identifiers."
+      "Integrated after new malformed input, privacy and ordering checks passed on synthetic headers."
     ],
     "b23f9921a35c": [
       "AS-001",
@@ -80,12 +80,12 @@
     "AS-014": [
       "opus",
       "Protect partial downloads",
-      "Keep previous partial files intact after failed attempts."
+      "Integrated after synthetic tests for partial files, short streams, interruption and byte accounting passed."
     ],
     "AS-015": [
       "opus",
       "Check transfer records",
-      "Catch broken or inconsistent budget records before work resumes."
+      "Returned for correction. The draft treated the shared AB pool as two pools. AS-026 replaces this draft. No code from AS-015 was used."
     ],
     "AS-016": [
       "opus",
