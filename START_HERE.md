@@ -1,4 +1,4 @@
-# Anatomical Studio | 14 December 2026
+# Anatomical Studio | 13 December 2026
 
 [Open the agent dashboard](delivery/dashboard/index.html) · [Activity and verification](evidence/AS-006.md)
 

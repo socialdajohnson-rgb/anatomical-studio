@@ -1,6 +1,6 @@
 # Isolated tool setup | DRAFT, not approved
 
-Drafted by Claude Code on 14 December 2026 for Codex review. **Do not start until Alex approves the software allowance** ([AS-008](../evidence/AS-008.md)) and a scoped ledger task exists. Nothing here has been run. Facts cite TotalSegmentator v2.18.0 source as read on 13 December 2026.
+Drafted by Claude Code on 13 December 2026 for Codex review. **Do not start until Alex approves the software allowance** ([AS-008](../evidence/AS-008.md)) and a scoped ledger task exists. Nothing here has been run. Facts cite TotalSegmentator v2.18.0 source as read on 13 December 2026.
 
 ## Order of work
 
