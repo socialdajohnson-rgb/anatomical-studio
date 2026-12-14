@@ -251,6 +251,86 @@
       "opus",
       "Case freeze test cases",
       "Independent synthetic test vectors for AS-031."
+    ],
+    "AS-049": [
+      "opus",
+      "Review · Correct the transfer record check",
+      "Check AS-026 against its contract and report minimal counterexamples."
+    ],
+    "AS-050": [
+      "opus",
+      "Review · Verify candidate selection",
+      "Check AS-016 against its contract and report minimal counterexamples."
+    ],
+    "AS-051": [
+      "opus",
+      "Review · Check a scan against its manifest",
+      "Check AS-017 against its contract and report minimal counterexamples."
+    ],
+    "AS-052": [
+      "opus",
+      "Review · Bound memory before decoding",
+      "Check AS-018 against its contract and report minimal counterexamples."
+    ],
+    "AS-053": [
+      "opus",
+      "Review · Limit transport reads",
+      "Check AS-027 against its contract and report minimal counterexamples."
+    ],
+    "AS-054": [
+      "opus",
+      "Review · Preflight archive contents",
+      "Check AS-028 against its contract and report minimal counterexamples."
+    ],
+    "AS-055": [
+      "opus",
+      "Review · Prepare the offline intake rehearsal",
+      "Check AS-029 against its contract and report minimal counterexamples."
+    ],
+    "AS-056": [
+      "opus",
+      "Review · Check coordinate conversion",
+      "Check AS-019 against its contract and report minimal counterexamples."
+    ],
+    "AS-057": [
+      "opus",
+      "Review · Validate restart evidence",
+      "Check AS-020 against its contract and report minimal counterexamples."
+    ],
+    "AS-058": [
+      "opus",
+      "Review · Verify setup allowances",
+      "Check AS-030 against its contract and report minimal counterexamples."
+    ],
+    "AS-059": [
+      "opus",
+      "Review · Check the run manifest",
+      "Check AS-021 against its contract and report minimal counterexamples."
+    ],
+    "AS-060": [
+      "opus",
+      "Review · Compare repeated masks",
+      "Check AS-022 against its contract and report minimal counterexamples."
+    ],
+    "AS-061": [
+      "opus",
+      "Review · Check model placement",
+      "Check AS-023 against its contract and report minimal counterexamples."
+    ],
+    "AS-062": [
+      "opus",
+      "Review · Track visual inspection",
+      "Check AS-024 against its contract and report minimal counterexamples."
+    ],
+    "AS-063": [
+      "opus",
+      "Review · Check the six-run pilot report",
+      "Check AS-025 against its contract and report minimal counterexamples."
+    ],
+    "AS-064": [
+      "opus",
+      "Review · Test the case freeze rules",
+      "Check AS-031 against its contract and report minimal counterexamples."
     ]
   }
 }
