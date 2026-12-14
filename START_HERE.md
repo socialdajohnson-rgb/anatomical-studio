@@ -2,6 +2,8 @@
 
 [Open the agent dashboard](delivery/dashboard/index.html) · [Activity and verification](evidence/AS-006.md)
 
+**Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. Insist on exact evidence before accepting AS-026. Review pending drafts before expanding the queue. Do not replay returned work.
+
 **Destination** · Anyone can turn their own scan into interactive art with a local guide. Build first on Alex’s workstation. Optimize for other computers later.
 
 **Phase** · 0.1 public CT pilot. M1 in progress. **0/5 milestones accepted, 0/3 cases selected, 0/6 scored runs.** No personal data. The synthetic work below gives us an early check for M2.
@@ -9,7 +11,7 @@
 | Work | Status |
 |---|---|
 | Project home and decision record | Recorded in local Git and workstation conductor |
-| Opus 5.5 | Two technical assignments reviewed and integrated |
+| Opus 5.5 | Four technical assignments integrated. AS-015 returned for correction. Check the dashboard for drafts. |
 | Qwen 35B A3B | Three local CPU assignments reviewed |
 | Claude Code session | Helped verify the dashboard. AS-008 through AS-011 await Codex review. |
 | Synthetic geometry | Reopened twice, three deliberate faults rejected |
@@ -30,7 +32,7 @@ Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the 
 ## Resume without a transcript
 
 1. Read [AGENTS.md](AGENTS.md) and [decisions](plan/decisions.md). Use the workstation-conductor skill. In /home/alex/Projects/workstation-bridge run `.venv/bin/python conductor.py context anatomical-studio` and `.venv/bin/python conductor.py doctor`. Check the live task owner before dispatching anything. Existing unrelated warnings are described in [the kickoff record](evidence/kickoff.md).
-2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Both Opus branches (AS-002 and AS-006) are integrated. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). Review AS-008 through AS-011 and plan/setup.md before any setup. Decide whether to include their tools/*_test.py suites in tools/verify.sh. Keep the per-scan limits in AS-008 and additional software allowance provisional until Alex decides.
+2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. The Opus branches AS-002, AS-006, AS-013 and AS-014 are integrated. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). Review AS-008 through AS-011 and plan/setup.md before any setup. The transfer and geometry suites now run in tools/verify.sh. Review the candidate list suite separately. Keep the per-scan limits in AS-008 and additional software allowance provisional until Alex decides.
 3. Use [the agent runbook](agents/README.md) and local skills only as needed. Read the [full pilot plan](plan/Anatomical-Studio-Plan.md) for acceptance criteria. The [roadmap](plan/Anatomical-Studio-Roadmap.pdf) is the original planning snapshot. Update this page and the ledger before handing off again.
 
 [Calibration render](delivery/calibration/Calibration.png) · [Editable Blender copy](delivery/calibration/Calibration.blend) · [Evidence](evidence/kickoff.md)
