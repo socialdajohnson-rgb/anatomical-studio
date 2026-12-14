@@ -17,6 +17,6 @@ Read the project charter and current assignment. These launchers are supervised 
 
 ## What Alex sees
 
-In dashboard/labels.json add a work entry for each ledger task keyed by the ledger ID with `["AS-NNN", "Short title", "Short summary"]`. Add a worker entry keyed by the work order AS-NNN with `["opus" or "qwen", "Short title", "Short summary"]`. Use distinct worker IDs. Keep titles understandable on their own. Unknown jobs have generic titles.
+In dashboard/labels.json add a work entry for each ledger task keyed by the ledger ID with `["AS-NNN", "Short title", "Short summary"]`. Add a worker entry keyed by the work order AS-NNN with `["opus" or "qwen", "Short title", "Short summary"]`. Use distinct worker IDs. Keep titles understandable on their own. Unknown jobs have generic titles. Direct project work uses the ledger owner prefix (codex-, claude-code- for Opus, qwen-). Only use the matching identity. A completed ledger task reports the owner’s result and is separate from manager review of a worker receipt.
 
 The guarded launchers publish local status at start, every ten seconds while running and when the worker returns. Verify the exact response hash against the receipt and review the work. After review, record any rejections or corrections in the summary and evidence and copy the unchanged matching receipt to `evidence/AS-NNN-ROLE.json`. Run `python3 tools/studio.py refresh`. Reviewed means the PM checked the result. Creative acceptance and pilot milestones are tracked separately.

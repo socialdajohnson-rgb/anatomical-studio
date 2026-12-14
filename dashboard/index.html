@@ -112,7 +112,7 @@ const status=s=>'<span class="status '+s+'">'+enc(labels[s])+'</span>';
 const active=s=>s==='running'||s==='assigned';
 const needs=s=>['blocked','review','invalid','interrupted','stale'].includes(s);
 let data=/*PAYLOAD*/null;
-let logOpen=false,failed=false,local=false,lastCheck=0,displayed=[],prev='',feedTimer;
+let logOpen=false,failed=false,local=false,lastCheck=0,displayed=[],prev='',feedTimer,selection=null;
 const age=e=>Date.now()/1000-e.at;
 function corrected(e){
   if((e.state==='running' && Date.now()/1000-data.asOf>35)||(e.state==='assigned'&&age(e)>1800))return {...e,state:'stale'};
@@ -127,7 +127,7 @@ function card(key){
  const s=e&&['done','cancelled'].includes(e.state)?'idle':e?.state||'idle';
  const cardState=(data.warnings.length&&s==='idle')?'stale':s;
  const label=active(s)?'Current assignment':needs(s)?'Needs attention':s==='planned'?'Queued':'Last assignment';
- const sub=e?(active(e.state)?'Started '+quick(e.started):e.state==='done'?(key==='codex'?'Completed':'Reviewed')+(e.duration!=null?' · '+e.duration.toFixed(1)+'s model run':' · Project record'):labels[e.state]):'No assignment recorded';
+ const sub=e?(active(e.state)?'Started '+quick(e.started):e.state==='done'?(e.source==='ledger'?'Completed':'Reviewed')+(e.duration!=null?' · '+e.duration.toFixed(1)+'s model run':' · Project record'):labels[e.state]):'No assignment recorded';
  return '<button class="agent '+key+'" data-agent="'+key+'"><div class="identity"><span class="avatar">'+icon(key)+'</span><div><h3>'+name+'</h3><small>'+role+'</small></div>'+status(cardState)+'</div><div class="task"><div class="eyebrow">'+label+'</div><b>'+enc(e?.title||'No tasks yet')+'</b><small>'+enc(sub)+'</small></div><div class="taskfoot"><span class="mono">'+enc(e?.id||'—')+'</span><span class="sep"></span>'+enc(e?full(e.at):'No timestamp')+icon('arrow')+'</div></button>';
 }
 function eventrow(e){
@@ -148,23 +148,28 @@ function progress(){
 }
 function view(force=false){
  const alerts=[...data.warnings];displayed=data.events.map(corrected);
- if(failed)alerts.unshift('Local updates unavailable. Showing the last saved records.');
+ if(failed)alerts.unshift(location.protocol==='file:'?'Local updates unavailable. Showing the last saved records.':'Saved preview. Open the original HTML file in your browser for automatic updates.');
  if(displayed.some(e=>e.state==='stale'))alerts.push('An assignment has no recent update. Its current activity is unconfirmed.');
  $('alerts').textContent=alerts.join(' ');
  $('feedStatus').textContent=local&&!failed?'Checked '+short(lastCheck)+' · Every 10s':'Saved snapshot';
  $('stamp').textContent='Records updated '+full(data.asOf);
- const key=JSON.stringify([data.events,data.warnings,data.counts,data.next,displayed.map(e=>e.state),cal(Date.now()/1000)]);
+ const key=JSON.stringify([data.events,data.warnings,data.counts,data.next,data.stages,displayed.map(e=>e.state),cal(Date.now()/1000)]);
  if(prev===key&&!force)return;
  prev=key;
  const focus=document.activeElement?.dataset;
  const old=focus&&(focus.agent||focus.event);
  const keys=Object.keys(team);
  const busy=keys.filter(k=>active(latest(k)?.state)).length;
- const idle=keys.filter(k=>['done','cancelled'].includes(latest(k)?.state)).length;
+ const idle=keys.filter(k=>!latest(k)||['done','cancelled'].includes(latest(k).state)).length;
  const attention=displayed.filter(e=>needs(e.state)).length;
  $('agents').innerHTML=keys.map(card).join('');
  $('recent').innerHTML=displayed.slice(0,5).map(eventrow).join('')||'<div class="empty">No assignments recorded.</div>';
  progress();
+ if(selection&&$('details').open){
+   const updated=displayed.find(e=>e.ref===selection.ref);
+   if(!updated)dialog('Activity log','Assignment unavailable','<p>This record is missing from the latest update.</p>');
+   else if(JSON.stringify(selection)!==JSON.stringify(updated))inspect(updated,updated.agent);
+ }
  if(logOpen)doFilter();
  else $('summary').textContent='3 agents · '+busy+' working · '+(data.warnings.length?'Check records':attention?attention+' assignment'+(attention===1?' needs':'s need')+' attention':idle+' idle');
  if(old!=null&&!$('details').open)document.querySelector((logOpen?'#log ':'#overview ')+(focus.agent?'[data-agent="'+old+'"]':'[data-event="'+old+'"]'))?.focus({preventScroll:true});
@@ -178,23 +183,29 @@ function setView(log,key=''){
  window.scrollTo(0,0);
 }
 function dialog(kind,heading,html){
+ selection=null;
  $('kind').textContent=kind;
  $('dialogBody').innerHTML='<h2 id="detailHeading">'+enc(heading)+'</h2>'+html;
- $('details').showModal();
+ if(!$('details').open)$('details').showModal();
 }
 function inspect(e,key){
  if(!e){setView(true,key);return}
- const subtitle=e.state==='done'?e.note:'Recorded assignment · '+e.title;
+ const ledger=e.source==='ledger';
+ const moreFocused=document.activeElement?.id==='more';
+ const subtitle=e.state==='done'?e.note:active(e.state)?(ledger?'This assignment is currently claimed in the project ledger.':'The worker reported an active run.'):'Recorded assignment · '+e.title;
  const field=(k,v)=>'<div><dt>'+enc(k)+'</dt><dd>'+enc(v)+'</dd></div>';
  let fields=field('Agent',team[key][2])+field('Status',labels[e.state]);
  fields+=field(e.ended?'Finished':'Last update',full(e.ended||e.at));
  if(e.duration!=null)fields+=field('Model command',e.duration.toFixed(2)+' seconds');
  if(e.started)fields+=field('Started',full(e.started));
- if(key!=='codex')fields+=field('Review',e.checked?'Checked by manager':'Not confirmed');
- dialog(e.id+'  /  '+team[key][0],e.title,'<p>'+enc(subtitle)+'</p><dl>'+fields+'</dl><p class="meta">'+(key==='codex'?'Source · Project task ledger. In progress means the task has been claimed.':'Source · Worker dispatch and receipt. Command time excludes preflight checks.')+'</p><button class="link" id="more">All '+team[key][0]+' assignments '+icon('arrow')+'</button>');
+ if(!ledger)fields+=field('Review',e.checked?'Checked by manager':e.state==='review'?'Awaiting manager review':'Not confirmed');
+ const source=ledger?'Source · Project ledger. Completion records the assigned agent’s report.':'Source · Worker dispatch and receipt. Run time excludes preflight checks.';
+ dialog(e.id+'  /  '+team[key][0],e.title,'<p>'+enc(subtitle)+'</p><dl>'+fields+'</dl><p class="meta">'+source+'</p><button class="link" id="more">All '+team[key][0]+' assignments '+icon('arrow')+'</button>');
+ selection=e;
+ if(moreFocused)$('more').focus({preventScroll:true});
  $('more').onclick=()=>{$('details').close();setView(true,key)};
 }
-$('help').onclick=()=>dialog('About this view','How updates work','<p>This page reads a local project feed every ten seconds. Codex reports task changes through the project ledger. Opus and Qwen report at dispatch, while running and when they return a result.</p><p class="meta">Idle means no open task is recorded. In review means a result awaits the manager’s check. Unconfirmed means a signal is missing or too old. Times are Pacific.</p><p class="meta">This view contains project records only. It cannot inspect private conversations, start a job or access scans.</p>');
+$('help').onclick=()=>dialog('About this view','How updates work','<p>This page reads a local project feed every ten seconds. Direct sessions report task changes in the project ledger. Delegated workers report at launch, while running and when they return a result.</p><p class="meta">Idle means no open task is recorded. Complete means the assignment ended. Reviewed means the manager checked a returned result. In review means a result awaits the manager’s check. Unconfirmed means a signal is missing or too old. Times are Pacific.</p><p class="meta">This view contains project records only. It cannot inspect private conversations, start a job or access scans.</p>');
 $('stages').onclick=()=>dialog('Public CT pilot','Milestones','<ol>'+data.stages.map((s,i)=>'<li>'+enc(s)+' · '+(data.counts[0]===null?'Unconfirmed':i<data.counts[0]?'Accepted':i===data.counts[0]?'Current':'Planned')+'</li>').join('')+'</ol><p class="meta">Two clean runs for each of three public scans. Synthetic tests are tracked separately.</p>');
 $('close').onclick=()=>$('details').close();
 $('details').onclick=e=>{if(e.target===$('details')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};

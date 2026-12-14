@@ -1,6 +1,6 @@
 """Read only the studio's project ledger and allowlisted status fields. No server."""
 from pathlib import Path
-import fcntl, json, os, re, sqlite3, tempfile, time
+import fcntl, hashlib, json, math, os, re, sqlite3, tempfile, time
 from contextlib import closing
 if __package__:
     from .activity import worker_event
@@ -10,8 +10,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 DB = Path('/home/alex/Projects/workstation-bridge/orchestration/state.sqlite3')
 BOOT = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
-JOB = re.compile(r'AS-\d{3}')
-MODEL = re.compile(r'(opus|qwen)')
+JOB = re.compile(r'AS-\d{3,}')
 STATUSES = {'completed':'done','blocked':'blocked','cancelled':'cancelled',
             'interrupted':'interrupted','planned':'planned','running':'assigned'}
 
@@ -30,23 +29,38 @@ def alive(d):
         return fields[0] not in ('Z','X') and fields[19]==d.get('proc_start')
     except (IndexError,OSError):return False
 
-def pm_tasks(db,labels,now):
+def pm_tasks(db,labels,now,warnings):
     with closing(sqlite3.connect(db.as_uri()+'?mode=ro',uri=True,timeout=1)) as con:
         con.execute('PRAGMA query_only=ON')
         records=con.execute("SELECT id,record FROM tasks WHERE project='anatomical-studio'").fetchall()
+    skipped=0
     for key,record in records:
-        v=json.loads(record)
-        if v.get('role') not in ('conductor','reviewer','researcher','builder','render'):continue
-        ref=JOB.match(v.get('objective',''))
-        # Only PM-written labels are published. No raw task objectives or evidence.
-        job,title,note=labels.get(key,[ref.group() if ref else 'Project','Project assignment','Details have not been published yet.'])
-        state=STATUSES.get(v.get('status'),'invalid')
-        t=float(v['updated'])
-        if state=='assigned' and v.get('boot')!=BOOT:state='interrupted'
-        if state=='assigned' and now-t>1800:state='stale'
-        yield dict(id=job,title=title,note=note,agent='codex',state=state,at=t,
-                   checked=state=='done',started=t if state=='assigned' else None,
-                   ended=t if state=='done' else None,duration=None)
+        try:
+            v=json.loads(record)
+            if not isinstance(v,dict): raise ValueError()
+            if v.get('role') not in ('conductor','reviewer','researcher','builder','render'):continue
+            ref=JOB.match(v.get('objective',''))
+            # Publish approved summaries only. No raw objectives, owners or evidence.
+            job,title,note=labels.get(key,[ref.group() if ref else 'Project','Project assignment','Details have not been published yet.'])
+            state=STATUSES.get(v.get('status'),'invalid')
+            t=float(v['updated'])
+            if not math.isfinite(t) or not 0<t<=now+10:raise ValueError()
+            if state=='assigned' and v.get('boot')!=BOOT:state='interrupted'
+            if state=='assigned' and now-t>1800:state='stale'
+            owner=str(v.get('owner') or '')
+            if owner.startswith('claude-code-'):agent='opus'
+            elif owner.startswith('qwen-'):agent='qwen'
+            elif not owner or owner.startswith('codex-'):agent='codex'
+            else:raise ValueError()
+            token=hashlib.sha256(key.encode()).hexdigest()[:16]
+            yield dict(id=job,title=title,note=note,agent=agent,state=state,at=t,
+                       source='ledger',ref='ledger-'+token,checked=False,
+                       started=t if state=='assigned' else None,
+                       ended=t if state=='done' else None,duration=None)
+        except (ValueError,KeyError,TypeError,OverflowError):
+            skipped+=1
+    if skipped:warnings.append(f'Project records skipped due to missing or invalid data: {skipped}.')
+
 
 def worker_record(root,path,labels,now):
     job=path.name
@@ -71,7 +85,7 @@ def worker_record(root,path,labels,now):
     who,title,note=labels.get(job,[role,'Worker assignment','No public summary yet.'])
     if who!=role:raise ValueError('Conflicting role')
     at=event['ended'] or event['started'] or path.stat().st_mtime
-    event.update(title=title,note=note,at=at)
+    event.update(title=title,note=note,at=at,source='worker',ref='worker-'+job)
     return event
 
 def snapshot(root=ROOT,db=DB):
@@ -80,9 +94,9 @@ def snapshot(root=ROOT,db=DB):
     now=time.time()
     events=[]; warnings=[]
     try:
-        events.extend(pm_tasks(db,labels,now))
+        events.extend(pm_tasks(db,labels,now,warnings))
     except (OSError,sqlite3.Error,ValueError,KeyError,TypeError):
-        warnings.append('The project ledger is unavailable. Codex status is unconfirmed.')
+        warnings.append('The project ledger is unavailable. Direct assignments are unconfirmed.')
     path=root/'runs'
     if not path.is_dir() or path.resolve()!=path:
         warnings.append('Worker records are unavailable.')

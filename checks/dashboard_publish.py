@@ -53,6 +53,33 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual({e["id"]: e["state"] for e in report["events"]},
                          {"AS-901": "stale", "AS-900": "review"})
 
+    def test_claude_code_owner_shows_as_engineer(self):
+        with closing(sqlite3.connect(self.db)) as db:
+            row = dict(role="researcher", objective="AS-902", status="completed",
+                       owner="claude-code-0000", evidence="SECRET-PATH",
+                       updated=time.time() - 60, boot=app.BOOT)
+            db.execute("INSERT INTO tasks VALUES (?,?,?)",
+                       ("AS-902", "anatomical-studio", json.dumps(row)))
+            db.commit()
+        agents = {e["id"]: e["agent"] for e in app.snapshot(self.root, self.db)["events"]}
+        self.assertEqual((agents["AS-902"], agents["AS-901"]), ("opus", "codex"))
+
+    def test_bad_ledger_row_does_not_hide_following_records(self):
+        with closing(sqlite3.connect(self.db)) as db:
+            row = dict(role="builder", objective="AS-1200", status="completed",
+                       owner="claude-code-0000", updated=time.time()-10)
+            for key,record in [("bad", "SECRET-BROKEN"), ("date", json.dumps(dict(row, updated="NaN"))),
+                               ("SECRET-TASK", json.dumps(row))]:
+                db.execute("INSERT INTO tasks VALUES (?,?,?)", (key, "anatomical-studio", record))
+            db.commit()
+        report = app.snapshot(self.root, self.db)
+        self.assertIn("2", report["warnings"][0])
+        self.assertNotIn("SECRET", json.dumps(report, allow_nan=False))
+        event = next(e for e in report["events"] if e["id"]=="AS-1200")
+        self.assertEqual((event["source"],event["agent"],event["state"]), ("ledger","opus","done"))
+        self.assertFalse(event["checked"])
+        self.assertEqual(len({e["ref"] for e in report["events"]}), 3)
+
     def test_only_exact_review_receipt_counts(self):
         for change, approved in [({"elapsed": 5}, False),
                                  ({"response_sha256": "1" * 64}, False), ({}, True)]:
