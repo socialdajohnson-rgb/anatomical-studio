@@ -1,6 +1,6 @@
 # Public CT selection | Pilot 0.1
 
-**0 of 3 selected.** Collection documentation reviewed on 13 December 2026. No scans or manifests retrieved. [AS-008](../evidence/AS-008.md) read public catalog sizes for every CT series in both pools. Adult eligibility, full coverage, IDC sizes, rights for each chosen series and checksums remain unverified.
+**0 of 3 selected.** Collection documentation reviewed on 13 December 2026. No scans or manifests retrieved. [AS-008](../evidence/AS-008.md) read public catalog sizes for every CT series in both pools. AS-126 matched all candidate metadata and IDC sizes. Header eligibility, coverage, per-series rights confirmation and object checksums remain open. See [the bounded A/B cohort rule](../evidence/AS-126.md). It must pass independent tests before use. Unknown and conflicting evidence stays ineligible.
 
 ## Recommended sources
 

@@ -4,7 +4,9 @@
 
 **Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. AS-026 was integrated with corrections in [AS-101](evidence/AS-101.md). Check [AS-032](evidence/AS-032.md) and run `python3 tools/review_queue.py --brief`. Refill useful work before a deep review. Use the reserve procedure in agents/README.md. Do not replay returned work.
 
-**Opus availability** · AS-089 hit the subscription limit at 09:24 Pacific on 14 December. The reported reset is 13:10 Pacific today. Do not replay AS-089. Before the reset, continue local reviews and tests only. On the first eligible return, check the live queue, stop signal, subscription, ledger and worker unit, then launch the untouched reserve once with `python3 tools/return_to_studio.py start-batch` if still idle. Verify dispatch. Update this note after recovery. See [the record](evidence/AS-101.md).
+**Opus availability** · AS-089 hit the subscription limit at 09:24 Pacific on 14 December. The reported reset is 13:10 Pacific today. Do not replay AS-089. Before the reset, continue independent pilot work without Opus calls. On the first eligible return, check the live queue, stop signal, subscription, ledger and worker unit, then launch the untouched reserve once with `python3 tools/return_to_studio.py start-batch` if still idle. Verify dispatch. Update this note after recovery. See [the record](evidence/AS-101.md).
+
+**Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
 **Destination** · Anyone can turn their own scan into interactive art with a local guide. Build first on Alex’s workstation. Optimize for other computers later.
 
@@ -15,7 +17,7 @@
 | Project home and decision record | Recorded in local Git and workstation conductor |
 | Opus 5.5 | Eight technical assignments integrated. AS-015 returned for correction. Check the dashboard for drafts. |
 | Qwen 35B A3B | Three local CPU assignments reviewed |
-| Claude Code session | Helped verify the dashboard. AS-008 through AS-011 await Codex review. |
+| Claude Code session | Helped verify the dashboard. AS-008 and AS-009 catalog work checked. AS-010 and AS-011 await integration review. |
 | Synthetic geometry | Reopened twice, three deliberate faults rejected |
 | CT workflow and local patient guide | Pending |
 
@@ -25,11 +27,11 @@
 
 **AS-008 size check complete** · [CT sizes and budget proposal](evidence/AS-008.md). Three scans need at most 1.7 GiB, or 1 GiB with per-scan limits. Software and model weights are about 5 GiB. No scans downloaded.
 
-**Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. The [setup runbook](plan/setup.md) awaits technical review. The public IDC metadata index and pydicom archives are staged and hash-checked. No software installed or scans downloaded.
+**Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs. No real scans downloaded.
 
 **Storage** · Alex approved 1 TB of local project space at PM discretion. See [limits, staged files and verification](evidence/AS-125.md).
 
-**Next action** · Review the isolated reader setup and verify the candidate list against the public catalog. Continue offline intake tests while Opus waits. The 1 TB storage allowance is recorded.
+**Next action** · Test eligibility evidence for the first two public cases and verify download limits and exact object sizes before acquiring the first series. Continue independent pilot tasks when blocked.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
@@ -38,7 +40,7 @@ Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the 
 ## Resume without a transcript
 
 1. Read [AGENTS.md](AGENTS.md) and [decisions](plan/decisions.md). Use the workstation-conductor skill. In /home/alex/Projects/workstation-bridge run `.venv/bin/python conductor.py context anatomical-studio` and `.venv/bin/python conductor.py doctor`. Check the live task owner before dispatching anything. Existing unrelated warnings are described in [the kickoff record](evidence/kickoff.md).
-2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). Review AS-008 through AS-011 and plan/setup.md before any setup. The transfer and geometry suites now run in tools/verify.sh. Review the candidate list suite separately. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
+2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). AS-008 and AS-009 metadata and candidate order checked in AS-126. Review AS-010 and AS-011 before acquisition and the remaining setup before installing segmentation software. The offline verification suite now includes the pinned readers and candidate list. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
 3. Use [the agent runbook](agents/README.md) and local skills only as needed. Read the [full pilot plan](plan/Anatomical-Studio-Plan.md) for acceptance criteria. The [roadmap](plan/Anatomical-Studio-Roadmap.pdf) is the original planning snapshot. Update this page and the ledger before handing off again.
 
 [Calibration render](delivery/calibration/Calibration.png) · [Editable Blender copy](delivery/calibration/Calibration.blend) · [Evidence](evidence/kickoff.md)

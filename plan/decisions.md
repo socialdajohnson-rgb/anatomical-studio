@@ -11,5 +11,7 @@
 
 7. **Storage.** Alex approved up to 1 TB (1,000,000,000,000 bytes) for project data at PM discretion. Use local Linux storage only. Retain 100 GB free for workstation use as a PM operating margin. Keep initial pilot transfer limits of 2 GiB for public scans and 6 GiB for setup. These are working limits within the ceiling. No change to privacy, spending, system or background worker scope. See [AS-125](../evidence/AS-125.md).
 
+8. **Standing PM discretion, 14 December.** Alex authorized decisions that would otherwise pause progress. Apply this to the existing pilot in chat and on hourly returns. Proceed with reviewed, isolated tooling and bounded public data retrieval. Document choices, preserve failures and switch to independent work if an external dependency stalls. Existing privacy, zero spend, device and release boundaries remain. Final creative acceptance stays with Alex.
+
 ## Later
 Small-model selection for the on-device guide, setup on other hardware, interactive styling, offline usability study and privacy tests. Wider CT coverage, MRI or autonomous development need separate scoping. Medical interpretation is outside this product.

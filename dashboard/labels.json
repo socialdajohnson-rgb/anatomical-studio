@@ -636,6 +636,11 @@
       "AS-125",
       "Project storage and public catalog",
       "Check the 1 TB ceiling, available space and official public catalog files."
+    ],
+    "d090a495ffac": [
+      "AS-126",
+      "Pilot readers and project autonomy",
+      "Keep work moving under standing approval and verify the public catalog in isolation."
     ]
   }
 }

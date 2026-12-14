@@ -8,6 +8,10 @@ Pilot uses public or synthetic inputs only. No personal information in Git, LLM 
 
 One milestone and one main implementation task at a time. Maintain the daily handoff in START_HERE.md with evidence and next action. Report once per active day around 17:00 Pacific and immediately at material milestones or blockers. Deduplicate on the day, stop when paused or delivered. Keep the daily check read-only. Questions for Alex should concern a real change in scope, privacy, finances, safety or creative intent.
 
+## Standing PM authority · 14 December 2026
+
+Alex delegated routine decisions to keep Anatomical Studio moving, including on hourly returns. Choose and record the approach, rationale, evidence and next step. The PM may schedule and review work, acquire eligible public pilot data after source, rights, size, transfer and privacy checks, and install inspected, pinned tools in isolated project directories. Use the existing project ledger. No repeated sign-off for these decisions. If a dependency stalls, continue independent work toward the same milestone. Keep agents bounded to their work orders. Preserve Alex’s final artistic judgment, the public or synthetic pilot scope, zero new spend, privacy and system boundaries. Do not count pending human review as passed.
+
 ## Storage
 
 Alex approved 1 TB of local project space at PM discretion on 14 December. See evidence/AS-125.md. Before bulk writes or downloads, run `python3 tools/storage.py --extra-bytes N` with the peak additional bytes including scratch and copies. Stop on failure or unknown size. Keep all large files in this project and preserve scan transfer limits. The allowance does not change the automation's scope.
