@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomical Studio · Three-plane review</title>
+<style>
+:root{color-scheme:dark;--mint:#9fe5cf;--dim:#aec0c5;--line:#2e4149;--dark:#0c161b;font:15px/1.5 system-ui,sans-serif;background:var(--dark);color:#f3f8f7}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0 auto;padding:clamp(16px,3vw,40px);max-width:2200px}header,section,nav,.controls,.caption{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}strong{font-weight:650}h1{font-size:clamp(24px,2.5vw,40px);letter-spacing:-.04em;line-height:1.2;margin:0 0 .3em}p{margin:0;color:var(--dim)}section{margin:24px 0}small,.kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);font-weight:600}
+button,input{accent-color:var(--mint);cursor:pointer}button{font:inherit;background:#182830;border:1px solid #41555f;color:#eef6f6;border-radius:8px;padding:6px 12px}button:hover,button:focus-visible{border-color:var(--mint);color:var(--mint)}
+button[disabled]{opacity:.5;cursor:default}input[type=range]{width:clamp(98px,11vw,220px);min-width:0}label{display:flex;align-items:center;gap:7px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}article{background:#121f26;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.caption,nav{padding:13px 16px;gap:8px;flex-wrap:nowrap}.caption span{font-weight:650;font-size:17px}.caption button{font-size:13px}nav input[type=range]{flex:1}output{font:13px ui-monospace,monospace;color:var(--mint);white-space:nowrap}
+.viewport{background:#000;height:clamp(260px,33vw,67vh);display:flex;align-items:center;justify-content:center}
+.frame{position:relative;cursor:crosshair;overflow:hidden}.frame canvas{display:block;width:100%;height:100%}
+.line{position:absolute;pointer-events:none;opacity:.75;background:#65ffd3}.v{top:0;bottom:0;width:1px}.h{left:0;right:0;height:1px}
+main.single{grid-template-columns:1fr}.single .viewport{height:68vh}.single article:not(.focus){display:none}footer{color:var(--dim);font-size:12px;max-width:1080px;border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+#status{color:var(--mint);margin:16px 0}#help{margin-top:15px;font-size:14px}#brand{display:flex;gap:10px;align-items:center}#brand i{display:inline-block;width:24px;height:24px;border:2px solid var(--mint);border-radius:50% 50% 25% 50%;transform:rotate(35deg);box-shadow:inset 0 0 0 4px var(--dark),inset 0 0 0 5px var(--mint)}
+@media(max-width:900px){main{grid-template-columns:1fr}.viewport{height:56vh}.controls{gap:12px}section{margin:16px 0}nav input[type=range]{width:60px}}
+</style>
+</head>
+<body>
+<header><div id="brand"><i></i><strong>Anatomical Studio</strong></div><div class="kicker">Public pilot · A1 &nbsp; / &nbsp; Local file</div></header>
+<section><div><h1>Three-plane review</h1><p>Explore the same point from three directions. Coverage review pending.</p></div>
+<div id="controls" class="controls" hidden>
+<label>Brightness<input id="light" type="range" min="-1000" max="1000" value="0"></label>
+<label>Contrast<input id="contrast" type="range" min="-3" max="3" step=".1" value="0"></label>
+<label><input id="lines" type="checkbox" checked>Crosshairs</label>
+<button id="reset">Reset view</button>
+</div></section>
+<p id="status" role="status">Verifying the local volume…</p>
+<main id="panels"></main>
+<p id="help">Click a point to align the other views. Use a slider or scroll over a view to move through slices. Press Esc to leave an enlarged view.</p>
+<footer>Recreational visualization only. No medical interpretation. Display adjustments leave source values unchanged. Keep this file local, as it contains image data.<br>
+Roth, H., Farag, A., Turkbey, E. B., Lu, L., Liu, J., &amp; Summers, R. M. (2016). Data From Pancreas-CT (Version 2) [Data set]. The Cancer Imaging Archive. https://doi.org/10.7937/K9/TCIA.2016.tNB1kqBU · NCI Imaging Data Commons · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · Reformatted, scaled and displayed in grayscale.</footer>
+<script id="volume" type="application/octet-stream">@@DATA@@</script>
+<script>
+'use strict';
+/* CORE */
+const meta=@@META@@;
+const $=id=>document.getElementById(id);
+const {shape, spacing}=meta, panels=$('panels');
+const titles=['Axial','Coronal','Sagittal'];
+const middle=()=>shape.map(n=>Math.floor(n/2));
+let point=middle(), frames=[], voxels, focus=-1;
+function size(view){
+  const {clientWidth:w,clientHeight:h}=view.box;
+  const width=Math.min(w,h*view.grid.aspect);
+  view.frame.style.width=width+'px';view.frame.style.height=width/view.grid.aspect+'px';
+}
+function draw(){
+  const span=meta.high-meta.low;
+  const width=span*2**(-Number($('contrast').value));
+  const low=(meta.high+meta.low-width)/2-Number($('light').value)*span/1000;
+  for(const v of frames){
+    const g=v.grid;
+    v.slider.value=point[g.axis];
+    v.output.textContent=(point[g.axis]+1)+' / '+shape[g.axis];
+    const [x,y]=crosshair(g,point);
+    v.v.style.left=x*100+'%';v.h.style.top=y*100+'%';
+    v.h.hidden=v.v.hidden=!$('lines').checked;
+    sampleFrame(shape,g,point,voxels,v.image.data,low,low+width);
+    v.ctx.putImageData(v.image,0,0);
+    size(v);
+  }
+}
+function expand(index){
+  focus=focus===index?-1:index;
+  panels.classList.toggle('single',focus!==-1);
+  frames.forEach((v,i)=>{v.article.classList.toggle('focus',i===focus);v.expand.textContent=i===focus?'All views':'Enlarge'});
+  draw();
+}
+function makePanel(title,axis){
+  const grid=planeGrid(shape,spacing,axis);
+  const article=document.createElement('article');
+  article.innerHTML='<div class="caption"><span>'+title+'</span><button>Enlarge</button></div>'+
+    '<div class="viewport"><div class="frame"><canvas></canvas><i class="line v"></i><i class="line h"></i></div></div>'+
+    '<nav><button aria-label="Previous '+title+' slice">−</button><input type="range" min="0" aria-label="'+title+' slice"><button aria-label="Next '+title+' slice">+</button><output></output></nav>';
+  panels.appendChild(article);
+  const q=s=>article.querySelector(s);
+  const frame=q('.frame'),slider=q('input'),canvas=q('canvas'),button=q('.caption button');
+  canvas.width=grid.width;canvas.height=grid.height;
+  canvas.setAttribute('aria-label',title+' view');
+  const ctx=canvas.getContext('2d',{alpha:false});
+  const image=ctx.createImageData(grid.width,grid.height);
+  slider.max=shape[axis]-1;
+  slider.oninput=()=>{point[axis]=Number(slider.value);draw()};
+  const move=step=>{point[axis]=Math.min(shape[axis]-1,Math.max(0,point[axis]+step));draw()};
+  q('nav button').onclick=()=>move(-1);q('nav button:last-of-type').onclick=()=>move(1);
+  frame.onclick=e=>{const b=frame.getBoundingClientRect();point=pick(grid,point[axis],(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height);draw()};
+  frame.addEventListener('wheel',e=>{if(!e.ctrlKey){e.preventDefault();move(Math.sign(e.deltaY))}},{passive:false});
+  button.onclick=()=>expand(axis);
+  return {grid,frame,slider,article,ctx,image,expand:button,output:q('output'),box:q('.viewport'),v:q('.v'),h:q('.h')};
+}
+async function start(){
+  const encoded=$('volume').textContent;
+  const decoded=atob(encoded),raw=new Uint8Array(decoded.length);
+  for(let i=0;i<raw.length;i++)raw[i]=decoded.charCodeAt(i);
+  $('volume').remove();
+  const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'));
+  const buffer=await new Response(stream).arrayBuffer();
+  if(buffer.byteLength!==shape[0]*shape[1]*shape[2]*meta.bytes)throw Error();
+  const hash=await crypto.subtle.digest('SHA-256',buffer);
+  if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==meta.digest)throw Error();
+  if(new Uint8Array(new Uint16Array([1]).buffer)[0]!==1)throw Error();
+  voxels=meta.bytes===2?new Int16Array(buffer):new Float32Array(buffer);
+  frames=titles.map(makePanel);
+  $('status').textContent='Volume verified · Three synchronized views · Display scaled to physical spacing';
+  $('controls').hidden=false;
+  for(const id of ['light','contrast','lines']) $(id).oninput=draw;
+  $('reset').onclick=()=>{point=middle();$('lines').checked=true;$('light').value=$('contrast').value=0;expand(-1)};
+  window.onresize=()=>frames.forEach(size);
+  window.onkeydown=e=>{if(e.key==='Escape')expand(-1)};
+  draw();
+}
+start().catch(()=>{$('status').textContent='Unable to verify the local volume. Use an up-to-date desktop browser and the original file.';panels.replaceChildren()});
+</script>
+</body></html>

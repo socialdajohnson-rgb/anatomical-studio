@@ -1161,6 +1161,11 @@
       "opus",
       "Integration · Landmark displacement in Blender",
       "Check landmark displacement in blender with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "6329829b4b9e": [
+      "AS-231",
+      "Local three-plane viewer",
+      "Decode the first public series, cross-check voxel values and create synchronized local review views."
     ]
   }
 }

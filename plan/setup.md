@@ -1,10 +1,10 @@
 # Isolated tool setup | Metadata environment verified
 
-Drafted by Claude Code on 13 December 2026 for Codex review. Storage approved on 14 December. [AS-125](../evidence/AS-125.md) staged the IDC index and pydicom wheels. Recheck their hashes before reuse. AS-126 installed only the local metadata readers. The segmentation and viewer steps still need technical review. Facts cite TotalSegmentator v2.18.0 source as read on 13 December 2026.
+Drafted by Claude Code on 13 December 2026 for Codex review. Storage approved on 14 December. [AS-125](../evidence/AS-125.md) staged the IDC index and pydicom wheels. Recheck their hashes before reuse. AS-126 installed the local metadata readers. AS-231 added NumPy for local decoding and three-plane display. The segmentation and viewer steps still need technical review. Facts cite TotalSegmentator v2.18.0 source as read on 13 December 2026.
 
 ## Order of work
 
-1. **Metadata readers installed** · Python 3.12 with pydicom 3.0.2 and DuckDB 2.0.1. See [AS-126](../evidence/AS-126.md) and the offline rebuild instructions below.
+1. **Metadata readers installed** · Python 3.12 with pydicom 3.0.2, DuckDB 2.0.1 and NumPy 2.2.6. See [AS-126](../evidence/AS-126.md) and the offline rebuild instructions below.
 2. **Segmentation venv** · `.venv/seg`. Choose the CPU route (about 2.6 GiB) or the GPU route (about 5.2 GiB) first. Resolve once, save the full requirements with hashes, then install only with `--require-hashes`. Install no source distributions without review, because building them runs their code.
 3. **3D Slicer 5.12.4** · Download the Linux archive (498,717,156 bytes) and check the published SHA-512 before extracting into its own application directory beside Blender. Confirm from Slicer's documentation how to keep its settings and database private before first launch. That option is not verified here.
 
@@ -31,9 +31,10 @@ set -eu
 umask 077
 sha256sum -c evidence/AS-125.sha256
 sha256sum -c evidence/AS-126.sha256
+sha256sum -c evidence/AS-231.sha256
 python3 tools/storage.py --extra-bytes 1073741824
 test ! -e .venv/meta
 python3 -m venv --without-pip .venv/meta
-PIP_CONFIG_FILE=/dev/null TMPDIR="$PWD/private/as126" python3 -I -m pip --isolated --disable-pip-version-check --no-cache-dir --python .venv/meta install --no-index --no-deps --only-binary=:all: --require-hashes --find-links private/as125 --find-links private/as126 -r plan/readers.lock
+PIP_CONFIG_FILE=/dev/null TMPDIR="$PWD/private/as126" python3 -I -m pip --isolated --disable-pip-version-check --no-cache-dir --python .venv/meta install --no-index --no-deps --only-binary=:all: --require-hashes --find-links private/as125 --find-links private/as126 --find-links private/as231 -r plan/readers.lock
 .venv/meta/bin/python -I checks/public_readers.py
 ```
