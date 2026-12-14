@@ -1,0 +1,5 @@
+Worker: opus
+AS-174 | Check source to output sample equality.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Implement a reference function with interface probe(volume, samples, tolerance) to maximum absolute error. Nonempty samples of [z,y,x,value] have distinct in-range indices. Volume z,y,x rectangular and nonempty. Nonnegative absolute tolerance. Reject if any difference exceeds it. Include small unittest smoke controls. No main block.
+Include corners, interior asymmetric impulse, negative indexing and one sample just beyond tolerance.

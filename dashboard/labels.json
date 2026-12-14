@@ -861,6 +861,306 @@
       "opus",
       "Verify source stack to preview correspondence",
       "Build a tiny asymmetric synthetic z,y,x volume with per-slice slopes/intercepts and shuffled physical input."
+    ],
+    "3463d316307f": [
+      "AS-171",
+      "Refresh engineering assignments",
+      "Prepare bounded synthetic work for the transition from local image review to an editable model."
+    ],
+    "AS-172": [
+      "opus",
+      "Decode packed signed rows",
+      "Alternate pad bits, byte boundaries and asymmetric ramp to catch transposition."
+    ],
+    "AS-173": [
+      "opus",
+      "Keep rescaling paired with position",
+      "Reverse order, shuffle and change only the middle transform. Detect applying the first slope to all."
+    ],
+    "AS-174": [
+      "opus",
+      "Check source to output sample equality",
+      "Include corners, interior asymmetric impulse, negative indexing and one sample just beyond tolerance."
+    ],
+    "AS-175": [
+      "opus",
+      "Physical preview aspect correction",
+      "Check transposed grids, anisotropic pixels, rational half ties and extreme ratios."
+    ],
+    "AS-176": [
+      "opus",
+      "Map preview selections back to voxels",
+      "Verify half-open border, non-square scaling, downsampling and an even center tie."
+    ],
+    "AS-177": [
+      "opus",
+      "Prepare synchronized crosshairs",
+      "Use noncubic shapes, edge positions and all three inverse reconstructions."
+    ],
+    "AS-178": [
+      "opus",
+      "Create privacy-safe grayscale review frames",
+      "Independently parse lengths, CRCs, decoded samples, odd widths and no ancillary chunks."
+    ],
+    "AS-179": [
+      "opus",
+      "Bind scan spacing to output grid",
+      "Tilted handed basis, unequal scales, nonzero origin, orthonormality within 1e-6 and cell-center convention."
+    ],
+    "AS-180": [
+      "opus",
+      "Audit redundant coordinate metadata",
+      "Allow small roundoff, catch accumulated drift across long extent, near-coincident reflected tiny grid and offsets."
+    ],
+    "AS-181": [
+      "opus",
+      "Protect orientation on lossless grid permutations",
+      "Generate all 48 signed permutations, check inverse and anisotropic examples."
+    ],
+    "AS-182": [
+      "opus",
+      "Match segmentation labels to objects",
+      "Permute numeric IDs, unknown codes, same-count side swaps and empty masks. Count cannot prove side identity."
+    ],
+    "AS-183": [
+      "opus",
+      "Flag masks touching the volume edge",
+      "Singleton dimensions count both opposing faces, asymmetric reversed indices, edge and interior points."
+    ],
+    "AS-184": [
+      "opus",
+      "Track disconnected mask components",
+      "Diagonal contacts, sparse huge shape, thin bridge, permutation, no silent cleanup."
+    ],
+    "AS-185": [
+      "opus",
+      "Quantify per-plane contour overlays",
+      "Diagonal contact, hollow shape, single row, borders and translation inside margin."
+    ],
+    "AS-186": [
+      "opus",
+      "Bind exported voxel faces to the scanner grid",
+      "Opposing face midpoints, neighboring shared faces and anisotropic physical scaling."
+    ],
+    "AS-187": [
+      "opus",
+      "Inspect raw triangle mesh topology",
+      "Tetrahedron, removed face, flipped face and three-way shared edge. No geometry repair."
+    ],
+    "AS-188": [
+      "opus",
+      "Check mesh area and signed orientation",
+      "Translated tetrahedron, winding reversal and independent quadratic/cubic scale laws."
+    ],
+    "AS-189": [
+      "opus",
+      "Verify immutable raw mesh content",
+      "Golden asymmetric coordinates, face order and winding change, negative zero equality and axis mutation."
+    ],
+    "AS-190": [
+      "opus",
+      "Convert raw model coordinates for Blender",
+      "Prove shared relative offsets, no reflection, exact scale direction, origin translation and invalid shape."
+    ],
+    "AS-191": [
+      "opus",
+      "Check three editable object bindings",
+      "Test Blender-style numeric suffixes, lost object, swapped digest, linked mesh data and hidden objects."
+    ],
+    "AS-192": [
+      "opus",
+      "Measure ruler consistency after reopening",
+      "Tiny mirrored tetrahedron even below tolerance, meters-versus-mm error, threshold equality and asymmetry."
+    ],
+    "AS-193": [
+      "opus",
+      "Compose non-destructive overlay pixels",
+      "Check unaltered source, background pixels, opacity endpoints, foreground boundaries and no wrapping."
+    ],
+    "AS-194": [
+      "opus",
+      "Independent tests · Decode packed signed rows",
+      "Alternate pad bits, byte boundaries and asymmetric ramp to catch transposition."
+    ],
+    "AS-195": [
+      "opus",
+      "Independent tests · Keep rescaling paired with position",
+      "Reverse order, shuffle and change only the middle transform. Detect applying the first slope to all."
+    ],
+    "AS-196": [
+      "opus",
+      "Independent tests · Check source to output sample equality",
+      "Include corners, interior asymmetric impulse, negative indexing and one sample just beyond tolerance."
+    ],
+    "AS-197": [
+      "opus",
+      "Independent tests · Physical preview aspect correction",
+      "Check transposed grids, anisotropic pixels, rational half ties and extreme ratios."
+    ],
+    "AS-198": [
+      "opus",
+      "Independent tests · Map preview selections back to voxels",
+      "Verify half-open border, non-square scaling, downsampling and an even center tie."
+    ],
+    "AS-199": [
+      "opus",
+      "Independent tests · Prepare synchronized crosshairs",
+      "Use noncubic shapes, edge positions and all three inverse reconstructions."
+    ],
+    "AS-200": [
+      "opus",
+      "Independent tests · Create privacy-safe grayscale review frames",
+      "Independently parse lengths, CRCs, decoded samples, odd widths and no ancillary chunks."
+    ],
+    "AS-201": [
+      "opus",
+      "Independent tests · Bind scan spacing to output grid",
+      "Tilted handed basis, unequal scales, nonzero origin, orthonormality within 1e-6 and cell-center convention."
+    ],
+    "AS-202": [
+      "opus",
+      "Independent tests · Audit redundant coordinate metadata",
+      "Allow small roundoff, catch accumulated drift across long extent, near-coincident reflected tiny grid and offsets."
+    ],
+    "AS-203": [
+      "opus",
+      "Independent tests · Protect orientation on lossless grid permutations",
+      "Generate all 48 signed permutations, check inverse and anisotropic examples."
+    ],
+    "AS-204": [
+      "opus",
+      "Independent tests · Match segmentation labels to objects",
+      "Permute numeric IDs, unknown codes, same-count side swaps and empty masks. Count cannot prove side identity."
+    ],
+    "AS-205": [
+      "opus",
+      "Independent tests · Flag masks touching the volume edge",
+      "Singleton dimensions count both opposing faces, asymmetric reversed indices, edge and interior points."
+    ],
+    "AS-206": [
+      "opus",
+      "Independent tests · Track disconnected mask components",
+      "Diagonal contacts, sparse huge shape, thin bridge, permutation, no silent cleanup."
+    ],
+    "AS-207": [
+      "opus",
+      "Independent tests · Quantify per-plane contour overlays",
+      "Diagonal contact, hollow shape, single row, borders and translation inside margin."
+    ],
+    "AS-208": [
+      "opus",
+      "Independent tests · Bind exported voxel faces to the scanner grid",
+      "Opposing face midpoints, neighboring shared faces and anisotropic physical scaling."
+    ],
+    "AS-209": [
+      "opus",
+      "Independent tests · Inspect raw triangle mesh topology",
+      "Tetrahedron, removed face, flipped face and three-way shared edge. No geometry repair."
+    ],
+    "AS-210": [
+      "opus",
+      "Independent tests · Check mesh area and signed orientation",
+      "Translated tetrahedron, winding reversal and independent quadratic/cubic scale laws."
+    ],
+    "AS-211": [
+      "opus",
+      "Independent tests · Verify immutable raw mesh content",
+      "Golden asymmetric coordinates, face order and winding change, negative zero equality and axis mutation."
+    ],
+    "AS-212": [
+      "opus",
+      "Independent tests · Convert raw model coordinates for Blender",
+      "Prove shared relative offsets, no reflection, exact scale direction, origin translation and invalid shape."
+    ],
+    "AS-213": [
+      "opus",
+      "Independent tests · Check three editable object bindings",
+      "Test Blender-style numeric suffixes, lost object, swapped digest, linked mesh data and hidden objects."
+    ],
+    "AS-214": [
+      "opus",
+      "Independent tests · Measure ruler consistency after reopening",
+      "Tiny mirrored tetrahedron even below tolerance, meters-versus-mm error, threshold equality and asymmetry."
+    ],
+    "AS-215": [
+      "opus",
+      "Independent tests · Compose non-destructive overlay pixels",
+      "Check unaltered source, background pixels, opacity endpoints, foreground boundaries and no wrapping."
+    ],
+    "AS-216": [
+      "opus",
+      "Integration · Stored values to scaled stack",
+      "Check stored values to scaled stack with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-217": [
+      "opus",
+      "Integration · Sorted volume sample checks",
+      "Check sorted volume sample checks with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-218": [
+      "opus",
+      "Integration · Display footprint to voxel index",
+      "Check display footprint to voxel index with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-219": [
+      "opus",
+      "Integration · Crosshair selection round trip",
+      "Check crosshair selection round trip with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-220": [
+      "opus",
+      "Integration · Cross-plane sample agreement",
+      "Check cross-plane sample agreement with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-221": [
+      "opus",
+      "Integration · Affine consistency at corners",
+      "Check affine consistency at corners with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-222": [
+      "opus",
+      "Integration · Physical coordinate preservation",
+      "Check physical coordinate preservation with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-223": [
+      "opus",
+      "Integration · Label-specific clipping flags",
+      "Check label-specific clipping flags with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-224": [
+      "opus",
+      "Integration · Disconnected edge fragments",
+      "Check disconnected edge fragments with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-225": [
+      "opus",
+      "Integration · Contour overlay preserves source",
+      "Check contour overlay preserves source with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-226": [
+      "opus",
+      "Integration · Half-voxel physical landmarks",
+      "Check half-voxel physical landmarks with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-227": [
+      "opus",
+      "Integration · Closed mesh before measurement",
+      "Check closed mesh before measurement with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-228": [
+      "opus",
+      "Integration · Physical units across export",
+      "Check physical units across export with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-229": [
+      "opus",
+      "Integration · Digest provenance after reopen",
+      "Check digest provenance after reopen with asymmetric examples, deliberate faults and independent expected values."
+    ],
+    "AS-230": [
+      "opus",
+      "Integration · Landmark displacement in Blender",
+      "Check landmark displacement in blender with asymmetric examples, deliberate faults and independent expected values."
     ]
   }
 }

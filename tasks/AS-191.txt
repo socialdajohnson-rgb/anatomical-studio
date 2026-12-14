@@ -1,0 +1,5 @@
+Worker: opus
+AS-191 | Check three editable object bindings.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Implement a reference function with interface bindings(expected,observed) to sorted list of exact three target names kidney_left,kidney_right,spleen. Expected maps names to distinct lowercase 64-hex raw digests. Observed list of dicts name,digest,mesh_key,visible,selectable. Require unique opaque mesh keys, exact name/digest pairing and true bools. Include small unittest smoke controls. No main block.
+Test Blender-style numeric suffixes, lost object, swapped digest, linked mesh data and hidden objects.

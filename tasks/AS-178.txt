@@ -1,0 +1,5 @@
+Worker: opus
+AS-178 | Create privacy-safe grayscale review frames.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Implement a reference function with interface gray_png(rows) to PNG bytes. Input rectangular sequence of nonempty byte strings 8-bit gray, at most 4096 per axis. Only IHDR, IDAT, IEND. Standard zlib, filter zero, no metadata or palette. Include small unittest smoke controls. No main block.
+Independently parse lengths, CRCs, decoded samples, odd widths and no ancillary chunks.

@@ -1,0 +1,5 @@
+Worker: opus
+AS-193 | Compose non-destructive overlay pixels.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Implement a reference function with interface overlay(gray,coords,rgb,alpha) to list of RGB tuples in row-major order. gray rectangular 8-bit integer rows. coords distinct in-bounds [row,col] contour pixels only. rgb 8-bit triple, integer alpha 0..255. Mix by nearest integer using denominator 255. Include small unittest smoke controls. No main block.
+Check unaltered source, background pixels, opacity endpoints, foreground boundaries and no wrapping.

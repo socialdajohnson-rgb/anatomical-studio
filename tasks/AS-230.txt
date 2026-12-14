@@ -1,0 +1,7 @@
+Worker: opus
+AS-230 | Integration · Landmark displacement in Blender.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Design a self-contained unittest.TestCase integration rehearsal using two injected global modules. No target implementations or main block. Build synthetic fixtures and realistic handoff assertions. Explicitly identify assumptions and gaps.
+subject190: to_world(vertices,origin) to transformed xyz list. Finite RAS mm input and shared origin, world axes RAS, (v-origin)/1000 in meters. Do not center structures separately. Reject empty arrays and invalid values.
+subject192: ruler(before,after) to worst per-point displacement in mm. Matched label maps to xyz triples in mm before, meters after, at least four noncoplanar landmarks, shared origin, no fitting. Reject handedness reversal and any displacement above 0.5 mm.
+Check landmark displacement in blender with asymmetric examples, deliberate faults and independent expected values.

@@ -1,0 +1,7 @@
+Worker: opus
+AS-216 | Integration · Stored values to scaled stack.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Design a self-contained unittest.TestCase integration rehearsal using two injected global modules. No target implementations or main block. Build synthetic fixtures and realistic handoff assertions. Explicitly identify assumptions and gaps.
+subject172: unpack_plane(payload, rows, cols, bits, signed) to list of rows. Exactly rows*cols*2 little-endian bytes, at most 4096 by 4096, bits 1..16 and signed strict bool. Clear unused high bits and sign extend if needed.
+subject173: stack(records) to a z,y,x nested list sorted by increasing projected scalar coordinate. Each record has z, pixels (rectangular integer plane), slope positive and intercept. Apply exact per-record linear scaling, finite results, reject duplicate z and shape changes.
+Check stored values to scaled stack with asymmetric examples, deliberate faults and independent expected values.

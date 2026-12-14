@@ -1,0 +1,7 @@
+Worker: opus
+AS-220 | Integration · Cross-plane sample agreement.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Design a self-contained unittest.TestCase integration rehearsal using two injected global modules. No target implementations or main block. Build synthetic fixtures and realistic handoff assertions. Explicitly identify assumptions and gaps.
+subject177: crosshairs(shape,point) to dict keyed axial, coronal, sagittal with [slice,row,col]. Inputs in zyx. Each view fixes z,y,x respectively and retains remaining axes in original order.
+subject174: probe(volume, samples, tolerance) to maximum absolute error. Nonempty samples of [z,y,x,value] have distinct in-range indices. Volume z,y,x rectangular and nonempty. Nonnegative absolute tolerance. Reject if any difference exceeds it.
+Check cross-plane sample agreement with asymmetric examples, deliberate faults and independent expected values.

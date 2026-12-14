@@ -1,0 +1,5 @@
+Worker: opus
+AS-176 | Map preview selections back to voxels.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Implement a reference function with interface pick(shape,plane,index,display,click) to [z,y,x]. shape in zyx, display [height,width], click [row,col], zero based. Axial fixed z, coronal fixed y, sagittal fixed x. Remaining axes in zyx order. Map by floor of normalized pixel center times native size. Include small unittest smoke controls. No main block.
+Verify half-open border, non-square scaling, downsampling and an even center tie.

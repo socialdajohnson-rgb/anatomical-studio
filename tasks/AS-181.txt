@@ -1,0 +1,5 @@
+Worker: opus
+AS-181 | Protect orientation on lossless grid permutations.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Implement a reference function with interface reindex(shape,axes,flips,point) to [new_shape,new_point]. xyz shape positive, axes permutation of 0,1,2 mapping output axes to input axes. Apply per-output bool flips after permutation using size-1. Include small unittest smoke controls. No main block.
+Generate all 48 signed permutations, check inverse and anisotropic examples.

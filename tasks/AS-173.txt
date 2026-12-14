@@ -1,0 +1,5 @@
+Worker: opus
+AS-173 | Keep rescaling paired with position.
+Public recreational scan-to-art engineering pilot, fabricated tiny fixtures only. No external tools, network, real data, clinical inference, installation, file I/O, shell, project access, imports of target modules, top-level actions or execution claims. Return one standalone Python 3.12 module as plain source, no Markdown. Use stdlib only. All indices strict integers excluding bool. Numbers finite and non-boolean. Invalid input raises ValueError with a fixed code. No data echoes, no input mutation. Include assumptions and limits concisely. PM independently verifies results. Target under 230 lines.
+Implement a reference function with interface stack(records) to a z,y,x nested list sorted by increasing projected scalar coordinate. Each record has z, pixels (rectangular integer plane), slope positive and intercept. Apply exact per-record linear scaling, finite results, reject duplicate z and shape changes. Include small unittest smoke controls. No main block.
+Reverse order, shuffle and change only the middle transform. Detect applying the first slope to all.
