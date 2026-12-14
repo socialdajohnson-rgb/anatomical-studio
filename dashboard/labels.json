@@ -331,6 +331,86 @@
       "opus",
       "Review · Test the case freeze rules",
       "Check AS-031 against its contract and report minimal counterexamples."
+    ],
+    "AS-065": [
+      "opus",
+      "Regression · Meter compatibility",
+      "Exercise AS-026 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-066": [
+      "opus",
+      "Regression · Candidate trace replay",
+      "Exercise AS-016 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-067": [
+      "opus",
+      "Regression · Series mixture properties",
+      "Exercise AS-017 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-068": [
+      "opus",
+      "Regression · Budget scaling properties",
+      "Exercise AS-018 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-069": [
+      "opus",
+      "Regression · Space conversion round trips",
+      "Exercise AS-019 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-070": [
+      "opus",
+      "Regression · Recovery state transitions",
+      "Exercise AS-020 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-071": [
+      "opus",
+      "Regression · Manifest isolation",
+      "Exercise AS-021 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-072": [
+      "opus",
+      "Regression · Streaming equivalence",
+      "Exercise AS-022 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-073": [
+      "opus",
+      "Regression · Chirality invariants",
+      "Exercise AS-023 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-074": [
+      "opus",
+      "Regression · Visual flag truth table",
+      "Exercise AS-024 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-075": [
+      "opus",
+      "Regression · Frozen run permutations",
+      "Exercise AS-025 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-076": [
+      "opus",
+      "Regression · Read cancellation accounting",
+      "Exercise AS-027 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-077": [
+      "opus",
+      "Regression · Archive accounting properties",
+      "Exercise AS-028 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-078": [
+      "opus",
+      "Regression · Synthetic fault isolation",
+      "Exercise AS-029 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-079": [
+      "opus",
+      "Regression · Software cost invariants",
+      "Exercise AS-030 across many synthetic combinations using independent expected outcomes."
+    ],
+    "AS-080": [
+      "opus",
+      "Regression · Reserve exposure histories",
+      "Exercise AS-031 across many synthetic combinations using independent expected outcomes."
     ]
   }
 }
