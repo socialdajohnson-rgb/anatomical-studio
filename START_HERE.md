@@ -2,7 +2,9 @@
 
 [Open the agent dashboard](delivery/dashboard/index.html) · [Activity and verification](evidence/AS-006.md)
 
-**Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. AS-026 is on hold for a transfer compatibility issue. Check [AS-032](evidence/AS-032.md) and run `python3 tools/review_queue.py --brief`. Refill useful work before a deep review. Use the reserve procedure in agents/README.md. Do not replay returned work.
+**Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. AS-026 was integrated with corrections in [AS-101](evidence/AS-101.md). Check [AS-032](evidence/AS-032.md) and run `python3 tools/review_queue.py --brief`. Refill useful work before a deep review. Use the reserve procedure in agents/README.md. Do not replay returned work.
+
+**Opus availability** · AS-089 hit the subscription limit at 09:24 Pacific on 14 December. The reported reset is 13:10 Pacific today. Do not replay AS-089. Before the reset, continue local reviews and tests only. On the first eligible return, check the live queue, stop signal, subscription, ledger and worker unit, then launch the untouched reserve once with `python3 tools/return_to_studio.py start-batch` if still idle. Verify dispatch. Update this note after recovery. See [the record](evidence/AS-101.md).
 
 **Destination** · Anyone can turn their own scan into interactive art with a local guide. Build first on Alex’s workstation. Optimize for other computers later.
 
@@ -11,7 +13,7 @@
 | Work | Status |
 |---|---|
 | Project home and decision record | Recorded in local Git and workstation conductor |
-| Opus 5.5 | Four technical assignments integrated. AS-015 returned for correction. Check the dashboard for drafts. |
+| Opus 5.5 | Five technical assignments integrated. AS-015 returned for correction. Check the dashboard for drafts. |
 | Qwen 35B A3B | Three local CPU assignments reviewed |
 | Claude Code session | Helped verify the dashboard. AS-008 through AS-011 await Codex review. |
 | Synthetic geometry | Reopened twice, three deliberate faults rejected |
