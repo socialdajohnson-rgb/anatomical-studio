@@ -146,7 +146,7 @@ def summary():
 
 def integrations():
     result={}
-    for i in range(81,101):
+    for i in (*range(81,101), *range(129,159)):
         try:
             state,raw=load(f'AS-{i:03}')
             result[i]=test_source(raw,True) if raw is not None else state

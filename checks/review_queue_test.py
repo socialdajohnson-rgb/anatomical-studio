@@ -2,6 +2,7 @@
 from pathlib import Path
 import unittest, sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+from unittest.mock import patch
 import review_queue as q
 
 class Reports(unittest.TestCase):
@@ -35,6 +36,21 @@ class Reports(unittest.TestCase):
                         q.advisory(job,target,status,data)
                 else:
                     self.assertEqual(q.advisory(job,target,status,data),'clarify')
+
+    def test_reserved_integrations_stay_in_triage(self):
+        def response(job):
+            if job == 'AS-129':
+                return 'review', b'def test_a(): pass'
+            if job == 'AS-158':
+                return 'review', b'import os'
+            return 'queued', None
+        with patch.object(q,'load',side_effect=response):
+            states=q.integrations()
+        self.assertEqual(len(states),50)
+        self.assertEqual(states[129],'1 tests (unrun)')
+        self.assertEqual(states[158],'inspect')
+        self.assertNotIn(127,states)
+        self.assertNotIn(159,states)
 
     def test_parse_only(self):
         self.assertIn('unrun',q.test_source(b'raise Exception("never run")\ndef test_x():pass'))
