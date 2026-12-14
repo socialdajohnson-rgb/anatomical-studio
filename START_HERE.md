@@ -6,7 +6,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · [Subscription recovery verified](evidence/AS-159.md) at 13:23 Pacific on 14 December. AS-090 returned for review and the unit advanced to AS-091. Check live status before any action. Never restart a running unit or replay AS-089. [AS-128](evidence/AS-128.md) expanded the reserve from 33 to 63 orders before this launch. Use the dashboard and brief report for current counts.
+**Opus availability** · AS-176 received a subscription hold at 15:28 Pacific on 14 December. Automatic recovery confirmed waiting, earliest 18:21 Pacific. Leave the manifest intact. Never replay AS-176. Check the timer and the live unit before any action. AS-177 is next with 54 untouched jobs at the checkpoint. See [AS-171](evidence/AS-171.md).
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -21,7 +21,7 @@
 | Qwen 35B A3B | Three local CPU assignments reviewed |
 | Claude Code session | Helped verify the dashboard. AS-008 and AS-009 catalog work checked. AS-010 and AS-011 verified with the first public series. |
 | Synthetic geometry | Reopened twice, three deliberate faults rejected |
-| CT workflow and local patient guide | First public series received. Local decoding, coverage, modeling and guide pending. |
+| CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
 
 **Synthetic intake** · [AS-124 checks](evidence/AS-124.md) cover selection, series identity and a lower-bound memory estimate. All 66 examples matched after review. Next inspect AS-029 and rehearse selection and identity with AS-081 and AS-082 offline. Review AS-083 and AS-084 as their dependencies become available. AS-089 stays blocked.
 
@@ -35,7 +35,9 @@
 
 **First public series received** · [AS-161](evidence/AS-161.md) verified 251 objects totaling 131,902,788 bytes. Integrity, identity and geometry checks passed. Visual coverage pending. Use the existing local bytes only. Do not repeat the acquisition.
 
-**Next action** · Verify local pixel decoding and make three-plane review views of the first public candidate. Keep images local. Confirm coverage before accepting A. Keep C reserved.
+**Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
+
+**Next action** · Confirm visual coverage of both kidneys and spleen before accepting A. Keep C reserved. While human review is pending, test the synthetic scan-to-model handoff and verify the isolated segmentation setup.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 

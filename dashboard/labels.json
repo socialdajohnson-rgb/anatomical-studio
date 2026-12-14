@@ -1165,7 +1165,7 @@
     "6329829b4b9e": [
       "AS-231",
       "Local three-plane viewer",
-      "Decode the first public series, cross-check voxel values and create synchronized local review views."
+      "Verified all 65,798,144 samples. Three linked local views are ready for coverage review."
     ]
   }
 }
