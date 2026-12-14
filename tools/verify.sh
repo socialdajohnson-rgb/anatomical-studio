@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+sha256sum -c --quiet evidence/baseline.sha256
+sha256sum -c --quiet evidence/first-run.sha256
+for d in references/upstream references/upstream/pydicom; do (cd "$d" && sha256sum -c --quiet SHA256SUMS); done
+python3 checks/control_test.py
+python3 checks/palette.py runs/AS-003/*/response.txt | cmp - evidence/palette.json
+python3 checks/run.py runs/AS-002/integrated | cmp - evidence/AS-002-integrated.json
+cmp evidence/AS-002-review.json evidence/AS-002-integrated.json
+echo 'PASS | Kickoff files, guarded dispatch tests, palette, reopened synthetic Blender scene and three negative controls. No model requests.'

@@ -1,0 +1,2 @@
+# Project context for supervised local sessions
+Read AGENTS.md and the current task only. Blinded or text-only assignments may carry the relevant subset in the packet. Do not assume tool permissions. Public/synthetic data only. No medical interpretation. Return candidate files, assumptions and limitations to the manager. Do not edit checks, evidence or central status. Follow the work order's requested response format.

@@ -1,0 +1,11 @@
+{
+  "task": "AS-004",
+  "role": "qwen",
+  "base": "b993d9bb85d63ee107b612f9132687450e7e2e06",
+  "packet": "7eba3922674290d6f7bb41f172ba199b4152991f596aec4bbddaccd826001ad8",
+  "start_epoch": 1797232113.8096163,
+  "manager_pid": 19204,
+  "boot": "f1027f25-ed60-4340-bd4a-52e770ccd631",
+  "branch": "worker/AS-004-1",
+  "status": "pending-review"
+}
