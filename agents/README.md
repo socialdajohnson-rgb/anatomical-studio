@@ -14,3 +14,9 @@ Read the project charter and current assignment. These launchers are supervised 
 - Qwen runs the existing H03 GGUF with a pinned llama-cli, one task, offline CPU-only, six threads and no listener. It neither uses nor reconfigures Ollama or AQL. It takes a local-cpu lease. The first CPU tests showed a CUDA initialization warning with CUDA intentionally hidden. Include the roughly 11-second weight check in planning. Batch similar tasks. This is a separate inference profile from AQL’s mixed GPU tests.
 - A cooperative process lock protects both roles and a persistent folder prevents replay. This is project coordination, not an OS sandbox. The manager reviews content, checks spend, and approves writes. The first assignment has a 45-minute, two-attempt management ceiling. Stop repeating unsuccessful work.
 - The tested Opus response predates the shared lock. The final guard was exercised with a live Qwen call and local replay, identity and interruption tests. Verify the next live Opus packet before extending automation.
+
+## What Alex sees
+
+In dashboard/labels.json add a work entry for each ledger task keyed by the ledger ID with `["AS-NNN", "Short title", "Short summary"]`. Add a worker entry keyed by the work order AS-NNN with `["opus" or "qwen", "Short title", "Short summary"]`. Use distinct worker IDs. Keep titles understandable on their own. Unknown jobs have generic titles.
+
+The guarded launchers publish local status at start, every ten seconds while running and when the worker returns. Verify the exact response hash against the receipt and review the work. After review, record any rejections or corrections in the summary and evidence and copy the unchanged matching receipt to `evidence/AS-NNN-ROLE.json`. Run `python3 tools/studio.py refresh`. Reviewed means the PM checked the result. Creative acceptance and pilot milestones are tracked separately.

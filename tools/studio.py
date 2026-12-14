@@ -10,7 +10,8 @@ def main(args):
         cmd=args[0]
         call=[BRIDGE/'.venv/bin/python',BRIDGE/'conductor.py']
         if cmd=='transition':
-            import json,sqlite3
+            import sqlite3
+            if len(args)<2:raise SystemExit("Expected a task ID")
             db=sqlite3.connect((BRIDGE/'orchestration/state.sqlite3').as_uri()+'?mode=ro',uri=True)
             if not db.execute("SELECT 1 FROM tasks WHERE id=? AND project='anatomical-studio'",(args[1],)).fetchone():
                 raise SystemExit('Expected an Anatomical Studio task')

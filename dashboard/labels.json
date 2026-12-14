@@ -3,11 +3,11 @@
   "work": {
     "b23f9921a35c": ["AS-001","Project setup and handoff","Established the local repository and team instructions. Verified both workers with synthetic assignments."],
     "67766e14927f": ["AS-005","Public CT catalog review","Checked two candidate catalogs and inventoried the workstation. No scans were downloaded."],
-    "1617de6c6d00": ["AS-006","Build the agent dashboard","Connect the local activity view to task records and worker receipts. Test status changes and recovery."],
+    "1617de6c6d00": ["AS-006","Agent dashboard","Connected the dashboard to the project ledger and worker receipts. Verified automatic updates during a real Qwen assignment."],
     "AS-002": ["opus","Blender geometry test","Built a three-object calibration scene and verified the OBJ round trip. The independent checks rejected all three deliberate errors."],
     "AS-003": ["qwen","Calibration color palette","Selected aqua, amber and violet. The palette passed validation and was applied to a separate Blender scene."],
     "AS-004": ["qwen","Interface messages","Drafted three short messages for the local guide. Two were kept and one was corrected during review."],
-    "AS-007": ["qwen","Dashboard wording","Draft concise next steps for the public CT pilot. Manager review covers clarity and scope."],
+    "AS-007": ["qwen","Dashboard wording","Proposed two lines about the next pilot decision. Each omitted a condition, so the manager combined and edited them."],
     "AS-006": ["opus","Agent status logic","Wrote the dashboard logic for active, returned and interrupted assignments. Passed five independent tests."]
   }
 }

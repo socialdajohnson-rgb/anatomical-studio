@@ -1,6 +1,6 @@
 """Read only the studio's project ledger and allowlisted status fields. No server."""
 from pathlib import Path
-import fcntl, json, os, re, sqlite3, sys, tempfile, time
+import fcntl, json, os, re, sqlite3, tempfile, time
 from contextlib import closing
 if __package__:
     from .activity import worker_event
