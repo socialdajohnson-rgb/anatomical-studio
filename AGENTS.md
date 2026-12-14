@@ -15,3 +15,5 @@ Use `python3 tools/studio.py task anatomical-studio …`, `python3 tools/studio.
 ## Returns and unattended work
 
 Alex authorized an hourly callback and finite Opus work orders on 14 December 2026. See [the queue procedure](agents/README.md). Keep hourly work separate from the read-only daily check. Inspect `python3 tools/return_to_studio.py status` and the live owner before dispatch. Use the same project and checkpoint on recovery. A draft is not an accepted change. On a stop request, set the local stop signal, remove the matching hourly callback and verify both.
+
+AS-032 reserve policy supersedes the former twelve-order ceiling. Check the brief review report and estimated remaining work at the start of each hourly return. Refill before long reviews. Use the procedure in agents/README.md and keep acceptance tests independent.

@@ -2,7 +2,7 @@
 
 [Open the agent dashboard](delivery/dashboard/index.html) · [Activity and verification](evidence/AS-006.md)
 
-**Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. Insist on exact evidence before accepting AS-026. Review pending drafts before expanding the queue. Do not replay returned work.
+**Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. AS-026 is on hold for a transfer compatibility issue. Check [AS-032](evidence/AS-032.md) and run `python3 tools/review_queue.py --brief`. Refill useful work before a deep review. Use the reserve procedure in agents/README.md. Do not replay returned work.
 
 **Destination** · Anyone can turn their own scan into interactive art with a local guide. Build first on Alex’s workstation. Optimize for other computers later.
 
