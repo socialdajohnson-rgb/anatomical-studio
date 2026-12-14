@@ -98,7 +98,7 @@ def pixel_budget(headers, allowed_syntaxes, budget_bytes):
         syntaxes = frozenset(allowed_syntaxes)
     except TypeError:
         return _result(False, "invalid_syntax_list")
-    if not syntaxes or any(type(s) is not str or not s for s in syntaxes):
+    if not syntaxes or any(type(s) is not str or not s.strip() for s in syntaxes):
         return _result(False, "invalid_syntax_list")
     if not isinstance(headers, (list, tuple)):
         return _result(False, "invalid_headers")
@@ -110,8 +110,9 @@ def pixel_budget(headers, allowed_syntaxes, budget_bytes):
     for h in headers:
         if not _valid_header(h, syntaxes):
             return _result(False, "invalid_header")
+        # Require uniform stored precision even when per-slice rescaling differs.
         key = (h["Rows"], h["Columns"], h["TransferSyntaxUID"],
-               h["PixelRepresentation"])
+               h["PixelRepresentation"], h["BitsStored"])
         if first is None:
             first = key
         elif key != first:
