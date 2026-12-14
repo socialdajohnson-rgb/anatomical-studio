@@ -646,6 +646,161 @@
       "AS-127",
       "First public case preflight",
       "Verify the source, eligibility rules, file count and size before transferring any scans."
+    ],
+    "1db28f26cefa": [
+      "AS-128",
+      "Prepare the next Opus work window",
+      "Estimate available work from actual durations and fill gaps in integration coverage."
+    ],
+    "AS-129": [
+      "opus",
+      "Rank integrity before selection",
+      "Change an opaque series while retaining rank and key. Show why selection alone misses this and require the seeded key check before choosing. Include a legal subject skip after rejection."
+    ],
+    "AS-130": [
+      "opus",
+      "Frozen order and updated catalog",
+      "Compare a valid ranked subset against a second inventory in different order. Change study, release or count without changing the rank hash. Require the independent catalog match."
+    ],
+    "AS-131": [
+      "opus",
+      "Catalog disagreement and capacity",
+      "Use an exact capacity boundary including integer reservation. Change reported size only on the second source. A cheaper estimate must never turn disagreement into permission to transfer."
+    ],
+    "AS-132": [
+      "opus",
+      "Next rank and remaining allowance",
+      "Compare the planned prefix to the next chosen rank for consistent histories. Include an unfinished attempt, a charged failure and a prior rejection. Explicitly distinguish retry and rejection."
+    ],
+    "AS-133": [
+      "opus",
+      "Prior charges and capacity",
+      "Build shared synthetic receipt data. Confirm reservation and spent totals agree for interrupted, failed and received cases. A forged spend or ambiguous state cannot lead to clearance."
+    ],
+    "AS-134": [
+      "opus",
+      "Budget before stream consumption",
+      "Prove a no-fit plan makes zero reader calls. For a valid plan separate reserved overhead from actual payload. Instrument read limits and early EOF with a pure memory reader."
+    ],
+    "AS-135": [
+      "opus",
+      "Catalog record and header identity",
+      "Pass a matched series and study pair into the identity plan. Vary counts, study and unexpected instances without changing other records. Catalog success cannot replace header verification."
+    ],
+    "AS-136": [
+      "opus",
+      "Source eligibility after catalog agreement",
+      "A pair of identical inventories may still be restricted or from the wrong release. Build evidence from explicit flags and require both checks. Test A and the defaced reserve C."
+    ],
+    "AS-137": [
+      "opus",
+      "Stream bytes to object digests",
+      "Read several tiny objects in distinct chunk sizes and compute SHA-256 for each receipt. Detect equal-size corruption, missing members, early EOF and a valid permutation."
+    ],
+    "AS-138": [
+      "opus",
+      "Inventory to extracted sizes",
+      "Project only names and sizes after a valid archive plan. Distinguish acceptable compression from wrong expanded sizes, collisions and substitutions. No archive or disk access."
+    ],
+    "AS-139": [
+      "opus",
+      "Mapping to digest comparison",
+      "Use an exact name-to-instance map and independently pinned expected digests. Show that exchanging same-size contents can pass structural reconciliation but must fail the checksum comparison."
+    ],
+    "AS-140": [
+      "opus",
+      "Source fingerprint and event chain",
+      "Bind a canonical matched member digest to the first event input. Alter one object and recompute a self-consistent history. Demonstrate why comparison to the independently recorded root is essential."
+    ],
+    "AS-141": [
+      "opus",
+      "Shuffled slices to physical order",
+      "Use the tilted case to project and sort actual positions. Independently check monotonic coordinates, reversal and seed invariance of ordered geometry. Distinguish duplicate position from duplicate UID."
+    ],
+    "AS-142": [
+      "opus",
+      "Physical ordering and navigation",
+      "Derive z spacing from projected positions for non-square tilted data. Check axial navigation maps to ordered source indices after shuffling, and physical extents use correct axes."
+    ],
+    "AS-143": [
+      "opus",
+      "Per-slice scale after reordering",
+      "Assign different slopes and intercepts to individual positions. Reorder complete records together and verify scale extrema against direct endpoint arithmetic. Expose any gap if union alone cannot detect a wrong position pairing."
+    ],
+    "AS-144": [
+      "opus",
+      "Byte budget and numeric range",
+      "Test a finite double transform whose endpoints exceed float32 despite a fitting byte budget. Include signed and unsigned, low stored precision and per-slice intercepts. Require both checks."
+    ],
+    "AS-145": [
+      "opus",
+      "Identity gate short circuit",
+      "Inject real identity and recording geometry and pixel dependencies. Vary series, frame, instance uniqueness and plan count. Show that rejected identity never permits geometry or budget calls."
+    ],
+    "AS-146": [
+      "opus",
+      "Budget gate and review handoff",
+      "Inject real memory checks after recording identity and geometry stubs. Exercise scratch-space thresholds, invalid storage, syntax and malformed dimensions. Only a bounded success may reach visual review."
+    ],
+    "AS-147": [
+      "opus",
+      "Review readiness and coverage",
+      "Demonstrate that a technical review-ready result does not supply a single human observation. Exercise incomplete and missing views, uncertain reserve and positive explicit observation controls."
+    ],
+    "AS-148": [
+      "opus",
+      "Navigation never supplies review evidence",
+      "Build plane samples and separate complete, partial and unknown human review records. Prove changing sample density never converts an unknown organ flag or incomplete chest into a pass."
+    ],
+    "AS-149": [
+      "opus",
+      "Release evidence and roster lock",
+      "Map independently validated terms to the corresponding roster slot. Mutate reserve defacing or license while the other two sources remain valid. Demonstrate distinct-case checks remain necessary even with valid terms."
+    ],
+    "AS-150": [
+      "opus",
+      "Coverage evidence and case lock",
+      "Vary the reserve chest and abdominal assessments independently. Bind only explicitly reviewed complete observations to the corresponding candidate fields. Unknown and rejected views cannot yield a locked roster."
+    ],
+    "AS-151": [
+      "opus",
+      "Exclusions and replacement rank",
+      "Compare rejected pre-freeze events with sequential slot replacement. Exercise two exclusions, duplicate history and a post-freeze failure. Prove selection by itself cannot allow a frozen replacement."
+    ],
+    "AS-152": [
+      "opus",
+      "Case roster to readiness",
+      "Use three synthetic slot candidates with explicit unique provenance. Require a complete roster check before marking the case lock flag. Exercise missing cases, duplicated study, optional worker and denied budget."
+    ],
+    "AS-153": [
+      "opus",
+      "Freeze history and reserve policy",
+      "Check intake versus development operations on C. Show why valid-looking matching digests alone cannot authorize scoring after revision or reuse of an exposed reserve. Revision before any freeze is invalid."
+    ],
+    "AS-154": [
+      "opus",
+      "Checkpoint lineage and actual inventory",
+      "Derive matching stage receipts for a chain prefix. Delete a middle output while its receipt and event remain valid. Verify downstream invalidation and distinguish an unstarted suffix from a gap."
+    ],
+    "AS-155": [
+      "opus",
+      "Recovery state on the dashboard",
+      "Exercise a missing output, stale downstream artifacts and a partial prefix. Convert only fixed fields to user status. A held stage cannot display complete, expose the observed digest or claim replay."
+    ],
+    "AS-156": [
+      "opus",
+      "Resource coverage and progress display",
+      "Simulate partial stage measurements, unknown GPU and very large counters. Keep elapsed time and resource peaks distinct from progress counts. Ensure safe status with no raw measurements leaking."
+    ],
+    "AS-157": [
+      "opus",
+      "Setup allowance and readiness",
+      "Use failed prior downloads and hash-verified reuse at the exact software allowance edge. Distinguish an approved limit from a plan that fits. No approval should be inferred from small or zero cost."
+    ],
+    "AS-158": [
+      "opus",
+      "Permitted reserve screening",
+      "Confirm visual coverage review during intake is allowed without authorizing reserve rendering or segmentation. Vary incomplete and unknown observations, missing freeze and wrong phase."
     ]
   }
 }
