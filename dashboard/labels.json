@@ -811,6 +811,56 @@
       "AS-160",
       "Automatic Opus recovery",
       "Resume untouched orders after verified subscription resets, independently of Codex."
+    ],
+    "3da41593ebf4": [
+      "AS-161",
+      "First public series intake",
+      "Check source terms, verify each object and test local header screening before accepting a public case."
+    ],
+    "AS-162": [
+      "opus",
+      "Verify the first series transfer boundary",
+      "Design an in-memory fault-injection unittest suite for chunks(entries, get, hashes)."
+    ],
+    "AS-163": [
+      "opus",
+      "Check byte offsets on local reopen",
+      "Implement offsets(lengths, extent, cap) for an ordered single-series container."
+    ],
+    "AS-164": [
+      "opus",
+      "Normalize technical header fields",
+      "Design a plain-dictionary normalizer for raw technical tag values represented by strings, ints and lists."
+    ],
+    "AS-165": [
+      "opus",
+      "Check synthetic implicit and explicit encodings",
+      "Design reproducible tiny in-memory DICOM fixtures using pydicom 3."
+    ],
+    "AS-166": [
+      "opus",
+      "Rehearse signed stored-value conversion",
+      "Implement a pure reference oracle decode_word(word,stored,signed,slope,intercept)."
+    ],
+    "AS-167": [
+      "opus",
+      "Calibrate orthogonal preview orientation",
+      "Implement pure plane_indices(shape,plane,index) returning dimensions and a coordinate mapping function for a z,y,x stack."
+    ],
+    "AS-168": [
+      "opus",
+      "Verify preview intensity mapping",
+      "Implement display_copy(samples, low, high) mapping a finite list of already scaled synthetic values to grayscale integers 0."
+    ],
+    "AS-169": [
+      "opus",
+      "Audit visual review evidence binding",
+      "Implement bind_review(digest,view_records,config_hash) for an exact set of three named synthetic axial/coronal/sagittal previews."
+    ],
+    "AS-170": [
+      "opus",
+      "Verify source stack to preview correspondence",
+      "Build a tiny asymmetric synthetic z,y,x volume with per-slice slopes/intercepts and shuffled physical input."
     ]
   }
 }
