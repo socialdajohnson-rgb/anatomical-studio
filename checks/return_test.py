@@ -58,6 +58,20 @@ class Queue(unittest.TestCase):
         self.assertEqual(mod.batch(self.jobs,fail,lambda:True),'inspect')
         self.assertEqual(self.calls,['AS-101'])
 
+    def test_refills_between_waves_once_and_in_order(self):
+        jobs={f'AS-{n}':str(n) for n in range(101,126)}
+        self.jobs=jobs
+        first=dict(list(jobs.items())[:12])
+        self.assertEqual(mod.reserve(first,self.respond,lambda:True,lambda:jobs),'drained')
+        self.assertEqual(self.calls,list(jobs))
+        self.assertEqual(mod.reserve(jobs,self.respond,lambda:True,lambda:jobs),'drained')
+        self.assertEqual(self.calls,list(jobs))
+
+    def test_no_replaced_or_reordered_batch(self):
+        swapped=dict(reversed(list(self.jobs.items())))
+        self.assertEqual(mod.reserve(self.jobs,self.respond,lambda:True,lambda:swapped),'inspect')
+        self.assertEqual(len(self.calls),2)
+
     def test_reject_packet_drift(self):
         path=self.home/'tasks'
         path.mkdir()

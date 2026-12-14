@@ -17,11 +17,12 @@ ROOT = Path("/home/alex/Projects/anatomical-studio")
 STATE = ROOT / "runs" / "return"
 UNIT = "anatomical-studio-opus"
 MODEL = "claude-opus-5-5"
-MAX_ORDERS = 12
+MAX_ORDERS = 72
+WAVE = 12
 PINNED = ("agents/opus.py", "agents/control.py", "evidence/agent-pins.sha256",
           "dashboard/publish.py", "dashboard/activity.py", "tools/return_to_studio.py")
 PROMPT = """Return to Anatomical Studio in /home/alex/Projects/anatomical-studio every hour until Alex tells you to stop. Run python3 tools/return_to_studio.py tick from there first. If Alex has stopped this callback or the script reports stopped, remove this hourly automation using automation_update and end the turn. Preserve the separate daily progress check unless Alex asks otherwise.
-Resume from START_HERE.md, AGENTS.md, the project ledger, current Git status, queue and receipts. After any interruption or usage limit, reconcile the last completed step and actual running processes before acting. Never replay a dispatched job. Continue the highest priority authorized work this hour, with tests and a checkpoint. Keep one primary task, avoid conflicting edits and preserve the project dashboard. Review Opus drafts against independent checks before integration. Inspect outstanding orders and replenish useful independent engineering work before the queue empties when feasible. Use only reviewed synthetic or public text packets and the pinned subscription launcher. Keep the queue finite, no duplicate workers, unapproved charges, personal data, acquisition or installs. If exhausted of approved work or waiting on Alex, preserve the next step without manufacturing tasks. Never change accounts, providers or payment settings to evade limits. Follow the agreed daily, milestone and blocker reporting cadence. Keep the hourly callback enabled until Alex explicitly stops it."""
+Resume from START_HERE.md, AGENTS.md, the project ledger, current Git status, queue and receipts. After any interruption or usage limit, reconcile the last completed step and actual running processes before acting. Never replay a dispatched job. Continue the highest priority authorized work this hour, with tests and a checkpoint. Keep one primary task, avoid conflicting edits and preserve the project dashboard. Review Opus drafts against independent checks before integration. Check the reserve first. Keep enough approved work queued for the next hour plus a buffer whenever scope permits. Refill in advance, before reading long results. Prefer Opus test design, focused technical reviews and integration work. Use the local review summary, inspect exceptions first, and retain independent PM acceptance. Follow the AS-032 queue procedure in agents/README.md. Use only reviewed synthetic or public text packets and the pinned subscription launcher. Keep the queue finite, no duplicate workers, unapproved charges, personal data, acquisition or installs. If exhausted of approved work or waiting on Alex, preserve the next step without manufacturing tasks. Never change accounts, providers or payment settings to evade limits. Follow the agreed daily, milestone and blocker reporting cadence. Keep the hourly callback enabled until Alex explicitly stops it."""
 
 def digest(path):
     if path.resolve() != path or not path.is_file():
@@ -115,20 +116,51 @@ def batch(orders, launch, allow):
         record("returned",job=job)
     return "drained"
 
+def reserve(orders, launch, allow, refresh):
+    # A new signed-off Git manifest can add jobs at the tail. No draft is an order.
+    cursor = 0
+    while cursor < len(orders):
+        if not allow():
+            return "stopped"
+        wave = dict(list(orders.items())[cursor:cursor+WAVE])
+        status = batch(wave, launch, allow)
+        if status != "drained":
+            return status
+        cursor += len(wave)
+        record("wave-finished", count=cursor)
+        updated = refresh()
+        if (len(updated)>MAX_ORDERS or
+                list(updated.items())[:len(orders)] != list(orders.items())):
+            return "inspect"
+        orders = updated
+    return "drained"
+
 def run_batch(orders):
     with (STATE / "queue.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         pins = {name:committed(ROOT/name) for name in PINNED}
-        deadline = time.monotonic()+70*60
+        deadline = time.monotonic()+180*60
         def allowed():
             return (not stopped() and time.monotonic()<deadline and
-                    all(digest(ROOT/n)==h for n,h in pins.items()) and
-                    manifest()==orders)
+                    all(digest(ROOT/n)==h for n,h in pins.items()))
         def launch(job):
+            # Check the committed manifest and exact local packet immediately
+            # before every launch. Never execute a model-generated command.
+            current=manifest()
+            if list(current.items())[:len(orders)] != list(orders.items()) or job not in current:
+                return 1
+            if stopped():
+                return 1
             return subprocess.run([sys.executable, str(ROOT/"agents/opus.py"),job],
                     cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,timeout=315).returncode
-        outcome = batch(orders,launch,allowed)
+        def refresh():
+            nonlocal orders
+            updated=manifest()
+            if list(updated.items())[:len(orders)]==list(orders.items()):
+                orders=updated
+            return updated
+        outcome = reserve(orders,launch,allowed,refresh)
         record(outcome)
         return outcome
 
@@ -155,7 +187,11 @@ def handoff(states):
             status=result(job,digest(packet))
             if status in ('inspect','review','working'):
                 pending.append([job,status])
-    return dict(hourly=schedule_status(), jobs=states, outstanding=pending)
+    queued=sum(v=="queued" for v in states.values())
+    return dict(hourly=schedule_status(),waiting=queued,refill_due=queued<=24,
+                working=[job for job,status in pending if status=="working"],
+                returned=sum(v=="review" for _,v in pending),
+                jobs=states, outstanding=pending)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -186,7 +222,7 @@ def main():
         for name in PINNED:
             committed(ROOT/name)
         subprocess.run(["/usr/bin/systemd-run","--user","--collect","--unit="+UNIT,
-                        "--property=RuntimeMaxSec=76min","--property=UMask=0077",
+                        "--property=RuntimeMaxSec=186min","--property=UMask=0077",
                         "--working-directory="+str(ROOT),sys.executable,str(ROOT/"tools/return_to_studio.py"),"batch"],
                        check=True)
     elif cmd=="batch":
