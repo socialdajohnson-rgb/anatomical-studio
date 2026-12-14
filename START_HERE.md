@@ -16,7 +16,9 @@
 
 **AS-005 preflight complete** · [Catalog evidence and workstation inventory](evidence/AS-005.md). Both public sources listed. No individual records or scans retrieved. M1 remains open.
 
-**Next decision** · Check published CT file sizes. Confirm the proposed 2 GiB download cap and separate software budget before downloading scans or installing tools.
+**AS-008 size check complete** · [CT sizes and budget proposal](evidence/AS-008.md). Three scans need at most 1.7 GiB, or 1 GiB with per-scan limits. Software and model weights are about 5 GiB. No scans downloaded.
+
+**Next decision** · Approve the 2 GiB scan download cap with per-scan limits and a 6 GiB software allowance at no cost before downloading scans or installing tools.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
@@ -25,7 +27,7 @@ Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the 
 ## Resume without a transcript
 
 1. Read [AGENTS.md](AGENTS.md) and [decisions](plan/decisions.md). Use the workstation-conductor skill. In /home/alex/Projects/workstation-bridge run `.venv/bin/python conductor.py context anatomical-studio` and `.venv/bin/python conductor.py doctor`. Check the live task owner before dispatching anything. Existing unrelated warnings are described in [the kickoff record](evidence/kickoff.md).
-2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Both Opus branches (AS-002 and AS-006) are integrated. All worker assignments through AS-007 are reviewed. Do not replay them.
+2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Both Opus branches (AS-002 and AS-006) are integrated. All worker assignments through AS-007 are reviewed. Do not replay them. AS-006 is committed with evidence, but its ledger entry still waits for Codex to close it.
 3. Use [the agent runbook](agents/README.md) and local skills only as needed. Read the [full pilot plan](plan/Anatomical-Studio-Plan.md) for acceptance criteria. The [roadmap](plan/Anatomical-Studio-Roadmap.pdf) is the original planning snapshot. Update this page and the ledger before handing off again.
 
 [Calibration render](delivery/calibration/Calibration.png) · [Editable Blender copy](delivery/calibration/Calibration.blend) · [Evidence](evidence/kickoff.md)
