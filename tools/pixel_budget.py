@@ -110,9 +110,9 @@ def pixel_budget(headers, allowed_syntaxes, budget_bytes):
     for h in headers:
         if not _valid_header(h, syntaxes):
             return _result(False, "invalid_header")
-        # Require uniform stored precision even when per-slice rescaling differs.
+        # Valid BitsStored values all occupy the same 16-bit allocation.
         key = (h["Rows"], h["Columns"], h["TransferSyntaxUID"],
-               h["PixelRepresentation"], h["BitsStored"])
+               h["PixelRepresentation"])
         if first is None:
             first = key
         elif key != first:

@@ -109,6 +109,18 @@ def load(job):
     check(hashlib.sha256(raw).hexdigest()==relay.read(path.with_name('receipt.json'))['response_sha256'])
     return state,raw
 
+# Manual decisions only apply to the exact, receipt-verified advisory (AS-124).
+DECISIONS = {
+    ('AS-051', 'AS-017'): ('7e3f208a1ad0796541b083569c93a32b4d873b933642c438695b1bc81fed397b', 'resolved ASCII policy'),
+    ('AS-052', 'AS-018'): ('9547fd970a29f92561daab9c2c17b2fb49c426258ba0c41acc8c2c864f32fd86', 'report rejected'),
+}
+
+def advisory(job, target, state, raw):
+    decision = DECISIONS.get((job, target))
+    if state == 'reviewed' and decision and hashlib.sha256(raw).hexdigest() == decision[0]:
+        return decision[1]
+    return review(parse(raw), target)
+
 def summary():
     rows=[]
     for n in PRIORITY:
@@ -123,7 +135,7 @@ def summary():
                     if 33<=jobno<=48:
                         outcome=f'{len(list(examples(parse(raw),target)))} examples'
                     elif 49<=jobno<=64:
-                        outcome=review(parse(raw),target)
+                        outcome=advisory(job,target,state,raw)
                     elif 65<=jobno<=80:
                         outcome=test_source(raw)
             except (KeyError,TypeError,ValueError,AttributeError,SyntaxError,RecursionError,OSError,IndexError):

@@ -24,6 +24,18 @@ class Reports(unittest.TestCase):
         with self.assertRaises(ValueError): q.review(r,'AS-020')
         r['verdict']='revise'
         with self.assertRaises(ValueError): q.review(r,'AS-019')
+    def test_manual_decision_requires_exact_reviewed_receipt(self):
+        for (job, target), (_, disposition) in q.DECISIONS.items():
+            state, raw = q.load(job)
+            self.assertEqual(state, 'reviewed')
+            self.assertEqual(q.advisory(job,target,state,raw),disposition)
+            for status, data in [('review',raw), ('reviewed',raw+b' ')]:
+                if job == 'AS-052':
+                    with self.assertRaises(ValueError):
+                        q.advisory(job,target,status,data)
+                else:
+                    self.assertEqual(q.advisory(job,target,status,data),'clarify')
+
     def test_parse_only(self):
         self.assertIn('unrun',q.test_source(b'raise Exception("never run")\ndef test_x():pass'))
         with self.assertRaises(ValueError): q.test_source(b'import os\ndef test_x():pass')

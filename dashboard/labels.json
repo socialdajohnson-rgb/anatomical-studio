@@ -90,17 +90,17 @@
     "AS-016": [
       "opus",
       "Verify candidate selection",
-      "Validate the proposed case order and keep the reserve case separate."
+      "Integrated. Synthetic checks confirm case order, distinct subjects and a separate reserve."
     ],
     "AS-017": [
       "opus",
       "Check a scan against its manifest",
-      "Confirm that the chosen series and the supplied files match."
+      "Integrated with strict ASCII checks for scout and localizer labels."
     ],
     "AS-018": [
       "opus",
       "Bound memory before decoding",
-      "Estimate memory needs from synthetic scan dimensions."
+      "Integrated with a blank syntax check. The estimate includes one scratch slice."
     ],
     "AS-019": [
       "opus",
@@ -180,17 +180,17 @@
     "AS-034": [
       "opus",
       "Candidate selection test cases",
-      "Independent synthetic test vectors for AS-016."
+      "All 22 synthetic selection examples matched."
     ],
     "AS-035": [
       "opus",
       "Series identity test cases",
-      "Independent synthetic test vectors for AS-017."
+      "All 22 synthetic identity examples matched."
     ],
     "AS-036": [
       "opus",
       "Memory limits test cases",
-      "Independent synthetic test vectors for AS-018."
+      "All 22 synthetic memory examples matched, including varying stored precision."
     ],
     "AS-037": [
       "opus",
@@ -260,17 +260,17 @@
     "AS-050": [
       "opus",
       "Review · Verify candidate selection",
-      "Check AS-016 against its contract and report minimal counterexamples."
+      "Reviewed. Independent checks covered skips, rejections and reuse across pools."
     ],
     "AS-051": [
       "opus",
       "Review · Check a scan against its manifest",
-      "Check AS-017 against its contract and report minimal counterexamples."
+      "Resolved. Allow lists or tuples of ASCII strings and compare trimmed labels without regard to case."
     ],
     "AS-052": [
       "opus",
       "Review · Bound memory before decoding",
-      "Check AS-018 against its contract and report minimal counterexamples."
+      "Report rejected. Independent arithmetic found a missing scratch slice in the review."
     ],
     "AS-053": [
       "opus",
@@ -626,6 +626,11 @@
       "opus",
       "Verify the readiness report",
       "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+    ],
+    "aae6a4e22e9e": [
+      "AS-124",
+      "Synthetic intake review",
+      "Verify candidate selection, scan identity and memory estimates locally."
     ]
   }
 }
