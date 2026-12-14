@@ -136,6 +136,36 @@
       "opus",
       "Check the six-run pilot report",
       "Ensure all six runs and nine structure comparisons use the same frozen setup."
+    ],
+    "AS-026": [
+      "opus",
+      "Correct the transfer record check",
+      "Use the shared AB pool, verify reservations and refuse replay of rejected series."
+    ],
+    "AS-027": [
+      "opus",
+      "Limit transport reads",
+      "Stop a download at the remaining authorized byte count."
+    ],
+    "AS-028": [
+      "opus",
+      "Preflight archive contents",
+      "Reject ambiguous or oversized file lists before opening an archive."
+    ],
+    "AS-029": [
+      "opus",
+      "Prepare the offline intake rehearsal",
+      "Generate deliberately flawed synthetic series for integration tests."
+    ],
+    "AS-030": [
+      "opus",
+      "Verify setup allowances",
+      "Check proposed package sizes against a separate software allowance."
+    ],
+    "AS-031": [
+      "opus",
+      "Test the case freeze rules",
+      "Keep the reserved case out of development and flag changes to a frozen run."
     ]
   }
 }
