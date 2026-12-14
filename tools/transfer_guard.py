@@ -18,6 +18,19 @@ CLI (offline): status METER | preflight ORDER METER | resolve METER |
 """
 import fcntl, hashlib, json, os, sys, time
 
+if __package__:
+    from .meter_check import validate_meter
+else:
+    from meter_check import validate_meter
+
+
+def _unique(pairs):
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError("duplicate field")
+    return record
+
+
 MIB = 2 ** 20
 CAP_BYTES = 2 * 2 ** 30
 LIMITS = {"AB": 250 * MIB, "C": 500 * MIB}
@@ -65,12 +78,21 @@ class Meter:
         self._lock = None
 
     def _load(self):
-        if not os.path.exists(self.path):
-            return {"cap": self.cap, "attempts": []}
-        with open(self.path) as f:
-            state = json.load(f)
-        if state.get("cap") != self.cap:
-            raise Refused("meter cap differs from the configured cap; record a new approval instead")
+        try:
+            if not os.path.lexists(self.path):
+                state = {"cap": self.cap, "attempts": []}
+            else:
+                with open(self.path) as f:
+                    state = json.load(f, object_pairs_hook=_unique)
+            if isinstance(state, dict) and state.get("cap") != self.cap:
+                raise Refused("meter cap differs from the configured cap; record a new approval instead")
+            validate_meter(state, self.cap, self.limits, tolerance=self.tolerance)
+        except (ValueError, TypeError, OverflowError, RecursionError) as error:
+            # Preserve the file as evidence, especially if a transport supplied
+            # more than the cap in a single chunk. No automatic reset.
+            if error.args == ("over_cap",):
+                raise Refused("recorded bytes exceed cap; manual review required") from None
+            raise Refused("invalid meter or configuration; manual review required") from None
         return state
 
     def _save(self):
@@ -99,7 +121,9 @@ class Meter:
     def admit(self, pool, rank, series, expected):
         """Return the byte allowance for one transfer or raise Refused."""
         self._need_lock()
-        if pool not in self.limits:
+        if not isinstance(series, str) or not series.strip():
+            raise Refused("invalid series")
+        if type(pool) is not str or pool not in self.limits:
             raise Refused("unknown pool")
         _positive_int(rank, "rank")
         expected = _positive_int(expected, "expected size")
@@ -112,7 +136,7 @@ class Meter:
             raise Refused("series already transferred; no replay")
         if expected > self.limits[pool]:
             raise Refused("series exceeds the per-series limit")
-        allowance = expected + int(expected * self.tolerance)
+        allowance = expected + (expected // 20 if self.tolerance == 0.05 else int(expected * self.tolerance))
         if self.spent + allowance > self.cap:
             raise Refused("transfer could exceed the remaining allowance")
         return allowance
@@ -154,8 +178,9 @@ class Meter:
         self._save()  # reservation is durable before any byte arrives
         part, digest, n = dest + ".part", hashlib.sha256(), 0
         owned = None  # (st_dev, st_ino) of the .part created by this call, if any
-        stream = iter(chunks)
+        stream = None
         try:
+            stream = iter(chunks)
             try:
                 fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
                              | os.O_CLOEXEC, 0o600)
@@ -195,7 +220,7 @@ class Meter:
             return record
         except Exception as e:
             if record["status"] != "received":
-                record.update(status="failed", reason=type(e).__name__, received=n)
+                record.update(status="failed", reason=type(e).__name__[:120] or "Error", received=n)
             raise
         except BaseException:
             # Unresolved interruption: keep "started" and charge the full reservation.
@@ -232,11 +257,13 @@ class Meter:
     def reject(self, pool, rank, reason):
         """Record that a received series failed a later gate."""
         self._need_lock()
+        if type(reason) is not str or not reason.strip():
+            raise Refused("a rejection reason is required")
         hits = [a for a in self.state["attempts"]
                 if a["pool"] == pool and a["rank"] == rank and a["status"] == "received"]
         if len(hits) != 1:
             raise Refused("no single received transfer with that pool and rank")
-        hits[0].update(status="rejected", reason=str(reason)[:120])
+        hits[0].update(status="rejected", reason=reason.strip()[:120])
         self._save()
         return hits[0]
 
