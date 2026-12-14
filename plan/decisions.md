@@ -13,5 +13,7 @@
 
 8. **Standing PM discretion, 14 December.** Alex authorized decisions that would otherwise pause progress. Apply this to the existing pilot in chat and on hourly returns. Proceed with reviewed, isolated tooling and bounded public data retrieval. Document choices, preserve failures and switch to independent work if an external dependency stalls. Existing privacy, zero spend, device and release boundaries remain. Final creative acceptance stays with Alex.
 
+9. **Independent Opus recovery, 14 December.** Alex requested recovery without Codex capacity. A user-level timer checks verified subscription holds every two minutes and may continue untouched approved jobs after the stated reset. See [AS-160](../evidence/AS-160.md) for restrictions, tests and stop controls. No general unattended work-order generation or new billing authority.
+
 ## Later
 Small-model selection for the on-device guide, setup on other hardware, interactive styling, offline usability study and privacy tests. Wider CT coverage, MRI or autonomous development need separate scoping. Medical interpretation is outside this product.

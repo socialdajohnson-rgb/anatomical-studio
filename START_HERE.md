@@ -4,6 +4,8 @@
 
 **Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. AS-026 was integrated with corrections in [AS-101](evidence/AS-101.md). Check [AS-032](evidence/AS-032.md) and run `python3 tools/review_queue.py --brief`. Refill useful work before a deep review. Use the reserve procedure in agents/README.md. Do not replay returned work.
 
+**Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
+
 **Opus availability** · [Subscription recovery verified](evidence/AS-159.md) at 13:23 Pacific on 14 December. AS-090 returned for review and the unit advanced to AS-091. Check live status before any action. Never restart a running unit or replay AS-089. [AS-128](evidence/AS-128.md) expanded the reserve from 33 to 63 orders before this launch. Use the dashboard and brief report for current counts.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.

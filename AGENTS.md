@@ -22,6 +22,8 @@ Use `python3 tools/studio.py task anatomical-studio …`, `python3 tools/studio.
 
 ## Returns and unattended work
 
+AS-160 authorizes a local user timer specifically for verified Opus quota recovery. Read evidence/AS-160.md and check `python3 -I tools/opus_recovery.py status` before rotating or resuming a queue. Preserve the blocked receipt in the manifest while waiting. Do not manually launch over a waiting or ready recovery. Do not alter pinned launch files during a live run. On a project pause set the project status to paused or use the shared stop guard, and disable the recovery timer on a stop request. Keep the separate daily check unless Alex asks otherwise.
+
 Alex authorized an hourly callback and finite Opus work orders on 14 December 2026. See [the queue procedure](agents/README.md). Keep hourly work separate from the read-only daily check. Inspect `python3 tools/return_to_studio.py status` and the live owner before dispatch. Use the same project and checkpoint on recovery. A draft is not an accepted change. On a stop request, set the local stop signal, remove the matching hourly callback and verify both.
 
 AS-032 reserve policy supersedes the former twelve-order ceiling. Check the brief review report and estimated remaining work at the start of each hourly return. Refill before long reviews. Use the procedure in agents/README.md and keep acceptance tests independent.
