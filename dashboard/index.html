@@ -48,6 +48,7 @@ dialog::backdrop{background:#03060bc9;backdrop-filter:blur(4px)}dialog h2{font-s
 @media(max-width:965px){.grid{grid-template-columns:1fr}.cards{gap:11px}.identity .status{align-self:center}.task b{font-size:16px}.top{gap:24px}.metric{max-width:450px}.agent{padding:15px 13px 0}.identity .avatar{width:40px;height:40px}.identity{gap:8px}.taskfoot{font-size:12px}.pending{margin-bottom:18px}#history .event{grid-template-columns:110px 1fr 115px 155px}}
 @media(max-width:800px){.wrap{width:91vw}.cards{grid-template-columns:1fr}.agent{padding:17px 18px 0;gap:14px}.identity .avatar{width:48px;height:48px}.identity{gap:12px}.top{gap:0;height:auto;flex-wrap:wrap;padding-top:15px}.tools{font-size:12px}nav{order:3;flex-basis:100%;height:48px}.titleRow{align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:18px}.refresh{align-items:center;flex-direction:row-reverse;justify-content:space-between;width:100%;gap:12px}.refresh .btn{padding:6px 9px;font-size:13px}.event,#history .event{grid-template-columns:1fr auto;gap:7px}.event .when{text-align:right;grid-row:1;grid-column:2}.event .who{grid-row:1}.evtname{grid-row:2;grid-column:1}.event .status{grid-row:2;grid-column:2;justify-self:end}main{padding-top:23px}.summary{font-size:14px}.taskfoot{padding:11px 0}.brand{font-size:16px}.panelhead{padding:18px}.divider{margin:0}.filter input{flex-basis:100%}.filter select{flex:1;min-width:90px}.tools .localword{display:none}.tools .divider{display:none}.cards{margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){.agent,.agent:hover{transition:none;transform:none}}
+#queue:not([hidden]){margin:0 0 18px;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:13px 20px;border-radius:14px;font-size:14px}#queueText{color:var(--light);margin-right:auto}#queue button{font-size:14px}#queue button[hidden]{display:none}
 </style></head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -83,13 +84,14 @@ dialog::backdrop{background:#03060bc9;backdrop-filter:blur(4px)}dialog h2{font-s
 <h1 id="heading">Agent dashboard</h1><p class="summary" id="summary"></p></div>
 <div class="refresh"><button class="btn" id="reload"><svg><use href="#refresh"/></svg><span id="reloadText">Refresh</span></button><span id="feedStatus" role="status">Opening saved view</span></div></div>
 <div id="alerts" role="alert"></div>
+<section id="queue" hidden aria-label="Opus work orders"><b>Opus queue</b><span id="queueText"></span><button id="queued" class="link">Waiting orders ↗</button><button id="reviews" class="link">Review drafts ↗</button></section>
 <section id="overview"><div class="cards" id="agents"></div>
 <div class="grid">
 <section class="panel"><div class="panelhead row between"><h2>Recent activity</h2><button class="link" id="all">View all <svg><use href="#arrow"/></svg></button></div><div id="recent"></div></section>
 <aside class="panel"><div class="panelhead row between"><h2>Pilot progress</h2><button class="link" id="stages">Roadmap <svg><use href="#arrow"/></svg></button></div><div id="progress"></div></aside>
 </div></section>
 <section id="log" hidden>
-<div class="filter"><input type="search" id="search" placeholder="Search task or ID" aria-label="Search task or ID"><select id="agentFilter" aria-label="Filter by agent"><option value="">All agents</option><option value="codex">Codex</option><option value="opus">Opus</option><option value="qwen">Qwen</option></select><select id="stateFilter" aria-label="Filter by outcome"><option value="">All statuses</option><option value="active">In progress</option><option value="done">Completed</option><option value="needs">Needs attention</option><option value="planned">Planned</option></select><button class="btn" id="clear">Clear</button></div>
+<div class="filter"><input type="search" id="search" placeholder="Search task or ID" aria-label="Search task or ID"><select id="agentFilter" aria-label="Filter by agent"><option value="">All agents</option><option value="codex">Codex</option><option value="opus">Opus</option><option value="qwen">Qwen</option></select><select id="stateFilter" aria-label="Filter by outcome"><option value="">All statuses</option><option value="active">In progress</option><option value="done">Completed</option><option value="needs">Needs attention</option><option value="planned">Queued</option><option value="review">Pending review</option></select><button class="btn" id="clear">Clear</button></div>
 <section class="panel" id="history"></section>
 </section>
 <footer><span id="stamp"></span><span>Pacific time &nbsp;·&nbsp; Read-only project records</span></footer>
@@ -102,7 +104,7 @@ const $=id=>document.getElementById(id);
 const enc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const icon=n=>'<svg aria-hidden="true"><use href="#'+n+'"/></svg>';
 const team={codex:['Codex','Project manager','Codex · Project lead'],opus:['Opus 5.5','Lead engineer','Claude Code · Opus 5.5'],qwen:['Qwen','Local assistant','Qwen3.6-35B-A3B · Local CPU']};
-const labels={idle:'Idle',running:'Working',assigned:'In progress',done:'Complete',review:'In review',blocked:'Blocked',interrupted:'Interrupted',cancelled:'Cancelled',planned:'Planned',invalid:'Check record',stale:'Unconfirmed'};
+const labels={idle:'Idle',running:'Working',assigned:'In progress',done:'Complete',review:'For review',blocked:'Blocked',interrupted:'Interrupted',cancelled:'Cancelled',planned:'Queued',invalid:'Check record',stale:'Unconfirmed'};
 const stamp=(t,opts)=>t?new Date(t*1000).toLocaleString('en-US',{timeZone:'America/Los_Angeles',...opts}):'Unavailable';
 const full=t=>stamp(t,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
 const short=t=>stamp(t,{hour:'numeric',minute:'2-digit'}).replace(' PM',' pm').replace(' AM',' am');
@@ -126,13 +128,13 @@ function card(key){
  const [name,role]=team[key],e=latest(key);
  const s=e&&['done','cancelled'].includes(e.state)?'idle':e?.state||'idle';
  const cardState=(data.warnings.length&&s==='idle')?'stale':s;
- const label=active(s)?'Current assignment':needs(s)?'Needs attention':s==='planned'?'Queued':'Last assignment';
+ const label=active(s)?'Current assignment':s==='review'?'Awaiting manager review':needs(s)?'Needs attention':s==='planned'?'Queued':'Last assignment';
  const sub=e?(active(e.state)?'Started '+quick(e.started):e.state==='done'?(e.source==='ledger'?'Completed':'Reviewed')+(e.duration!=null?' · '+e.duration.toFixed(1)+'s model run':' · Project record'):labels[e.state]):'No assignment recorded';
- return '<button class="agent '+key+'" data-agent="'+key+'"><div class="identity"><span class="avatar">'+icon(key)+'</span><div><h3>'+name+'</h3><small>'+role+'</small></div>'+status(cardState)+'</div><div class="task"><div class="eyebrow">'+label+'</div><b>'+enc(e?.title||'No tasks yet')+'</b><small>'+enc(sub)+'</small></div><div class="taskfoot"><span class="mono">'+enc(e?.id||'—')+'</span><span class="sep"></span>'+enc(e?full(e.at):'No timestamp')+icon('arrow')+'</div></button>';
+ return '<button class="agent '+key+'" data-agent="'+key+'"><div class="identity"><span class="avatar">'+icon(key)+'</span><div><h3>'+name+'</h3><small>'+role+'</small></div>'+status(cardState)+'</div><div class="task"><div class="eyebrow">'+label+'</div><b>'+enc(e?.title||'No tasks yet')+'</b><small>'+enc(sub)+'</small></div><div class="taskfoot"><span class="mono">'+enc(e?.id||'—')+'</span><span class="sep"></span>'+enc(e?.state==='planned'?'Waiting':e?full(e.at):'No timestamp')+icon('arrow')+'</div></button>';
 }
 function eventrow(e){
  const i=displayed.indexOf(e);
- return '<button class="event" data-event="'+i+'"><span class="who"><span class="mini '+e.agent+'">'+icon(e.agent)+'</span>'+team[e.agent][0].split(' ')[0]+'</span><span class="evtname">'+enc(e.title)+'<small>'+enc(e.id)+'</small></span>'+status(e.state)+'<span class="when" title="'+enc(full(e.at))+'">'+enc(logOpen?full(e.at):quick(e.at))+'</span></button>';
+ return '<button class="event" data-event="'+i+'"><span class="who"><span class="mini '+e.agent+'">'+icon(e.agent)+'</span>'+team[e.agent][0].split(' ')[0]+'</span><span class="evtname">'+enc(e.title)+'<small>'+enc(e.id)+'</small></span>'+status(e.state)+'<span class="when" title="'+enc(full(e.at))+'">'+enc(e.state==='planned'?'Waiting':logOpen?full(e.at):quick(e.at))+'</span></button>';
 }
 function count(n,unit){return n+' '+unit+(n===1?'':'s')}
 function doFilter(){
@@ -160,10 +162,15 @@ function view(force=false){
  const old=focus&&(focus.agent||focus.event);
  const keys=Object.keys(team);
  const busy=keys.filter(k=>active(latest(k)?.state)).length;
- const idle=keys.filter(k=>!latest(k)||['done','cancelled'].includes(latest(k).state)).length;
- const attention=displayed.filter(e=>needs(e.state)).length;
+ const idle=keys.filter(k=>!latest(k)||['done','cancelled','review','planned'].includes(latest(k).state)).length;
+ const attention=displayed.filter(e=>needs(e.state)&&e.state!=='review').length;
+ const queued=displayed.filter(e=>e.agent==='opus'&&e.state==='planned').length;
+ const drafts=displayed.filter(e=>e.agent==='opus'&&e.state==='review').length;
+ $('queue').hidden=logOpen||!(queued+drafts);
+ $('queueText').textContent=queued+' waiting · '+count(drafts,'draft')+' pending review';
+ $('queued').hidden=!queued;$('reviews').hidden=!drafts;
  $('agents').innerHTML=keys.map(card).join('');
- $('recent').innerHTML=displayed.slice(0,5).map(eventrow).join('')||'<div class="empty">No assignments recorded.</div>';
+ $('recent').innerHTML=displayed.filter(e=>e.state!=='planned').slice(0,5).map(eventrow).join('')||'<div class="empty">No assignments recorded.</div>';
  progress();
  if(selection&&$('details').open){
    const updated=displayed.find(e=>e.ref===selection.ref);
@@ -182,6 +189,11 @@ function setView(log,key=''){
  $('agentFilter').value=key;$('search').value='';$('stateFilter').value='';view(true);
  window.scrollTo(0,0);
 }
+function queueLog(status){
+ setView(true,'opus');$('stateFilter').value=status;doFilter();
+}
+$('queued').onclick=()=>queueLog('planned');
+$('reviews').onclick=()=>queueLog('review');
 function dialog(kind,heading,html){
  selection=null;
  $('kind').textContent=kind;
@@ -192,10 +204,10 @@ function inspect(e,key){
  if(!e){setView(true,key);return}
  const ledger=e.source==='ledger';
  const moreFocused=document.activeElement?.id==='more';
- const subtitle=e.state==='done'?e.note:active(e.state)?(ledger?'This assignment is currently claimed in the project ledger.':'The worker reported an active run.'):'Recorded assignment · '+e.title;
+ const subtitle=['done','planned','review'].includes(e.state)?e.note:active(e.state)?(ledger?'This assignment is currently claimed in the project ledger.':'The worker reported an active run.'):'Recorded assignment · '+e.title;
  const field=(k,v)=>'<div><dt>'+enc(k)+'</dt><dd>'+enc(v)+'</dd></div>';
  let fields=field('Agent',team[key][2])+field('Status',labels[e.state]);
- fields+=field(e.ended?'Finished':'Last update',full(e.ended||e.at));
+ fields+=field(e.ended?'Finished':'Last update',e.state==='planned'?'Waiting for dispatch':full(e.ended||e.at));
  if(e.duration!=null)fields+=field('Model command',e.duration.toFixed(2)+' seconds');
  if(e.started)fields+=field('Started',full(e.started));
  if(!ledger)fields+=field('Review',e.checked?'Checked by manager':e.state==='review'?'Awaiting manager review':'Not confirmed');
@@ -205,7 +217,7 @@ function inspect(e,key){
  if(moreFocused)$('more').focus({preventScroll:true});
  $('more').onclick=()=>{$('details').close();setView(true,key)};
 }
-$('help').onclick=()=>dialog('About this view','How updates work','<p>This page reads a local project feed every ten seconds. Direct sessions report task changes in the project ledger. Delegated workers report at launch, while running and when they return a result.</p><p class="meta">Idle means no open task is recorded. Complete means the assignment ended. Reviewed means the manager checked a returned result. In review means a result awaits the manager’s check. Unconfirmed means a signal is missing or too old. Times are Pacific.</p><p class="meta">This view contains project records only. It cannot inspect private conversations, start a job or access scans.</p>');
+$('help').onclick=()=>dialog('About this view','How updates work','<p>This page reads a local project feed every ten seconds. Direct sessions report task changes in the project ledger. Delegated workers report at launch, while running and when they return a result.</p><p class="meta">Idle means no open task is recorded. Complete means the assignment ended. Reviewed means the manager checked a returned result. For review means a draft awaits the manager’s check. A queued order has not started. Unconfirmed means a signal is missing or too old. Times are Pacific.</p><p class="meta">This view contains project records only. It cannot inspect private conversations, start a job or access scans.</p>');
 $('stages').onclick=()=>dialog('Public CT pilot','Milestones','<ol>'+data.stages.map((s,i)=>'<li>'+enc(s)+' · '+(data.counts[0]===null?'Unconfirmed':i<data.counts[0]?'Accepted':i===data.counts[0]?'Current':'Planned')+'</li>').join('')+'</ol><p class="meta">Two clean runs for each of three public scans. Synthetic tests are tracked separately.</p>');
 $('close').onclick=()=>$('details').close();
 $('details').onclick=e=>{if(e.target===$('details')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};

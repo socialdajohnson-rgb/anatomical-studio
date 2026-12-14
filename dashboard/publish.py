@@ -108,6 +108,21 @@ def snapshot(root=ROOT,db=DB):
                 events.append(worker_record(root,folder,labels,now))
             except (OSError,TypeError,KeyError,ValueError,OverflowError,IndexError):
                 warnings.append(folder.name+' has an unreadable or ambiguous record.')
+    # Pending jobs have no timestamp until dispatch. Do not expose packet contents.
+    queue=root/'tasks/queue.json'
+    if queue.is_file() and path.is_dir() and not (path/'return/STOP').exists():
+        try:
+            for job,pin in data(queue,root).items():
+                if not JOB.fullmatch(job) or not re.fullmatch('[a-f0-9]{64}',str(pin)):
+                    raise ValueError()
+                if os.path.lexists(path/job):continue
+                role,title,note=labels[job]
+                if role!='opus':raise ValueError()
+                events.append(dict(agent=role,id=job,source='worker',ref='worker-'+job,
+                                   title=title,note=note,state='planned',at=0,started=None,
+                                   ended=None,duration=None,checked=False))
+        except (OSError,KeyError,TypeError,ValueError):
+            warnings.append('Check the Opus queue before dispatch.')
     try:
         text=(root/'START_HERE.md').read_text()
         counts=re.search(r'(\d+)/5 milestones accepted, (\d+)/3 cases selected, (\d+)/6 scored runs',text)

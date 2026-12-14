@@ -10,9 +10,10 @@ import re
 import subprocess
 import sys
 import time
+import tomllib
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path("/home/alex/Projects/anatomical-studio")
 STATE = ROOT / "runs" / "return"
 UNIT = "anatomical-studio-opus"
 MODEL = "claude-opus-5-5"
@@ -131,6 +132,31 @@ def run_batch(orders):
         record(outcome)
         return outcome
 
+def schedule_status():
+    # Only the Codex scheduler changes registrations. These files are read-only.
+    folder=Path(os.environ.get('CODEX_HOME',str(Path.home()/'.codex')))/'automations'
+    try:
+        path=folder/'1489c445-a2b6-42b2-94d2-21b9403c0d3b'/'automation.toml'
+        spec=tomllib.loads(path.read_text())
+        if (spec.get('target_thread_id')!='01a27337-c6d6-7e73-8b0d-f8e766d8de08'
+                or spec.get('kind')!='heartbeat' or spec.get('prompt')!=PROMPT
+                or "FREQ=HOURLY" not in spec.get("rrule","").split(";")):
+            return "check schedule"
+        return spec["status"]
+    except (OSError,ValueError,KeyError):
+        return "unverified"
+
+def handoff(states):
+    pending=[]
+    for folder in sorted((ROOT/'runs').glob('AS-[0-9][0-9][0-9]')):
+        job=folder.name
+        packet=ROOT/'tasks'/(job+'.txt')
+        if packet.is_file() and packet.read_bytes().startswith(b'Worker: opus'):
+            status=result(job,digest(packet))
+            if status in ('inspect','review','working'):
+                pending.append([job,status])
+    return dict(hourly=schedule_status(), jobs=states, outstanding=pending)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("command",choices=["prompt","tick","status","start-batch","batch","stop"])
@@ -145,12 +171,14 @@ def main():
     if cmd=="stop":
         (STATE/"STOP").touch(exist_ok=True)
         record("stop")
+        subprocess.run([sys.executable,str(ROOT/'tools/studio.py'),'refresh'],cwd=ROOT)
     if stopped():
         print("stopped — no further dispatch. Remove only the hourly callback in Scheduled.")
         return
     orders=manifest()
     states=report(orders)
     if cmd=="tick":
+        # Review is independent of worker availability. A tick never resends an order.
         record("hourly-return",jobs=states)
     if cmd=="start-batch":
         if "queued" not in states.values() or "inspect" in states.values() or "working" in states.values():
@@ -159,14 +187,14 @@ def main():
             committed(ROOT/name)
         subprocess.run(["/usr/bin/systemd-run","--user","--collect","--unit="+UNIT,
                         "--property=RuntimeMaxSec=76min","--property=UMask=0077",
-                        "--working-directory="+str(ROOT),sys.executable,str(Path(__file__).resolve()),"batch"],
+                        "--working-directory="+str(ROOT),sys.executable,str(ROOT/"tools/return_to_studio.py"),"batch"],
                        check=True)
     elif cmd=="batch":
         status=run_batch(orders)
         if status!="drained":
             raise SystemExit(status)
     else:
-        print(json.dumps({"enabled":True,"jobs":states},indent=2))
+        print(json.dumps(handoff(states),indent=2))
 
 if __name__=="__main__":
     main()

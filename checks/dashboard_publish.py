@@ -80,6 +80,18 @@ class PublishingTests(unittest.TestCase):
         self.assertFalse(event["checked"])
         self.assertEqual(len({e["ref"] for e in report["events"]}), 3)
 
+    def test_show_queue_then_retire_on_dispatch(self):
+        (self.root/'tasks').mkdir()
+        self.write("tasks/queue.json",{"AS-902":"a"*64})
+        config=json.loads((self.root/'dashboard/labels.json').read_text())
+        config["work"]["AS-902"]=["opus","Next assignment","Synthetic rehearsal"]
+        self.write("dashboard/labels.json",config)
+        def jobs():
+            return [e for e in app.snapshot(self.root,self.db)["events"] if e["id"]=="AS-902"]
+        self.assertEqual([e["state"] for e in jobs()], ["planned"])
+        (self.root/'runs/AS-902').mkdir()
+        self.assertNotIn("planned",[e["state"] for e in jobs()])
+
     def test_only_exact_review_receipt_counts(self):
         for change, approved in [({"elapsed": 5}, False),
                                  ({"response_sha256": "1" * 64}, False), ({}, True)]:
