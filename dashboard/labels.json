@@ -511,6 +511,31 @@
       "opus",
       "Integration · Admission rehearsal decision table",
       "Rehearse the boundary between AS-016 and AS-017 and AS-018 and AS-029 with synthetic examples."
+    ],
+    "7ba97f6eb252": [
+      "AS-101",
+      "Check interrupted transfer records",
+      "Test the byte meter against real record formats using synthetic streams. Refill the approved work reserve."
+    ],
+    "AS-102": [
+      "opus",
+      "Correct oblique coordinate conversion",
+      "Final correction of AS-019 with synthetic regression tests."
+    ],
+    "AS-103": [
+      "opus",
+      "Correct mask grid arithmetic",
+      "Final correction of AS-022 with synthetic regression tests."
+    ],
+    "AS-104": [
+      "opus",
+      "Tighten restart evidence",
+      "Final correction of AS-020 with synthetic regression tests."
+    ],
+    "AS-105": [
+      "opus",
+      "Combine synthetic intake decisions",
+      "Stop at the first failed synthetic intake gate and keep human review separate."
     ]
   }
 }
