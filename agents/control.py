@@ -1,5 +1,7 @@
 """One-shot, project-local work orders. All replies require manager review."""
 import fcntl
+import sys
+import threading
 import hashlib
 import json
 import os
@@ -9,6 +11,15 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+def update_view():
+    if ROOT!=Path(__file__).resolve().parents[1]: return
+    try:
+        if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
+        from dashboard.publish import publish
+        publish()
+    except Exception as exc:
+        print('Dashboard update unavailable:',type(exc).__name__,file=sys.stderr)
+
 def guard(task, role, worker):
     if not re.fullmatch(r'AS-[0-9]{3}',task):
         raise SystemExit('Expected AS-NNN')
@@ -40,17 +51,28 @@ def guard(task, role, worker):
         record.parent.mkdir(mode=0o700)
         info=dict(task=task,role=role,base=git('rev-parse','HEAD').decode().strip(),
                   packet=hashlib.sha256(approved).hexdigest(),start_epoch=time.time(),
-                  manager_pid=os.getpid(),boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
+                  manager_pid=os.getpid(),
+                  proc_start=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],
+                  boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
                   branch='worker/'+task+'-1',status='running')
         def stamp(status):
             info.update(status=status)
             tmp=record.with_suffix('.tmp')
             tmp.write_text(json.dumps(info,indent=2)+'\n')
             tmp.replace(record)
+            update_view()
         stamp('running')
+        stop=threading.Event()
+        def refresh():
+            while not stop.wait(10): update_view()
+        pulse=threading.Thread(target=refresh,daemon=True)
+        pulse.start()
         try:
             worker(task)
         except BaseException:
             stamp('interrupted-or-blocked')
             raise
+        finally:
+            stop.set()
+            pulse.join(timeout=2)
         stamp('pending-review')

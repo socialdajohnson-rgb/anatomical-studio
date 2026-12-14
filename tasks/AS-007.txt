@@ -1,0 +1,2 @@
+Worker: qwen
+Draft two very short plain-language options for the "Up next" section of a recreational 3D project's status dashboard. Source facts: We will check the published sizes of public CT scan sets. We need to confirm a proposed 2 GiB transfer limit and agree on a separate budget for the software before any scans or tools are downloaded. Use one or two sentences per option, at most 26 words each. Keep the limit provisional. Do not give instructions to start downloads. Return only a JSON array of two strings.
