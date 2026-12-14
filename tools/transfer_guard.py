@@ -5,7 +5,7 @@ transport is approved later. This module decides whether a transfer may
 start, counts every byte received including failures, stops a stream that
 exceeds its allowance and keeps an owner-only meter that survives crashes.
 
-Proposed limits from AS-008, pending Alex's approval:
+Pilot limits from AS-008, adopted in AS-125:
   total cap 2 GiB including failed attempts, A/B series <= 250 MiB,
   C series <= 500 MiB, stop after two rejected downloads.
 
@@ -16,7 +16,7 @@ person marks it interrupted, and the reserved bytes stay spent.
 CLI (offline): status METER | preflight ORDER METER | resolve METER |
                reject METER POOL RANK REASON
 """
-import fcntl, hashlib, json, os, sys, time
+import fcntl, hashlib, json, os, sys, time, tempfile
 
 if __package__:
     from .meter_check import validate_meter
@@ -57,7 +57,7 @@ class Meter:
 
     # Single writer. The lock file sits beside the meter.
     def __enter__(self):
-        fd = os.open(self.path + ".lock", os.O_RDWR | os.O_CREAT, 0o600)
+        fd = os.open(self.path + ".lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
@@ -82,7 +82,7 @@ class Meter:
             if not os.path.lexists(self.path):
                 state = {"cap": self.cap, "attempts": []}
             else:
-                with open(self.path) as f:
+                with os.fdopen(os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW), 'r') as f:
                     state = json.load(f, object_pairs_hook=_unique)
             if isinstance(state, dict) and state.get("cap") != self.cap:
                 raise Refused("meter cap differs from the configured cap; record a new approval instead")
@@ -96,13 +96,27 @@ class Meter:
         return state
 
     def _save(self):
-        tmp = self.path + ".tmp"
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w") as f:
-            json.dump(self.state, f, indent=1, sort_keys=True)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, self.path)
+        # Durably publish the reservation before asking the transport for bytes.
+        # Avoid reusing an interrupted writer's temporary file.
+        directory = os.path.dirname(os.path.abspath(self.path))
+        fd, tmp = tempfile.mkstemp(prefix=".reservation-", dir=directory)
+        try:
+            with os.fdopen(fd, "w") as stream:
+                json.dump(self.state, stream, indent=1, sort_keys=True)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(tmp, self.path)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except FileNotFoundError:
+                pass
+            raise
+        dfd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
 
     def _need_lock(self):
         if self._lock is None:

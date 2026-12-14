@@ -164,7 +164,7 @@ def brief():
     print('Waiting',list(live.values()).count('queued'),'| Working',','.join(k for k,v in live.items() if v=='working') or 'none')
     print('Draft groups',len(rows),'| Parsed examples',vectors,'| Integration suites delivered',sum('unrun' in v for v in integrated.values()))
     print('Review flags',', '.join(bad) or 'none reported so far')
-    print('AS-026 receiver compatibility fixed in AS-101. No live transfer authorized.')
+    print('Meter compatibility checked in AS-101 and AS-127. Apply the acquisition checks in plan/cases.md.')
     if '--brief' not in sys.argv:
         print("Draft | Candidate | Examples | Opus review | Property tests")
         for row in rows:

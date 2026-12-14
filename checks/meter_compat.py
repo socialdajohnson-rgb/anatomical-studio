@@ -5,6 +5,9 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import os
+import stat
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import transfer_guard as guard
 from meter_check import validate_meter
@@ -29,6 +32,32 @@ class MeterCompatibility(unittest.TestCase):
         with self.meter() as m:
             self.assertEqual(m.spent,amount)
             return copy.deepcopy(m.state)
+
+    def test_stale_temp_survives(self):
+        stale=Path(str(self.src)+'.tmp')
+        stale.write_bytes(b'earlier record')
+        with self.meter() as meter:
+            meter.receive('AB',1,'test',3,[b'abc'],self.out)
+        self.assertEqual(stale.read_bytes(),b'earlier record')
+        self.assertEqual(self.src.stat().st_mode & 0o777,0o600)
+        self.assert_valid(3)
+
+    def test_directory_sync_precedes_transport(self):
+        consumed=[]
+        original=os.fsync
+        def sync(fd):
+            if stat.S_ISDIR(os.fstat(fd).st_mode):
+                raise OSError('directory sync unavailable')
+            original(fd)
+        def chunks():
+            consumed.append(True)
+            yield b'abc'
+        with self.meter() as meter, patch.object(guard.os,'fsync',side_effect=sync):
+            with self.assertRaises(OSError):
+                meter.receive('AB',1,'test',3,chunks(),self.out)
+        self.assertEqual(consumed,[])
+        self.assertFalse(Path(self.out).exists())
+        self.assertEqual(self.assert_valid(3)['attempts'][0]['status'],'started')
 
     def test_custom_tolerance_and_setup_failure(self):
         with self.meter(tolerance=.1) as m:

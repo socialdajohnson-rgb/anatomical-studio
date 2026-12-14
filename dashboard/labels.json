@@ -641,6 +641,11 @@
       "AS-126",
       "Pilot readers and project autonomy",
       "Keep work moving under standing approval and verify the public catalog in isolation."
+    ],
+    "c007b3f25696": [
+      "AS-127",
+      "First public case preflight",
+      "Verify the source, eligibility rules, file count and size before transferring any scans."
     ]
   }
 }

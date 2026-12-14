@@ -31,7 +31,9 @@
 
 **Storage** · Alex approved 1 TB of local project space at PM discretion. See [limits, staged files and verification](evidence/AS-125.md).
 
-**Next action** · Test eligibility evidence for the first two public cases and verify download limits and exact object sizes before acquiring the first series. Continue independent pilot tasks when blocked.
+**First series** · [AS-127](evidence/AS-127.md) verified the listing for the first candidate, 251 objects totaling 131,902,788 bytes. No scans downloaded. The A/B evidence rule and meter recovery changes passed offline tests.
+
+**Next action** · Build and test the bounded first-series receiver. Verify the source terms, live transfer meter and selective header reader before acquiring the first public series. Keep C reserved.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
@@ -40,7 +42,7 @@ Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the 
 ## Resume without a transcript
 
 1. Read [AGENTS.md](AGENTS.md) and [decisions](plan/decisions.md). Use the workstation-conductor skill. In /home/alex/Projects/workstation-bridge run `.venv/bin/python conductor.py context anatomical-studio` and `.venv/bin/python conductor.py doctor`. Check the live task owner before dispatching anything. Existing unrelated warnings are described in [the kickoff record](evidence/kickoff.md).
-2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). AS-008 and AS-009 metadata and candidate order checked in AS-126. Review AS-010 and AS-011 before acquisition and the remaining setup before installing segmentation software. The offline verification suite now includes the pinned readers and candidate list. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
+2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). AS-008 and AS-009 metadata and candidate order checked in AS-126. AS-010 and AS-011 reviewed in AS-127. Check the receiver and header adapter before acquisition and review remaining setup before installing segmentation software. The offline verification suite now includes the pinned readers and candidate list. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
 3. Use [the agent runbook](agents/README.md) and local skills only as needed. Read the [full pilot plan](plan/Anatomical-Studio-Plan.md) for acceptance criteria. The [roadmap](plan/Anatomical-Studio-Roadmap.pdf) is the original planning snapshot. Update this page and the ledger before handing off again.
 
 [Calibration render](delivery/calibration/Calibration.png) · [Editable Blender copy](delivery/calibration/Calibration.blend) · [Evidence](evidence/kickoff.md)
