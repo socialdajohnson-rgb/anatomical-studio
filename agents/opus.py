@@ -38,11 +38,12 @@ def invoke(task):
     res=run(cmd+['--effort','medium'],min(240,remaining),prompt)
     body=res.get('result','')
     models=list(res.get('modelUsage',{}))
-    valid=bool(body.strip()) and not res.get('is_error',True) and MODEL in models and res.get('subtype')=='success'
+    valid=bool(body.strip()) and not res.get('is_error',True) and models == [MODEL] and res.get('subtype')=='success'
     meta.update(elapsed=round(time.time()-begin,2),models=models,usage={k:v for k,v in res.get('usage',{}).items() if k.endswith('_tokens')},estimate_usd_not_a_bill=res.get('total_cost_usd'),status='review' if valid else 'blocked',response_sha256=hashlib.sha256(body.encode()).hexdigest())
     (out/'response.txt').write_text(body)
     record.write_text(json.dumps(meta,indent=2)+'\n')
     print(record,meta)
     if not valid: print(body[:240]);sys.exit(1)
 if __name__=='__main__':
-    invoke(sys.argv[1])
+    from control import guard
+    guard(sys.argv[1],'opus',invoke)

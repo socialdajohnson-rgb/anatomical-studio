@@ -1,0 +1,5 @@
+Worker: qwen
+Public software test data. Write brief, friendly, accurate status messages for a local recreational 3D app. For each event below, propose one sentence of 14 words or fewer with the next action. Avoid claims about health or actual anatomy. Never imply a result is ready when it failed. No code, files, commands or cloud suggestions. Return ONLY a JSON object with exactly the three keys and plain string values.
+mixed: Two different sets of images detected in the folder. Ask to choose one.
+interrupted: A saved step is available. Offer resume.
+guide_busy: The local text guide is busy. Visible controls are still available.
