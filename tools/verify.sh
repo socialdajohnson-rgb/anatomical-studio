@@ -22,6 +22,7 @@ sha256sum -c --quiet evidence/AS-126.sha256
 .venv/meta/bin/python -I checks/public_readers.py
 sha256sum -c --quiet evidence/AS-127.sha256
 .venv/meta/bin/python -I checks/pilot_preflight_test.py
+.venv/meta/bin/python -I checks/first_series_test.py
 python3 checks/palette.py runs/AS-003/*/response.txt | cmp - evidence/palette.json
 python3 checks/run.py runs/AS-002/integrated | cmp - evidence/AS-002-integrated.json
 cmp evidence/AS-002-review.json evidence/AS-002-integrated.json

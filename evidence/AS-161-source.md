@@ -1,0 +1,9 @@
+# AS-161 · First public series source record · 14 December 2026
+
+**Selection prior to acquisition** · Only slot A, pool AB rank 1 from AS-009. ABC history empty. AS-126 and AS-127 independently matched the ordered study, subject alias, series, release, rights and exact object inventory. One series, 251 objects, 131,902,788 bytes. This candidate is provisionally selected for screening only. Reserve C remains untouched.
+
+Roth, H., Farag, A., Turkbey, E. B., Lu, L., Liu, J., & Summers, R. M. (2016). [Data From Pancreas-CT (Version 2)](https://doi.org/10.7937/K9/TCIA.2016.tNB1kqBU) [Data set]. The Cancer Imaging Archive. DOI 10.7937/K9/TCIA.2016.tNB1kqBU. Source credit to NIH Clinical Center, TCIA and NCI Imaging Data Commons (IDC) for public access through the IDC open bucket.
+
+Reviewed [TCIA collection and required citation](https://www.cancerimagingarchive.net/collection/pancreas-ct/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [usage conditions](https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/) and [IDC direct loading](https://learn.canceridc.dev/data/downloading-data/direct-loading). Internal, local recreational engineering only. No contact, identity inference, identifiable reconstruction, sharing, publication or medical use. Retain attribution, license link and modification notes with any derivatives. Do not provide downstream access.
+
+**PM transport decision** · Use IDC's per-object access with the exact AS-127 pinned list and explicit length, validator and SHA-256 checks. A single-series Python reader allows the existing meter to enforce the byte bound before and during transfer. Initial object HEAD matched the manifest with no payload. Store unchanged objects privately in manifest order as a single concatenated byte stream with separate boundaries and checksums. No image changes. Deduct the 69,307 listing bytes from the 2 GiB scan payload cap. No automatic retries.
