@@ -14,6 +14,7 @@ python3 tools/transfer_guard_test.py
 python3 checks/intake.py
 python3 checks/meter_compat.py
 python3 checks/selection_preflight.py
+python3 checks/storage_test.py
 python3 checks/palette.py runs/AS-003/*/response.txt | cmp - evidence/palette.json
 python3 checks/run.py runs/AS-002/integrated | cmp - evidence/AS-002-integrated.json
 cmp evidence/AS-002-review.json evidence/AS-002-integrated.json

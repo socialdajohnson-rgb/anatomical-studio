@@ -8,6 +8,10 @@ Pilot uses public or synthetic inputs only. No personal information in Git, LLM 
 
 One milestone and one main implementation task at a time. Maintain the daily handoff in START_HERE.md with evidence and next action. Report once per active day around 17:00 Pacific and immediately at material milestones or blockers. Deduplicate on the day, stop when paused or delivered. Keep the daily check read-only. Questions for Alex should concern a real change in scope, privacy, finances, safety or creative intent.
 
+## Storage
+
+Alex approved 1 TB of local project space at PM discretion on 14 December. See evidence/AS-125.md. Before bulk writes or downloads, run `python3 tools/storage.py --extra-bytes N` with the peak additional bytes including scratch and copies. Stop on failure or unknown size. Keep all large files in this project and preserve scan transfer limits. The allowance does not change the automation's scope.
+
 ## Keep the dashboard current
 
 Use `python3 tools/studio.py task anatomical-studio …`, `python3 tools/studio.py transition TASK_ID …` and `python3 tools/studio.py checkpoint anatomical-studio …` from this checkout with the usual conductor arguments. This runs the bridge command and publishes local status. Publish a short plain-language title in dashboard/labels.json as soon as the task ID exists and before starting workers. See agents/README.md. Run `python3 tools/studio.py refresh` after direct ledger writes, label edits, reviewing receipts or changing progress in START_HERE.md. Keep the progress counts and Next decision or Next action line in the current format. Never include patient information, raw prompts, file paths or output text in dashboard labels or that line. No status writes from the read-only daily check.

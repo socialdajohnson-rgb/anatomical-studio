@@ -25,9 +25,11 @@
 
 **AS-008 size check complete** · [CT sizes and budget proposal](evidence/AS-008.md). Three scans need at most 1.7 GiB, or 1 GiB with per-scan limits. Software and model weights are about 5 GiB. No scans downloaded.
 
-**Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. A [draft setup runbook](plan/setup.md) is ready for the software allowance. Nothing has been downloaded or installed.
+**Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. The [setup runbook](plan/setup.md) awaits technical review. The public IDC metadata index and pydicom archives are staged and hash-checked. No software installed or scans downloaded.
 
-**Next decision** · Review the proposed limits of 2 GiB for scans and 6 GiB for software and model weights. Downloads are on hold. No spending is planned.
+**Storage** · Alex approved 1 TB of local project space at PM discretion. See [limits, staged files and verification](evidence/AS-125.md).
+
+**Next action** · Review the isolated reader setup and verify the candidate list against the public catalog. Continue offline intake tests while Opus waits. The 1 TB storage allowance is recorded.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
@@ -36,7 +38,7 @@ Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the 
 ## Resume without a transcript
 
 1. Read [AGENTS.md](AGENTS.md) and [decisions](plan/decisions.md). Use the workstation-conductor skill. In /home/alex/Projects/workstation-bridge run `.venv/bin/python conductor.py context anatomical-studio` and `.venv/bin/python conductor.py doctor`. Check the live task owner before dispatching anything. Existing unrelated warnings are described in [the kickoff record](evidence/kickoff.md).
-2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). Review AS-008 through AS-011 and plan/setup.md before any setup. The transfer and geometry suites now run in tools/verify.sh. Review the candidate list suite separately. Keep the per-scan limits in AS-008 and additional software allowance provisional until Alex decides.
+2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). Review AS-008 through AS-011 and plan/setup.md before any setup. The transfer and geometry suites now run in tools/verify.sh. Review the candidate list suite separately. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
 3. Use [the agent runbook](agents/README.md) and local skills only as needed. Read the [full pilot plan](plan/Anatomical-Studio-Plan.md) for acceptance criteria. The [roadmap](plan/Anatomical-Studio-Roadmap.pdf) is the original planning snapshot. Update this page and the ledger before handing off again.
 
 [Calibration render](delivery/calibration/Calibration.png) · [Editable Blender copy](delivery/calibration/Calibration.blend) · [Evidence](evidence/kickoff.md)

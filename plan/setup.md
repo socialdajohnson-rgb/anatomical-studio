@@ -1,6 +1,6 @@
-# Isolated tool setup | DRAFT, not approved
+# Isolated tool setup | Technical review pending
 
-Drafted by Claude Code on 13 December 2026 for Codex review. **Do not start until Alex approves the software allowance** ([AS-008](../evidence/AS-008.md)) and a scoped ledger task exists. Nothing here has been run. Facts cite TotalSegmentator v2.18.0 source as read on 13 December 2026.
+Drafted by Claude Code on 13 December 2026 for Codex review. Storage approved on 14 December. [AS-125](../evidence/AS-125.md) staged the IDC index and pydicom wheels. Recheck their hashes before reuse. No install has run. Review dependencies, isolation and task scope before execution. Facts cite TotalSegmentator v2.18.0 source as read on 13 December 2026.
 
 ## Order of work
 

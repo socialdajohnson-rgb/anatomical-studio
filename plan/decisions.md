@@ -7,5 +7,9 @@
 5. **Boundaries.** No new paid spend. Verify subscription, no paid fallback. First supervised Opus assignment limited to two attempts within 45 minutes, completed in one. For new tasks agree a bounded work order and resource envelope first. Use project-scoped tools and official sources, inspect before reuse. No personal files, unapproved large downloads, system changes or background build loop.
 6. **Cadence.** Brief active-day summary at 5 p.m. America/Los_Angeles, plus milestones and material blockers. Late starts get the closing summary. Remind Alex and future sessions of the destination, passed steps, evidence, next work and actual decisions. One active milestone and one main implementation task. New ideas wait in the backlog below.
 
+## 14 December 2026
+
+7. **Storage.** Alex approved up to 1 TB (1,000,000,000,000 bytes) for project data at PM discretion. Use local Linux storage only. Retain 100 GB free for workstation use as a PM operating margin. Keep initial pilot transfer limits of 2 GiB for public scans and 6 GiB for setup. These are working limits within the ceiling. No change to privacy, spending, system or background worker scope. See [AS-125](../evidence/AS-125.md).
+
 ## Later
 Small-model selection for the on-device guide, setup on other hardware, interactive styling, offline usability study and privacy tests. Wider CT coverage, MRI or autonomous development need separate scoping. Medical interpretation is outside this product.

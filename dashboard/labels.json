@@ -631,6 +631,11 @@
       "AS-124",
       "Synthetic intake review",
       "Verify candidate selection, scan identity and memory estimates locally."
+    ],
+    "efc096d73f88": [
+      "AS-125",
+      "Project storage and public catalog",
+      "Check the 1 TB ceiling, available space and official public catalog files."
     ]
   }
 }
