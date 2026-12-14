@@ -176,6 +176,81 @@
       "opus",
       "Budget validation tests",
       "Design independent checks for reserved bytes, interrupted transfers and replay."
+    ],
+    "AS-034": [
+      "opus",
+      "Candidate selection test cases",
+      "Independent synthetic test vectors for AS-016."
+    ],
+    "AS-035": [
+      "opus",
+      "Series identity test cases",
+      "Independent synthetic test vectors for AS-017."
+    ],
+    "AS-036": [
+      "opus",
+      "Memory limits test cases",
+      "Independent synthetic test vectors for AS-018."
+    ],
+    "AS-037": [
+      "opus",
+      "Scene coordinates test cases",
+      "Independent synthetic test vectors for AS-019."
+    ],
+    "AS-038": [
+      "opus",
+      "Restart decisions test cases",
+      "Independent synthetic test vectors for AS-020."
+    ],
+    "AS-039": [
+      "opus",
+      "Run records test cases",
+      "Independent synthetic test vectors for AS-021."
+    ],
+    "AS-040": [
+      "opus",
+      "Mask comparison test cases",
+      "Independent synthetic test vectors for AS-022."
+    ],
+    "AS-041": [
+      "opus",
+      "Landmark transfer test cases",
+      "Independent synthetic test vectors for AS-023."
+    ],
+    "AS-042": [
+      "opus",
+      "Visual review test cases",
+      "Independent synthetic test vectors for AS-024."
+    ],
+    "AS-043": [
+      "opus",
+      "Six-run report test cases",
+      "Independent synthetic test vectors for AS-025."
+    ],
+    "AS-044": [
+      "opus",
+      "Transport reads test cases",
+      "Independent synthetic test vectors for AS-027."
+    ],
+    "AS-045": [
+      "opus",
+      "Archive limits test cases",
+      "Independent synthetic test vectors for AS-028."
+    ],
+    "AS-046": [
+      "opus",
+      "Synthetic intake test cases",
+      "Independent synthetic test vectors for AS-029."
+    ],
+    "AS-047": [
+      "opus",
+      "Software allowance test cases",
+      "Independent synthetic test vectors for AS-030."
+    ],
+    "AS-048": [
+      "opus",
+      "Case freeze test cases",
+      "Independent synthetic test vectors for AS-031."
     ]
   }
 }
