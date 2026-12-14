@@ -801,6 +801,11 @@
       "opus",
       "Permitted reserve screening",
       "Confirm visual coverage review during intake is allowed without authorizing reserve rendering or segmentation. Vary incomplete and unknown observations, missing freeze and wrong phase."
+    ],
+    "c8d97367a20e": [
+      "AS-159",
+      "Resume technical reviews",
+      "Start one subscription worker and verify the first returned assignment after the reset."
     ]
   }
 }
