@@ -12,7 +12,7 @@ import first_series as s
 from pydicom.dataset import Dataset, FileMetaDataset
 
 
-def fixture(age=None, implicit=False):
+def fixture(age=None, implicit=False, extra=None):
     ds=Dataset()
     ds.file_meta=FileMetaDataset()
     ds.file_meta.TransferSyntaxUID=s.ImplicitVRLittleEndian if implicit else s.ExplicitVRLittleEndian
@@ -28,6 +28,8 @@ def fixture(age=None, implicit=False):
     ds.PixelSpacing=[0.7,0.8]
     if age is not None:
         ds.PatientAge=age
+    for key,value in (extra or {}).items():
+        setattr(ds,key,value)
     out=BytesIO()
     s.pydicom.dcmwrite(out,ds,enforce_file_format=True)
     return out.getvalue()
@@ -61,6 +63,16 @@ class First(unittest.TestCase):
                 self.assertNotIn('DO_NOT_EXPORT',str(h))
                 self.assertEqual(h['PixelSpacing'],[0.7,0.8])
                 self.assertEqual(h['ImageType'],['ORIGINAL','PRIMARY'])
+
+    def test_empty_optional_thickness_does_not_supply_spacing(self):
+        for implicit in (False, True):
+            h=s.header(fixture(implicit=implicit,extra={'SliceThickness':None}))
+            self.assertNotIn('SliceThickness',h)
+            self.assertNotIn('ImagePositionPatient',h)
+            self.assertEqual(s.header(fixture(extra={'SliceThickness':2.5}))['SliceThickness'],2.5)
+            for field in ('RescaleSlope','RescaleIntercept'):
+                with self.assertRaises(s.Refused):
+                    s.header(fixture(extra={field:None}))
 
     def test_binding_and_reopen(self):
         a,b=fixture(),fixture('018Y',True)

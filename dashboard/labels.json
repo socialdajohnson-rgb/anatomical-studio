@@ -815,7 +815,7 @@
     "3da41593ebf4": [
       "AS-161",
       "First public series intake",
-      "Check source terms, verify each object and test local header screening before accepting a public case."
+      "All 251 files verified locally. Technical checks passed. Visual coverage awaits review."
     ],
     "AS-162": [
       "opus",

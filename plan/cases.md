@@ -1,6 +1,6 @@
 # Public CT selection | Pilot 0.1
 
-**0 of 3 selected.** Collection documentation reviewed on 13 December 2026. The first candidate object listing was retrieved in [AS-127](../evidence/AS-127.md). No scans were retrieved. [AS-008](../evidence/AS-008.md) read public catalog sizes for every CT series in both pools. AS-126 matched all candidate metadata and IDC sizes. Header eligibility, coverage, per-series rights confirmation and object checksums remain open. See [the bounded A/B cohort rule](../evidence/AS-126.md). Its offline tests passed. Verify that the reader requests the age tag and keeps empty values distinct from absent ones before live use. Unknown and conflicting evidence stays ineligible.
+**0 of 3 selected.** Collection documentation reviewed on 13 December 2026. The first candidate listing was verified in [AS-127](../evidence/AS-127.md). [AS-161](../evidence/AS-161.md) received and verified all 251 objects for A1. No repeat transfer. Visual review pending. [AS-008](../evidence/AS-008.md) read public catalog sizes for every CT series in both pools. AS-126 matched all candidate metadata and IDC sizes. A1 passed the source, checksum and technical header checks. Coverage and final case decisions remain open. B and C have not been acquired. See [the bounded A/B cohort rule](../evidence/AS-126.md). Offline tests and the A1 reader confirmed that the requested age field is absent throughout this series. Empty values remain distinct from absent ones. Unknown and conflicting evidence stays ineligible.
 
 ## Recommended sources
 

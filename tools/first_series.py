@@ -59,6 +59,11 @@ def header(raw):
                 require(isinstance(value,int) and not isinstance(value,bool),'integer')
                 result[name]=int(value)
             elif name in REALS:
+                # Empty optional thickness provides no measurement. Geometry still
+                # requires the projected position of every slice to establish spacing.
+                if name=='SliceThickness' and value is None:
+                    continue
+                require(value is not None, 'empty_transform')
                 result[name]=float(value)
             elif name in VECTORS:
                 require(isinstance(value,MultiValue),'vector')

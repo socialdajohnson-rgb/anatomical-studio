@@ -19,23 +19,23 @@
 | Project home and decision record | Recorded in local Git and workstation conductor |
 | Opus 5.5 | Eight technical assignments integrated. AS-015 returned for correction. Check the dashboard for drafts. |
 | Qwen 35B A3B | Three local CPU assignments reviewed |
-| Claude Code session | Helped verify the dashboard. AS-008 and AS-009 catalog work checked. AS-010 and AS-011 await integration review. |
+| Claude Code session | Helped verify the dashboard. AS-008 and AS-009 catalog work checked. AS-010 and AS-011 verified with the first public series. |
 | Synthetic geometry | Reopened twice, three deliberate faults rejected |
-| CT workflow and local patient guide | Pending |
+| CT workflow and local patient guide | First public series received. Local decoding, coverage, modeling and guide pending. |
 
 **Synthetic intake** · [AS-124 checks](evidence/AS-124.md) cover selection, series identity and a lower-bound memory estimate. All 66 examples matched after review. Next inspect AS-029 and rehearse selection and identity with AS-081 and AS-082 offline. Review AS-083 and AS-084 as their dependencies become available. AS-089 stays blocked.
 
 **AS-005 preflight complete** · [Catalog evidence and workstation inventory](evidence/AS-005.md). Both public sources listed. No individual records or scans retrieved. M1 remains open.
 
-**AS-008 size check complete** · [CT sizes and budget proposal](evidence/AS-008.md). Three scans need at most 1.7 GiB, or 1 GiB with per-scan limits. Software and model weights are about 5 GiB. No scans downloaded.
+**AS-008 initial size check** · [CT sizes and budget proposal](evidence/AS-008.md). Three scans need at most 1.7 GiB, or 1 GiB with per-scan limits. Software and model weights are estimated at about 5 GiB.
 
-**Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs. No real scans downloaded.
+**Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
 
 **Storage** · Alex approved 1 TB of local project space at PM discretion. See [limits, staged files and verification](evidence/AS-125.md).
 
-**First series** · [AS-127](evidence/AS-127.md) verified the listing for the first candidate, 251 objects totaling 131,902,788 bytes. No scans downloaded. The A/B evidence rule and meter recovery changes passed offline tests.
+**First public series received** · [AS-161](evidence/AS-161.md) verified 251 objects totaling 131,902,788 bytes. Integrity, identity and geometry checks passed. Visual coverage pending. Use the existing local bytes only. Do not repeat the acquisition.
 
-**Next action** · Build and test the bounded first-series receiver. Verify the source terms, live transfer meter and selective header reader before acquiring the first public series. Keep C reserved.
+**Next action** · Verify local pixel decoding and make three-plane review views of the first public candidate. Keep images local. Confirm coverage before accepting A. Keep C reserved.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
@@ -44,7 +44,7 @@ Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the 
 ## Resume without a transcript
 
 1. Read [AGENTS.md](AGENTS.md) and [decisions](plan/decisions.md). Use the workstation-conductor skill. In /home/alex/Projects/workstation-bridge run `.venv/bin/python conductor.py context anatomical-studio` and `.venv/bin/python conductor.py doctor`. Check the live task owner before dispatching anything. Existing unrelated warnings are described in [the kickoff record](evidence/kickoff.md).
-2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). AS-008 and AS-009 metadata and candidate order checked in AS-126. AS-010 and AS-011 reviewed in AS-127. Check the receiver and header adapter before acquisition and review remaining setup before installing segmentation software. The offline verification suite now includes the pinned readers and candidate list. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
+2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). AS-008 and AS-009 metadata and candidate order checked in AS-126. AS-010 and AS-011 reviewed in AS-127. Run `.venv/meta/bin/python -I tools/first_series.py` offline to verify A1. Review remaining setup before installing segmentation software. The offline verification suite now includes the pinned readers and candidate list. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
 3. Use [the agent runbook](agents/README.md) and local skills only as needed. Read the [full pilot plan](plan/Anatomical-Studio-Plan.md) for acceptance criteria. The [roadmap](plan/Anatomical-Studio-Roadmap.pdf) is the original planning snapshot. Update this page and the ledger before handing off again.
 
 [Calibration render](delivery/calibration/Calibration.png) · [Editable Blender copy](delivery/calibration/Calibration.blend) · [Evidence](evidence/kickoff.md)
