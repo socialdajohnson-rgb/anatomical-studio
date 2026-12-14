@@ -17,8 +17,8 @@ Synthetic example:
 Limitations:
     - Accepts plain dict and list/tuple inputs only. Other mapping or
       sequence types are rejected as malformed.
-    - ImageType must be a list or tuple of strings. A backslash-joined
-      DICOM string is treated as malformed.
+    - ImageType must be a list or tuple of ASCII strings. Compare scout and
+      localizer labels after trimming and folding case. Reject joined strings.
     - Plan eligibility is not assumed. The plan itself is validated.
     - Results contain fixed reason codes only. No input values are echoed.
 """
@@ -114,7 +114,7 @@ def _check_header(hdr, series, study, reasons, sops, frames, studies):
             reasons.add("malformed_type")
             return
         for item in itype:
-            if type(item) is not str:
+            if type(item) is not str or not item.isascii():
                 reasons.add("malformed_type")
             elif item.strip().upper() in _REJECT_IMAGE_TYPES:
                 reasons.add("localizer_present")
