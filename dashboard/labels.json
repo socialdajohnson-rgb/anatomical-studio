@@ -4,7 +4,7 @@
     "b23f9921a35c": ["AS-001","Project setup and handoff","Established the local repository and team instructions. Verified both workers with synthetic assignments."],
     "67766e14927f": ["AS-005","Public CT catalog review","Checked two candidate catalogs and inventoried the workstation. No scans were downloaded."],
     "a72908e3321d": ["AS-008","CT size check","Read published sizes for every candidate CT scan. Three scans fit well within the proposed 2 GiB cap. No scans downloaded."],
-    "0ecc57f6f2da": ["AS-009","Scan order set in advance","Fixing the order in which candidate scans will be tried, before any download, so the choice cannot be cherry-picked."],
+    "0ecc57f6f2da": ["AS-009","Scan order set in advance","Fixed the order candidate scans will be tried before any download. 80 scans qualify for the first two cases and 764 for the reserved third."],
     "1617de6c6d00": ["AS-006","Agent dashboard","Connected the dashboard to the project ledger and worker receipts. Verified automatic updates during a real Qwen assignment."],
     "AS-002": ["opus","Blender geometry test","Built a three-object calibration scene and verified the OBJ round trip. The independent checks rejected all three deliberate errors."],
     "AS-003": ["qwen","Calibration color palette","Selected aqua, amber and violet. The palette passed validation and was applied to a separate Blender scene."],
