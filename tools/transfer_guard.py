@@ -118,39 +118,104 @@ class Meter:
         return allowance
 
     def receive(self, pool, rank, series, expected, chunks, dest):
-        """Stream chunks into dest under the meter. Returns the attempt record."""
+        """Stream offline byte chunks into dest under the meter. Returns the attempt record.
+
+        Synthetic example (no network, no patient data):
+            with Meter("/tmp/demo/meter.json") as m:
+                rec = m.receive("AB", 1, "demo-A", 4, iter([b"ab", b"cd"]), "/tmp/demo/a.bin")
+                # rec["status"] == "received", rec["received"] == 4, rec["sha256"] is set
+
+        Behaviour:
+          * The full allowance is reserved durably before any chunk is read.
+          * dest + ".part" is created exclusively with owner-only mode. If it already
+            exists, the transfer is refused and that file is left untouched. Only the
+            file this call created (same device and inode) is ever removed.
+          * Every yielded byte is counted, including a chunk that crosses the
+            allowance, which is counted but not written.
+          * Fewer bytes than expected (empty or truncated stream) is refused.
+          * dest is published with os.link, so an existing destination is never
+            overwritten.
+          * Ordinary errors are recorded as "failed" with the bytes actually counted.
+            KeyboardInterrupt, SystemExit and similar leave the attempt "started" and
+            charged at the full reservation until resolve() is run.
+
+        Limitations: counting starts at the chunks the caller yields. This code cannot
+        cap or observe bytes a transport has already read, buffered or discarded. The
+        caller must supply a trusted directory and a correct expected size. Directory
+        fsync after publishing is best effort. A crash between link and the final meter
+        save leaves dest in place with the attempt still charged as "started".
+        """
         allowance = self.admit(pool, rank, series, expected)
-        if os.path.exists(dest):
+        if os.path.lexists(dest):
             raise Refused("destination already exists")
         record = dict(pool=pool, rank=rank, series=series, expected=expected, received=allowance,
                       status="started", started=time.time())
         self.state["attempts"].append(record)
         self._save()  # reservation is durable before any byte arrives
         part, digest, n = dest + ".part", hashlib.sha256(), 0
+        owned = None  # (st_dev, st_ino) of the .part created by this call, if any
+        stream = iter(chunks)
         try:
-            fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-            with os.fdopen(fd, "wb") as out:
-                for chunk in chunks:
+            try:
+                fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
+                             | os.O_CLOEXEC, 0o600)
+            except FileExistsError:
+                raise Refused("partial file already exists; left in place for its owner") from None
+            try:
+                st = os.fstat(fd)
+                owned = (st.st_dev, st.st_ino)
+                os.fchmod(fd, 0o600)  # owner-only regardless of umask
+                out = os.fdopen(fd, "wb")
+            except BaseException:
+                os.close(fd)
+                raise
+            with out:
+                for chunk in stream:
                     if not isinstance(chunk, (bytes, bytearray)):
                         raise TypeError("transport must yield bytes")
-                    n += len(chunk)
+                    n += len(chunk)  # count before checking, so an over-limit chunk is charged
                     if n > allowance:
                         raise Refused("received more than the allowance; stopped")
                     out.write(chunk)
                     digest.update(chunk)
+                if n < expected:
+                    raise Refused("received fewer bytes than expected; empty or truncated stream")
                 out.flush()
                 os.fsync(out.fileno())
             os.link(part, dest)  # fails rather than overwriting
-            os.unlink(part)
-            record.update(status="received", sha256=digest.hexdigest())
+            record.update(status="received", sha256=digest.hexdigest(), received=n)
+            try:  # best effort: make the new directory entry durable
+                dfd = os.open(os.path.dirname(os.path.abspath(dest)), os.O_RDONLY | os.O_DIRECTORY)
+                try:
+                    os.fsync(dfd)
+                finally:
+                    os.close(dfd)
+            except OSError:
+                pass
             return record
-        except BaseException as e:
-            record.update(status="failed", reason=type(e).__name__)
-            if os.path.exists(part):
-                os.unlink(part)
+        except Exception as e:
+            if record["status"] != "received":
+                record.update(status="failed", reason=type(e).__name__, received=n)
+            raise
+        except BaseException:
+            # Unresolved interruption: keep "started" and charge the full reservation.
+            record["received"] = max(allowance, n)
             raise
         finally:
-            record.update(received=n, ended=time.time())
+            record["ended"] = time.time()
+            if owned is not None:
+                try:
+                    st = os.lstat(part)
+                    if (st.st_dev, st.st_ino) == owned:
+                        os.unlink(part)
+                except OSError:
+                    pass  # gone or replaced: never remove a file this call does not own
+            close = getattr(stream, "close", None)
+            if callable(close):
+                try:
+                    close()
+                except Exception:
+                    pass
             self._save()
 
     def resolve(self):
