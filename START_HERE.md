@@ -37,6 +37,8 @@
 
 **Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
 
+**Full-resolution check** · [AS-365](evidence/AS-365.md) passed CPU prediction and exact grid restoration on synthetic data. Separate label controls passed. Actual organ detection on A1 remains untested.
+
 **Setup capacity** · [AS-326](evidence/AS-326.md) installed 114 verified packages. [AS-327](evidence/AS-327.md) corrected torchvision, staged six model archives and passed isolated synthetic empty-crop inference. Use .venv/seg-cpu. Setup allowance remaining 4,367,058,740 bytes.
 
 **Storage** · Alex approved 1 TB of local project space at PM discretion. See [limits, staged files and verification](evidence/AS-125.md).
@@ -47,7 +49,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Verify full-resolution inference and alignment before preparing a focused local spleen overlay for human review.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck the viewer receipt and prepare a private unscored A1 spleen overlay for human review.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 

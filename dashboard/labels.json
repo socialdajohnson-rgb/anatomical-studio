@@ -7,6 +7,11 @@
     "Delivery review"
   ],
   "work": {
+    "dbb356aca239": [
+      "AS-365",
+      "Verify full-resolution prediction",
+      "Exercise the local CPU model and verify alignment on synthetic inputs."
+    ],
     "56d7853e7d70": [
       "AS-364",
       "Review the returned engineering backlog",
