@@ -6,7 +6,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · AS-176 received a subscription hold at 15:28 Pacific on 14 December. Automatic recovery confirmed waiting, earliest 18:21 Pacific. Leave the manifest intact. Never replay AS-176. Check the timer and the live unit before any action. AS-177 is next with 54 untouched jobs at the checkpoint. See [AS-171](evidence/AS-171.md).
+**Opus availability** · [AS-237](evidence/AS-237.md) verified live automatic recovery at 18:22 Pacific. AS-176 preserved, AS-177 returned. Check the current worker before any action. The next 36 orders are staged separately in tasks/reserve-237.json. Rotate only after reconciling the drained manifest and worker exit.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -23,7 +23,7 @@
 | Synthetic geometry | Reconstructed three editable figures from 112 synthetic slices. Two builds matched. |
 | CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
 
-**Review progress** · [AS-235](evidence/AS-235.md) verified the synthetic review handoff. Changed evidence invalidates earlier observations. A technical pass still requires human review. Across four batches, 62 drafts closed and 75 remain at this checkpoint.
+**Review progress** · [AS-235](evidence/AS-235.md) verified the synthetic review handoff. Changed evidence invalidates earlier observations. A technical pass still requires human review. Across four batches, 62 drafts closed and 75 remained before automatic recovery.
 
 **Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
 
@@ -35,7 +35,7 @@
 
 **Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
 
-**Setup capacity** · [AS-236](evidence/AS-236.md) verified all eight staged payloads and 6,314,617,138 setup bytes remaining. Resolve the isolated CPU route first. No segmentation dependencies or weights installed yet.
+**Setup capacity** · [AS-236](evidence/AS-236.md) verified all eight staged payloads and the previous setup baseline. [AS-237](evidence/AS-237.md) verified the segmentation wheel and leaves 6,312,711,648 setup bytes. Resolve the isolated CPU dependencies next. No segmentation installation or weights yet.
 
 **Storage** · Alex approved 1 TB of local project space at PM discretion. See [limits, staged files and verification](evidence/AS-125.md).
 

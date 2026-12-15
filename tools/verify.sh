@@ -20,6 +20,8 @@ python3 -I checks/geometry_release.py
 python3 -I checks/reviewed_suites.py
 (cd tools && python3 -m unittest install_plan)
 python3 -I checks/setup_accounting.py
+sha256sum -c --quiet evidence/AS-237.sha256
+python3 -I checks/seg_release.py
 (cd tools && python3 -m unittest synthetic_case slice_order rescale_bounds plane_samples)
 python3 -I checks/slice_handoff.py
 (cd tools && python3 -m unittest review_eligibility coverage_flags case_stage review_binding)
