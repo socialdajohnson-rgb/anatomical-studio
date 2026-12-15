@@ -1,0 +1,806 @@
+{
+  "expanded": 2297590749,
+  "packages": {
+    "acvl-utils": {
+      "expanded": 108334,
+      "files": 22,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 1
+    },
+    "aiohappyeyeballs": {
+      "expanded": 40006,
+      "files": 10,
+      "hooks": [],
+      "license": "PSF-2.0",
+      "license_files": 1
+    },
+    "aiohttp": {
+      "expanded": 7113295,
+      "files": 73,
+      "hooks": [],
+      "license": "Apache-2.0 AND MIT",
+      "license_files": 2
+    },
+    "aiosignal": {
+      "expanded": 17188,
+      "files": 7,
+      "hooks": [],
+      "license": "Apache 2.0",
+      "license_files": 1
+    },
+    "annotated-doc": {
+      "expanded": 9448,
+      "files": 8,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "annotated-types": {
+      "expanded": 36347,
+      "files": 7,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "anyio": {
+      "expanded": 553035,
+      "files": 53,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "attrs": {
+      "expanded": 233691,
+      "files": 35,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "batchgenerators": {
+      "expanded": 366655,
+      "files": 45,
+      "hooks": [],
+      "license": "Apache License                                   Version 2.0",
+      "license_files": 1
+    },
+    "batchgeneratorsv2": {
+      "expanded": 252338,
+      "files": 58,
+      "hooks": [],
+      "license": "Apache License                                   Version 2.0",
+      "license_files": 1
+    },
+    "blosc": {
+      "expanded": 6534666,
+      "files": 18,
+      "hooks": [],
+      "license": "https://opensource.org/licenses/BSD-3-Clause",
+      "license_files": 1
+    },
+    "blosc2": {
+      "expanded": 21055872,
+      "files": 160,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 14
+    },
+    "certifi": {
+      "expanded": 232408,
+      "files": 12,
+      "hooks": [],
+      "license": "MPL-2.0",
+      "license_files": 1
+    },
+    "charset-normalizer": {
+      "expanded": 719023,
+      "files": 21,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "click": {
+      "expanded": 449840,
+      "files": 22,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "cloudpickle": {
+      "expanded": 69492,
+      "files": 7,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "connected-components-3d": {
+      "expanded": 19221208,
+      "files": 12,
+      "hooks": [],
+      "license": "LGPL-3.0-or-later",
+      "license_files": 3
+    },
+    "contourpy": {
+      "expanded": 1128226,
+      "files": 24,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "cycler": {
+      "expanded": 22614,
+      "files": 7,
+      "hooks": [],
+      "license": "Copyright (c) 2015, matplotlib project        All rights res",
+      "license_files": 1
+    },
+    "dataclasses-json": {
+      "expanded": 92719,
+      "files": 14,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "deepdiff": {
+      "expanded": 712061,
+      "files": 57,
+      "hooks": [],
+      "license": "",
+      "license_files": 2
+    },
+    "deprecated": {
+      "expanded": 69829,
+      "files": 11,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "dicom2nifti": {
+      "expanded": 166835,
+      "files": 21,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "dipy": {
+      "expanded": 28283521,
+      "files": 599,
+      "hooks": [],
+      "license": "Unless otherwise specified by LICENSE.txt files in individua",
+      "license_files": 1
+    },
+    "dynamic-network-architectures": {
+      "expanded": 223423,
+      "files": 26,
+      "hooks": [],
+      "license": "Apache License                                   Version 2.0",
+      "license_files": 1
+    },
+    "einops": {
+      "expanded": 232570,
+      "files": 31,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "filelock": {
+      "expanded": 1152069,
+      "files": 76,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "fonttools": {
+      "expanded": 28738105,
+      "files": 384,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 2
+    },
+    "frozenlist": {
+      "expanded": 826878,
+      "files": 10,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 1
+    },
+    "fsspec": {
+      "expanded": 810582,
+      "files": 62,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "fury": {
+      "expanded": 3535442,
+      "files": 263,
+      "hooks": [],
+      "license": "Copyright (c) 2024, FURY - Free Unified Rendering in Python.",
+      "license_files": 2
+    },
+    "graphviz": {
+      "expanded": 137514,
+      "files": 38,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 2
+    },
+    "h11": {
+      "expanded": 103935,
+      "files": 17,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "h2": {
+      "expanded": 244904,
+      "files": 18,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "h5py": {
+      "expanded": 17228343,
+      "files": 104,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 7
+    },
+    "hf-xet": {
+      "expanded": 12029270,
+      "files": 7,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 1
+    },
+    "hpack": {
+      "expanded": 220322,
+      "files": 14,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "httpcore": {
+      "expanded": 288016,
+      "files": 36,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "httpcore2": {
+      "expanded": 315067,
+      "files": 37,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "httpx": {
+      "expanded": 295338,
+      "files": 29,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "httpx2": {
+      "expanded": 417539,
+      "files": 37,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "huggingface-hub": {
+      "expanded": 3383357,
+      "files": 180,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 1
+    },
+    "hyperframe": {
+      "expanded": 40887,
+      "files": 10,
+      "hooks": [],
+      "license": "The MIT License (MIT)                Copyright (c) 2014 Cory",
+      "license_files": 1
+    },
+    "idna": {
+      "expanded": 346196,
+      "files": 16,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "imagecodecs": {
+      "expanded": 85806400,
+      "files": 196,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 69
+    },
+    "imageio": {
+      "expanded": 1206799,
+      "files": 65,
+      "hooks": [],
+      "license": "BSD-2-Clause",
+      "license_files": 1
+    },
+    "imgkit": {
+      "expanded": 28245,
+      "files": 10,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "jinja2": {
+      "expanded": 496892,
+      "files": 31,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "joblib": {
+      "expanded": 921902,
+      "files": 141,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "kiwisolver": {
+      "expanded": 5759906,
+      "files": 10,
+      "hooks": [],
+      "license": "=========================         The Kiwi licensing terms  ",
+      "license_files": 1
+    },
+    "lazy-loader": {
+      "expanded": 21263,
+      "files": 6,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "markdown-it-py": {
+      "expanded": 258772,
+      "files": 74,
+      "hooks": [],
+      "license": "",
+      "license_files": 2
+    },
+    "markupsafe": {
+      "expanded": 67294,
+      "files": 11,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "marshmallow": {
+      "expanded": 197850,
+      "files": 18,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "matplotlib": {
+      "expanded": 25016062,
+      "files": 601,
+      "hooks": [],
+      "license": "License agreement for matplotlib versions 1.3.0 and later   ",
+      "license_files": 3
+    },
+    "mdurl": {
+      "expanded": 23308,
+      "files": 11,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "mpmath": {
+      "expanded": 1950197,
+      "files": 92,
+      "hooks": [],
+      "license": "BSD",
+      "license_files": 1
+    },
+    "msgpack": {
+      "expanded": 1633660,
+      "files": 10,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 1
+    },
+    "multidict": {
+      "expanded": 1770107,
+      "files": 15,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 1
+    },
+    "mypy-extensions": {
+      "expanded": 11633,
+      "files": 5,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "narwhals": {
+      "expanded": 2147704,
+      "files": 175,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "ndindex": {
+      "expanded": 1802358,
+      "files": 44,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "networkx": {
+      "expanded": 7298220,
+      "files": 604,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "nibabel": {
+      "expanded": 8654937,
+      "files": 351,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "nnunetv2": {
+      "expanded": 951432,
+      "files": 195,
+      "hooks": [],
+      "license": "Apache License                                   Version 2.0",
+      "license_files": 1
+    },
+    "numpy": {
+      "expanded": 57790150,
+      "files": 876,
+      "hooks": [],
+      "license": "Copyright (c) 2005-2024, NumPy Developers.         All right",
+      "license_files": 4
+    },
+    "orderly-set": {
+      "expanded": 52117,
+      "files": 7,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "packaging": {
+      "expanded": 533676,
+      "files": 29,
+      "hooks": [],
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "license_files": 5
+    },
+    "pandas": {
+      "expanded": 43467380,
+      "files": 1558,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 19
+    },
+    "pillow": {
+      "expanded": 20409333,
+      "files": 139,
+      "hooks": [],
+      "license": "MIT-CMU",
+      "license_files": 1
+    },
+    "propcache": {
+      "expanded": 879215,
+      "files": 13,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 2
+    },
+    "pyarrow": {
+      "expanded": 171390364,
+      "files": 752,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 2
+    },
+    "pydantic": {
+      "expanded": 1990898,
+      "files": 112,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "pydantic-core": {
+      "expanded": 5403863,
+      "files": 11,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "pydicom": {
+      "expanded": 8322408,
+      "files": 290,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "pygltflib": {
+      "expanded": 96776,
+      "files": 8,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "pygments": {
+      "expanded": 4621166,
+      "files": 349,
+      "hooks": [],
+      "license": "BSD-2-Clause",
+      "license_files": 2
+    },
+    "pyparsing": {
+      "expanded": 489016,
+      "files": 23,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "python-dateutil": {
+      "expanded": 324297,
+      "files": 26,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 2
+    },
+    "python-gdcm": {
+      "expanded": 43549279,
+      "files": 95,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 1
+    },
+    "pyyaml": {
+      "expanded": 3051081,
+      "files": 24,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "requests": {
+      "expanded": 234397,
+      "files": 26,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 2
+    },
+    "rich": {
+      "expanded": 1245816,
+      "files": 105,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "safetensors": {
+      "expanded": 1337729,
+      "files": 15,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "scikit-image": {
+      "expanded": 29719482,
+      "files": 309,
+      "hooks": [],
+      "license": "Files: *         Copyright: 2009-2022 the scikit-image team ",
+      "license_files": 1
+    },
+    "scikit-learn": {
+      "expanded": 34484742,
+      "files": 1010,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 3
+    },
+    "scipy": {
+      "expanded": 111939552,
+      "files": 1432,
+      "hooks": [],
+      "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Develope",
+      "license_files": 5
+    },
+    "seaborn": {
+      "expanded": 1042591,
+      "files": 58,
+      "hooks": [],
+      "license": "",
+      "license_files": 1
+    },
+    "setuptools": {
+      "expanded": 3002768,
+      "files": 348,
+      "hooks": [
+        "distutils-precedence.pth"
+      ],
+      "license": "MIT",
+      "license_files": 17
+    },
+    "shellingham": {
+      "expanded": 18479,
+      "files": 13,
+      "hooks": [],
+      "license": "ISC License",
+      "license_files": 1
+    },
+    "simpleitk": {
+      "expanded": 273765461,
+      "files": 12,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 2
+    },
+    "six": {
+      "expanded": 37975,
+      "files": 6,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "sympy": {
+      "expanded": 26841861,
+      "files": 1570,
+      "hooks": [],
+      "license": "BSD",
+      "license_files": 3
+    },
+    "threadpoolctl": {
+      "expanded": 113744,
+      "files": 5,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "tifffile": {
+      "expanded": 1280799,
+      "files": 17,
+      "hooks": [],
+      "license": "BSD-3-Clause",
+      "license_files": 1
+    },
+    "timm": {
+      "expanded": 8868582,
+      "files": 302,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 1
+    },
+    "torch": {
+      "expanded": 752615864,
+      "files": 12568,
+      "hooks": [],
+      "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "license_files": 65
+    },
+    "torchvision": {
+      "expanded": 20033109,
+      "files": 199,
+      "hooks": [],
+      "license": "BSD",
+      "license_files": 1
+    },
+    "totalsegmentator": {
+      "expanded": 4752340,
+      "files": 116,
+      "hooks": [],
+      "license": "Apache 2.0",
+      "license_files": 2
+    },
+    "tqdm": {
+      "expanded": 233479,
+      "files": 39,
+      "hooks": [],
+      "license": "MPL-2.0 AND MIT",
+      "license_files": 1
+    },
+    "truststore": {
+      "expanded": 63033,
+      "files": 11,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "trx-python": {
+      "expanded": 266825,
+      "files": 22,
+      "hooks": [],
+      "license": "BSD License",
+      "license_files": 1
+    },
+    "typer": {
+      "expanded": 471365,
+      "files": 43,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 2
+    },
+    "typing-extensions": {
+      "expanded": 182767,
+      "files": 5,
+      "hooks": [],
+      "license": "PSF-2.0",
+      "license_files": 1
+    },
+    "typing-inspect": {
+      "expanded": 31427,
+      "files": 6,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "typing-inspection": {
+      "expanded": 55266,
+      "files": 9,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "tzdata": {
+      "expanded": 582438,
+      "files": 633,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 2
+    },
+    "urllib3": {
+      "expanded": 450461,
+      "files": 42,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "vtk": {
+      "expanded": 355974278,
+      "files": 551,
+      "hooks": [],
+      "license": "BSD",
+      "license_files": 1
+    },
+    "wrapt": {
+      "expanded": 1017792,
+      "files": 22,
+      "hooks": [],
+      "license": "BSD-2-Clause",
+      "license_files": 1
+    },
+    "xmltodict": {
+      "expanded": 44933,
+      "files": 6,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "xvfbwrapper": {
+      "expanded": 18106,
+      "files": 6,
+      "hooks": [],
+      "license": "MIT",
+      "license_files": 1
+    },
+    "yacs": {
+      "expanded": 44064,
+      "files": 9,
+      "hooks": [],
+      "license": "UNKNOWN",
+      "license_files": 1
+    },
+    "yarl": {
+      "expanded": 364856,
+      "files": 17,
+      "hooks": [],
+      "license": "Apache-2.0",
+      "license_files": 2
+    }
+  },
+  "transfer": 625745266
+}

@@ -1636,6 +1636,11 @@
       "opus",
       "Integration · Independent crops by label",
       "Check each crop remains associated with its own label when extents overlap."
+    ],
+    "b197d7955e86": [
+      "AS-326",
+      "Verify the CPU segmentation environment",
+      "Check package integrity and test isolated offline installation without scans."
     ]
   }
 }

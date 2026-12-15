@@ -8,7 +8,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · [AS-276](evidence/AS-276.md) reconciled the drained recovery unit and rotated to AS-251 through AS-273 plus AS-277 through AS-325. The manifest reached capacity. Prior reserve files are consumed. Check live receipts before any rotation. Preserve the historical holds.
+**Opus availability** · AS-299 reached a subscription hold. Recovery timer waiting until at least 23:21 Pacific. AS-300 next with 26 untouched orders. Preserve the held manifest. Prior reserves consumed.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -37,7 +37,7 @@
 
 **Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
 
-**Setup capacity** · [AS-276](evidence/AS-276.md) resolved 114 CPU wheel candidates. Two are stored. Next verify the remaining wheels in bounded batches. Setup allowance left 6,299,355,868 bytes. No segmentation runtime installed or tested yet.
+**Setup capacity** · [AS-326](evidence/AS-326.md) installed 114 verified packages. The network-isolated CPU smoke test passed. No weights or inference yet. Setup allowance remaining 5,673,610,602 bytes.
 
 **Storage** · Alex approved 1 TB of local project space at PM discretion. See [limits, staged files and verification](evidence/AS-125.md).
 
@@ -47,7 +47,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Confirm visual coverage of both kidneys and spleen before accepting A. Keep C reserved. While human review is pending, verify the isolated segmentation setup and case handoff.
+**Next action** · Confirm visual coverage of both kidneys and spleen before accepting A. Keep C reserved. While human review is pending, verify model weight sources and prepare a network-isolated synthetic segmentation run.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
@@ -56,7 +56,7 @@ Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the 
 ## Resume without a transcript
 
 1. Read [AGENTS.md](AGENTS.md) and [decisions](plan/decisions.md). Use the workstation-conductor skill. In /home/alex/Projects/workstation-bridge run `.venv/bin/python conductor.py context anatomical-studio` and `.venv/bin/python conductor.py doctor`. Check the live task owner before dispatching anything. Existing unrelated warnings are described in [the kickoff record](evidence/kickoff.md).
-2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). AS-008 and AS-009 metadata and candidate order checked in AS-126. AS-010 and AS-011 reviewed in AS-127. Run `.venv/meta/bin/python -I tools/first_series.py` offline to verify A1. Review remaining setup before installing segmentation software. The offline verification suite now includes the pinned readers and candidate list. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
+2. In /home/alex/Projects/anatomical-studio check `git status -sb`, `git worktree list` and `bash tools/verify.sh`. Opus work AS-002, AS-006, AS-013, AS-014, AS-016 through AS-018 and AS-026 is integrated with PM corrections. All worker assignments through AS-007 are reviewed. Do not replay them. Codex verified AS-006 including the direct Claude Code attribution fix. See [dashboard checks](evidence/AS-006.md). AS-008 and AS-009 metadata and candidate order checked in AS-126. AS-010 and AS-011 reviewed in AS-127. Run `.venv/meta/bin/python -I tools/first_series.py` offline to verify A1. Run `bash checks/seg_cpu.sh` for the isolated CPU smoke test before weight setup. The offline verification suite now includes the pinned readers and candidate list. Apply the storage preflight and working transfer limits in AS-125. Reuse verified archives.
 3. Use [the agent runbook](agents/README.md) and local skills only as needed. Read the [full pilot plan](plan/Anatomical-Studio-Plan.md) for acceptance criteria. The [roadmap](plan/Anatomical-Studio-Roadmap.pdf) is the original planning snapshot. Update this page and the ledger before handing off again.
 
 [Calibration render](delivery/calibration/Calibration.png) · [Editable Blender copy](delivery/calibration/Calibration.blend) · [Evidence](evidence/kickoff.md)

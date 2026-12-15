@@ -26,6 +26,7 @@ sha256sum -c --quiet evidence/AS-274.sha256
 python3 -I checks/cpu_plan_test.py
 sha256sum -c --quiet evidence/AS-276.sha256
 python3 -I checks/cpu_closure.py
+python3 -I checks/wheel_audit_test.py
 (cd tools && python3 -m unittest synthetic_case slice_order rescale_bounds plane_samples)
 python3 -I checks/slice_handoff.py
 (cd tools && python3 -m unittest review_eligibility coverage_flags case_stage review_binding)
