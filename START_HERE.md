@@ -16,7 +16,7 @@ A1 is already [verified locally](evidence/AS-161.md). No repeat download. Both k
 
 ## Resume
 
-Read AGENTS.md. Check the live ledger, Git, processes and receipts. [AS-628](evidence/AS-628.md) replaces queue targets. Read relevant replies first. AS-629 owns the proposed mask-to-mesh adapter. Check its actual status before acting. Never replay AS-618 or revive retired AS-619–627.
+Read AGENTS.md. Check the live ledger, Git, processes and receipts. [AS-628](evidence/AS-628.md) replaces queue targets. Read relevant replies first. AS-629 owns the proposed mask-to-mesh adapter. The [independent fixture](evidence/AS-630.md) is ready. Check actual status before acting. Never replay AS-618 or revive retired AS-619–627.
 
 [Setup](plan/setup.md) · [Synthetic inference](evidence/AS-365.md) · [Editable masks](evidence/AS-554.md) · [Blender render](evidence/AS-555.md)
 
