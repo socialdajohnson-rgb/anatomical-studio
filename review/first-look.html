@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>A1 • Anatomical Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#10191e;color:#e3eced;font:16px/1.5 system-ui;margin:auto;max-width:850px;padding:4vh 4vw 8vh}
+header,small,a{color:#82e7ce}header{letter-spacing:.14em;font-size:13px}h1{font-size:clamp(28px,4vw,40px);margin:8px 0}
+h2{font-size:20px;margin:24px 0 6px}p{margin:8px 0 14px;color:#c2d1d8}b{color:white}
+a.go,button{display:inline-block;background:#82e7ce;color:#0d2724;border:0;border-radius:8px;text-decoration:none;padding:10px 18px;font:600 16px system-ui;cursor:pointer}
+table,textarea{width:100%}table{border-collapse:collapse;text-align:left}th,td{padding:6px 3px}th{font-size:14px}
+select,textarea{background:#203139;color:white;border:1px solid #557079;border-radius:6px;padding:9px;font:inherit;max-width:100%}
+td select{width:100%}textarea{display:block;margin-bottom:12px}select:focus,a:focus,button:focus{outline:3px solid #ffcb80}
+#progress{color:#ffdb97}section{overflow-x:auto}footer{border-top:1px solid #405359;margin-top:25px;padding-top:14px}
+</style>
+<header>ANATOMICAL STUDIO　 /　 PUBLIC PILOT　 •　 A1</header>
+<h1>Does the scan include all three structures?</h1>
+<p>Keep both tabs open on this workstation. The viewer contains scan data. Keep images and files local. This is a framing check only.</p>
+<a class="go" href="../private/pilot/A1-review.html" target="_blank" rel="noopener noreferrer">Open the scan in a new tab ↗</a>
+<h2>1　Try the viewer</h2>
+<p>Click a point and watch the other two crosshairs move. Scroll over a view or drag its slider. Try <b>Enlarge</b>, then <b>Esc</b> and <b>Reset view</b>.</p>
+<label>How did it work? <select id="use"><option>Not tested</option><option>Easy to use</option><option>Controls confusing</option><option>Slow or stuck</option><option>Could not open</option></select></label>
+<h2>2　Check the edges</h2>
+<p>Follow each structure through the slices in each view. In axial and coronal views the subject’s <b>left</b> appears on your <b>right</b>. For the sagittal view, click a point in one of the other views to pick the side.</p>
+<p><b>Complete</b> means you can follow the whole structure within the scan. <b>Cut off</b> means a scan boundary clearly clips it. Choose <b>Unsure</b> if you can't identify it, tell the side or see its limits. No guessing required.</p>
+<section><table><thead><tr><th>Subject’s side</th><th>Axial<br><small>Across</small></th><th>Coronal<br><small>Front</small></th><th>Sagittal<br><small>Side</small></th></tr></thead><tbody id="grid"></tbody></table></section>
+<div role="status" id="progress"></div>
+<h2>3　Send your observations</h2>
+<p>Copy the text below into our chat before closing this tab. Nothing saves or sends automatically. If the viewer failed, send the partial report. You can add a short note about the controls.</p>
+<textarea id="report" aria-label="Observation summary" readonly rows="6"></textarea>
+<button id="copy">Copy summary</button> <span id="message" role="status"></span>
+<footer>Optional · <a href="../delivery/synthetic-study/Synthetic-Study.png" target="_blank" rel="noopener noreferrer">View the synthetic Blender study ↗</a>　Which shape or material would you keep? This is a style sample only.</footer>
+<script>
+const el=id=>document.getElementById(id);
+const organs=['Left kidney','Right kidney','Spleen'];
+const rows=organs.map(name=>{
+ const row=el('grid').insertRow();
+ const header=document.createElement('th');header.scope='row';header.textContent=name;row.append(header);
+ return ['Axial','Coronal','Sagittal'].map(view=>{
+  const s=document.createElement('select');s.setAttribute('aria-label',name+' '+view);
+  for(const [label,value] of [['—','unchecked'],['Complete','complete'],['Cut off','incomplete'],['Unsure','unknown']])s.add(new Option(label,value));
+  row.insertCell().append(s);return s;
+ });
+});
+function update(){
+ const values=rows.flat().map(s=>s.value);
+ const n=values.filter(v=>v!=='unchecked').length;
+ el('progress').textContent=n+'/9 recorded · '+(values.includes('incomplete')?'Clipping reported. Keep on hold.':n<9?'Review unfinished.':values.includes('unknown')?'Uncertain coverage. Keep on hold.':'Ready for project review. No automatic acceptance.');
+ el('report').value=['A1 / AS-275 • Viewer: '+el('use').value,'Order: axial / coronal / sagittal',...rows.map((r,i)=>organs[i]+': '+r.map(s=>s.value).join(' / '))].join('\n');
+ el('message').textContent='';
+}
+document.addEventListener('change',update);window.addEventListener('pageshow',update);update();
+el('copy').onclick=async()=>{
+ const r=el('report');r.select();
+ try{await navigator.clipboard.writeText(r.value);el('message').textContent='Copied. Paste into chat.'}
+ catch{el('message').textContent='Press Ctrl+C to copy the selected text.'}
+};
+</script></html>

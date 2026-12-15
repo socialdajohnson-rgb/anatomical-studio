@@ -7,6 +7,11 @@
     "Delivery review"
   ],
   "work": {
+    "b6d54ce959e5": [
+      "AS-275",
+      "Prepare the first hands-on review",
+      "Check coverage and usability with a private offline checklist."
+    ],
     "128de2aaf15c": [
       "AS-012",
       "Hourly recovery and work queue",
