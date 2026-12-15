@@ -1,0 +1,447 @@
+{
+  "404": {
+    "job": "AS-404",
+    "title": "Check vertex fans.",
+    "packet": "18ebf84a5f0ff047e322c3832d5304805829bbffc1d59c2087add12095b0301b",
+    "response": "ecbf6b9360dc594210df30c52e6fd37b35a1d4e0ad85d28d5a6d0a034ae062ff",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "fans"
+    ],
+    "bindings": [],
+    "normalized": "6f7b5ed12f66981a55292342a185e86c491816329e1d9be494d6e8565c98ad14",
+    "reviewed": "6f7b5ed12f66981a55292342a185e86c491816329e1d9be494d6e8565c98ad14",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "405": {
+    "job": "AS-405",
+    "title": "Separate face islands.",
+    "packet": "d040c23f9cea8d51ce63788e6651afb136578c8b51d953b540ce015ab1291030",
+    "response": "5f625d7797b2e5dd762b00b9c736c7646b13599acfd8ddaf4579eb7ba344b43f",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "islands"
+    ],
+    "bindings": [],
+    "normalized": "cd0a57ca785afc799f01db1c4388100e790b28e80f20bb857701607bab549f52",
+    "reviewed": "2b51e627bba0933f44c5d0ea0848529a73fa3c35ff76183a027cefde07b707a8",
+    "checks": 10,
+    "decision": "corrected reference"
+  },
+  "406": {
+    "job": "AS-406",
+    "title": "Trace open contours.",
+    "packet": "d5b3771dfad5dedc2004ce7cea350079d259fb2747445130db462eb7db480c6f",
+    "response": "f94552815014c63cd1381df64e95aa3d1e84b599aca1f6fc102699d87051e972",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "loops"
+    ],
+    "bindings": [],
+    "normalized": "644317eb7ca64c56e2b86ea0c2cd6e10a36ea140681f246a337fd4f7b0ff5d9b",
+    "reviewed": "644317eb7ca64c56e2b86ea0c2cd6e10a36ea140681f246a337fd4f7b0ff5d9b",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "407": {
+    "job": "AS-407",
+    "title": "Verify local orientability.",
+    "packet": "0cd1068b7e36c4bcb46e4d059213198b1dc2be191a6371e68fadf9ea3a9c4bbe",
+    "response": "3190be26d1d6d030ecf4c62c2454837859cef4003c34266e854f2be1b2d19d33",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "flips"
+    ],
+    "bindings": [],
+    "normalized": "dac351b934fd305c741aac9c4175da910148b30bcc43a3d2a6243e0d9a3f5867",
+    "reviewed": "dac351b934fd305c741aac9c4175da910148b30bcc43a3d2a6243e0d9a3f5867",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "408": {
+    "job": "AS-408",
+    "title": "Check surface Euler counts.",
+    "packet": "1f8c7b20edd723b627cc4797e2cbd7939e09df6ddbd1073bb869496c208d73ed",
+    "response": "4093d30a07c6e2f8ab46741a240ca9f34b5141ae0c294fbf7c254097921a4296",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "euler",
+      "torus_grid",
+      "subdivide",
+      "closed_chi"
+    ],
+    "bindings": [],
+    "normalized": "29eda61cef8ab0b76e182e58c14815b3e55b63170211556d52201a10d421cc69",
+    "reviewed": "025437b8a55fb5b7bde5e19d827c54d014b2200b9adea2aed612fc4740cb35cd",
+    "checks": 7,
+    "decision": "corrected reference"
+  },
+  "409": {
+    "job": "AS-409",
+    "title": "Find coincident vertices.",
+    "packet": "71c17d2da819cf62d20a876172db10139dc094155ca7d22bf6912980b247fdae",
+    "response": "6d42ed65f17db0a3c08056dda8b0f5a9710da5628009fef9cfa1a50a81798012",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "coincident"
+    ],
+    "bindings": [],
+    "normalized": "bc8df8ea961b34f8ce1112e8124a40a96c1dd2a1cf70cf1172065eca4635afbd",
+    "reviewed": "bc8df8ea961b34f8ce1112e8124a40a96c1dd2a1cf70cf1172065eca4635afbd",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "410": {
+    "job": "AS-410",
+    "title": "Bound triangle quality.",
+    "packet": "43839b7c4c479375219eb9c7d028223fb6478583314c25a72a1f6ff352e4ce19",
+    "response": "30ece4f0051f465940b80a6e304bb207061eda4c9b1dd26c337279ed43da1351",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "quality"
+    ],
+    "bindings": [],
+    "normalized": "a0167afa1a6ce1a3ab571f4fe2fbe4a0e16bb4f28e02cf2713b78c9d761cebda",
+    "reviewed": "0a1d51cae8e0566cc599dece77462656cb290be0fae0c6df9969be50592b3cba",
+    "checks": 8,
+    "decision": "corrected reference"
+  },
+  "411": {
+    "job": "AS-411",
+    "title": "Inspect vertex normals.",
+    "packet": "b7e2c731c6f417432651a96168ac373f5b19b579505aab239b88470556fa2fa0",
+    "response": "7e18cbb6393bd5bce8e0c01464dc00c1a1195501d15bb2f591fa94db8a7d80dd",
+    "unwrapped": true,
+    "tests": 6,
+    "functions": [
+      "normals"
+    ],
+    "bindings": [],
+    "normalized": "72450f61222d70b40e946da349e84cc0deee5dda757048e54193ea793ee92909",
+    "reviewed": "05d2a2681a791c804a32906ec1d0de17069e5238166711d87b6b666bf5b63099",
+    "checks": 6,
+    "decision": "corrected reference"
+  },
+  "412": {
+    "job": "AS-412",
+    "title": "Check axis reflection.",
+    "packet": "c6938451a076ed60ebb59648a2cb8711357c14857350305ee4528939028e814c",
+    "response": "03d33e39d77f4d493318695caa599937d597c5bc7e79a91df06842e28d2e1ffe",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "remap"
+    ],
+    "bindings": [],
+    "normalized": "c964e4f7126620b8621181cbe3f18a2fce106c3ecf6bb9c40ccf626429c176ce",
+    "reviewed": "d132424f9d30865d1e4aff454040d0ba2852db411891c86367eb6b45a1933602",
+    "checks": 7,
+    "decision": "corrected reference"
+  },
+  "413": {
+    "job": "AS-413",
+    "title": "Validate OBJ triangle text.",
+    "packet": "6363ebdc0500337162850c8073fc73a67e5142b8421ed5b3e8206ace6a227b57",
+    "response": "e36efdf44f20a71c06df20adbc11298977fcc971b6240ac22c824ea6cfd4b1ba",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "parse"
+    ],
+    "bindings": [],
+    "normalized": "cfbafc26c8ac058d74a51a478a0f35da9cda0c1013764c6ee1a74a49e6aa36b5",
+    "reviewed": "1bcd85d2068fa180a958dabe6062e9308b3ff560787da4595baaedfdf34b56ad",
+    "checks": 9,
+    "decision": "corrected reference"
+  },
+  "414": {
+    "job": "AS-414",
+    "title": "Write stable OBJ fixture.",
+    "packet": "644856aefbfd9a6205353310c0565830419ce5313d7e6c57beacea6b95ac1370",
+    "response": "25e71ab8a3b1f1b3ab1233fa04a4819cc24578f2d427804b9da1f151ec9ae3f5",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "encode"
+    ],
+    "bindings": [],
+    "normalized": "adb3250d740f8b4e7c7d8f9bfc55ad59407bd3673f2e1c47b9bce50032d46e85",
+    "reviewed": "adb3250d740f8b4e7c7d8f9bfc55ad59407bd3673f2e1c47b9bce50032d46e85",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "415": {
+    "job": "AS-415",
+    "title": "Verify exact mesh round trip.",
+    "packet": "9ef27451c629ed5122762d186e8cb5e497abe74a6f657ab4d9aa1cfa5feb043f",
+    "response": "2485cfab1178b9bd011fae02d25eb297a51bca06df87e530f960624ba6b90ff5",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "compare"
+    ],
+    "bindings": [],
+    "normalized": "0f75e036c29397a5e905fbe1115c6a81a7733b6e1eb2153f2ca9204b5617fcdc",
+    "reviewed": "0f75e036c29397a5e905fbe1115c6a81a7733b6e1eb2153f2ca9204b5617fcdc",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "416": {
+    "job": "AS-416",
+    "title": "Tests \u00b7 Check vertex fans.",
+    "packet": "0117d08faf3a913175be75651397cd46c4c1bb4ea1d4363b9dd81207b094d839",
+    "response": "96876b60a8764a02c1a79277f28e5c1c71ece63c0754e0ad81514ef20d59ce09",
+    "unwrapped": true,
+    "tests": 21,
+    "functions": [
+      "oracle",
+      "tet",
+      "octa",
+      "fan",
+      "edge_counts"
+    ],
+    "bindings": [],
+    "normalized": "2899083c31c3f82a85ee17463e52d74ce947a0b57d45d3dcd530d2945112edc4",
+    "reviewed": "2899083c31c3f82a85ee17463e52d74ce947a0b57d45d3dcd530d2945112edc4",
+    "checks": 21,
+    "decision": "synthetic reference"
+  },
+  "417": {
+    "job": "AS-417",
+    "title": "Tests \u00b7 Separate face islands.",
+    "packet": "bb1d6a68f9afb91da37df4b75336120e1a4ef16b86ef98e6743752a6ccc29cb5",
+    "response": "0c53ed6f404afa7d795be41f910dc4f517594eb577d212c8c532599aa3a2e519",
+    "unwrapped": true,
+    "tests": 18,
+    "functions": [
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "afaafe522ff7e3ae775aecbce115fa959c0d010a47a0414740554efb352d5880",
+    "reviewed": "afaafe522ff7e3ae775aecbce115fa959c0d010a47a0414740554efb352d5880",
+    "checks": 18,
+    "decision": "synthetic reference"
+  },
+  "418": {
+    "job": "AS-418",
+    "title": "Tests \u00b7 Trace open contours.",
+    "packet": "bb9dfc1c2e4cacd3094348e77bcca277af655fb94477cf3b3aa458149d658951",
+    "response": "156f348509654b8fc9a4bbfe30c4a147f9e09d80042d37708dc2faa7705c7cbc",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "oracle_loops",
+      "grid",
+      "shoelace"
+    ],
+    "bindings": [],
+    "normalized": "dfad403570b3a7a6191b4b6b7f23e952858a2d1bbc8c67d591c91c979b864e62",
+    "reviewed": "dfad403570b3a7a6191b4b6b7f23e952858a2d1bbc8c67d591c91c979b864e62",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "419": {
+    "job": "AS-419",
+    "title": "Tests \u00b7 Verify local orientability.",
+    "packet": "62d1b3be6aa0cb3b9293895adfb70e6e85ddf9e13978fd58cbb501b3137bfe9b",
+    "response": "7fea7e7b3fe5dab591ab1a199bc060d09fb94fe01eca27f0ab6bda7875060b1a",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "oracle",
+      "island_minima",
+      "torus"
+    ],
+    "bindings": [],
+    "normalized": "76170cd59baddf1b5f1b70e88a6dfeb0ed066469aa26824e120b6012c15f4293",
+    "reviewed": "76170cd59baddf1b5f1b70e88a6dfeb0ed066469aa26824e120b6012c15f4293",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "420": {
+    "job": "AS-420",
+    "title": "Tests \u00b7 Check surface Euler counts.",
+    "packet": "01fc69a586e36c06e1f79ffe238a1bfbad6c052c725bae684737c608c98f2ccc",
+    "response": "44b996acc863f7878c0478a7f805afd593343582be6186948723ecf95e3c018c",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "oracle",
+      "tetra",
+      "octa",
+      "torus",
+      "annulus",
+      "mobius",
+      "strip",
+      "midpoint_subdivide",
+      "barycentric_subdivide"
+    ],
+    "bindings": [],
+    "normalized": "e78825041ff619c5bf90dc6f277252ce326e8f9ffa7e06383d7637d936f49a6b",
+    "reviewed": "e78825041ff619c5bf90dc6f277252ce326e8f9ffa7e06383d7637d936f49a6b",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "421": {
+    "job": "AS-421",
+    "title": "Tests \u00b7 Find coincident vertices.",
+    "packet": "692fec1cdd4f73b166c5ce373c301936e31e74cb7827e398941d5b739c3c2062",
+    "response": "ebca47faab0658e685b0a79710589c3d1aa4bad276250de7c589dd8fd141565a",
+    "unwrapped": true,
+    "tests": 15,
+    "functions": [
+      "oracle",
+      "lcg"
+    ],
+    "bindings": [],
+    "normalized": "31ce16ab3f83ec5d7fa5dc83cc13420993dfecd34d83a72f72e8af788d496f4e",
+    "reviewed": "31ce16ab3f83ec5d7fa5dc83cc13420993dfecd34d83a72f72e8af788d496f4e",
+    "checks": 15,
+    "decision": "synthetic reference"
+  },
+  "422": {
+    "job": "AS-422",
+    "title": "Tests \u00b7 Bound triangle quality.",
+    "packet": "90869413633e20cf6d1170e5182abfc4d8f2a91dcd46ab859b07dbd1aea0f96a",
+    "response": "cde494198a4e33d2a70d4da0d53912bd410ccea0295b5d69130be73b98b04bfc",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "oracle",
+      "isosceles_q",
+      "rot_matrix",
+      "apply",
+      "mesh",
+      "big_mesh"
+    ],
+    "bindings": [],
+    "normalized": "3a73c1828bc02c9a62162c03b53d5b9439fbd5837672bd39a7dad53d271f659b",
+    "reviewed": "3a73c1828bc02c9a62162c03b53d5b9439fbd5837672bd39a7dad53d271f659b",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "423": {
+    "job": "AS-423",
+    "title": "Tests \u00b7 Inspect vertex normals.",
+    "packet": "2615afeb5cf5417ea42de5eecd3cbd60440b7813be919b74e80bde56cd742714",
+    "response": "318e1b2d80d3118d2bc7ef329bab2d69e270e96e712219793544764c589b6328",
+    "unwrapped": true,
+    "tests": 14,
+    "functions": [
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "edeb87bfef7cb48fc8ab049526519de9798d1075806f91dc19cc314c44e6dc7b",
+    "reviewed": "d441902ffda2c858ea5cd887c3977add23b1e81f80eea2f9310bb6764ec26a8d",
+    "checks": 14,
+    "decision": "corrected reference"
+  },
+  "424": {
+    "job": "AS-424",
+    "title": "Tests \u00b7 Check axis reflection.",
+    "packet": "30a7d69d0ba8ba59ba00f7e3d18c42329033dec922d0665aa7e69063aeff2007",
+    "response": "81c711f2a318f52f899e5ef631feaa08e9989f7b66a9c8baaa7e66afda3f7448",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "signed_perms",
+      "matrix",
+      "det3",
+      "matvec",
+      "inverse",
+      "oracle",
+      "sub",
+      "cross",
+      "normal",
+      "rejection_cases"
+    ],
+    "bindings": [],
+    "normalized": "a94c5a16d8cbbf55e573a04cf90d763142829b97152d152178446f4f7dcb3e32",
+    "reviewed": "a94c5a16d8cbbf55e573a04cf90d763142829b97152d152178446f4f7dcb3e32",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "425": {
+    "job": "AS-425",
+    "title": "Tests \u00b7 Validate OBJ triangle text.",
+    "packet": "d3449d423f862708223a2b4899c412468f33bddd6dbb372db87f06024a802570",
+    "response": "356f6a9f4d3247e4f1089cec7a21309567788ca6fe05e4f88b4bc72de2a04068",
+    "unwrapped": true,
+    "tests": 15,
+    "functions": [
+      "oracle",
+      "obj",
+      "grid",
+      "cross_z"
+    ],
+    "bindings": [],
+    "normalized": "67e9f9a4cc756be4cacf17b54240c0add1e50072658a772c20274b27c80c3354",
+    "reviewed": "ab30ff2bf3f9f0d292407cbd541832b53d31776e12a993ff77cb76fd07ae1a3f",
+    "checks": 15,
+    "decision": "corrected reference"
+  },
+  "426": {
+    "job": "AS-426",
+    "title": "Tests \u00b7 Write stable OBJ fixture.",
+    "packet": "2761a1e4d49ce534773a8c6b2f2c72e10a3786b1989d50b36b20c21798462abe",
+    "response": "b41aa7a579f548a58545a0196a05dcb4753e1ca75bf3672154fc6232c9128c2d",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "oracle_coord",
+      "oracle_encode",
+      "parse_obj",
+      "normal",
+      "component_count"
+    ],
+    "bindings": [],
+    "normalized": "d72587358af3e02040c23af2b74fcbdf3278829a74074ee7d33af3364913fb8e",
+    "reviewed": "d72587358af3e02040c23af2b74fcbdf3278829a74074ee7d33af3364913fb8e",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "427": {
+    "job": "AS-427",
+    "title": "Tests \u00b7 Verify exact mesh round trip.",
+    "packet": "3395c8f55a66f630d055bff5b57d79095487875ab6ab68dbbfdc1e51ae2b5a38",
+    "response": "184b1b1d308b7b771f2a66f8189138fd067424bd09917837d2d7293642845346",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "oracle",
+      "relabel",
+      "chain",
+      "random_mesh"
+    ],
+    "bindings": [],
+    "normalized": "c70cf86cb0c1a33656d25e3d5e4a0a8f32132bd543b81ea76c11c511c00336c1",
+    "reviewed": "c70cf86cb0c1a33656d25e3d5e4a0a8f32132bd543b81ea76c11c511c00336c1",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "428": {
+    "job": "AS-428",
+    "title": "Integration \u00b7 Point contact and islands.",
+    "packet": "19ede1b25831d440eb55149a87556035c0a5fd24e0185c49fe6022684a0eb5a0",
+    "response": "5c362a0efbd7a8cf9f9020030e6dd546e587fa0db83a70bd41370cc4e3eec4d5",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "oracle_fans",
+      "oracle_islands"
+    ],
+    "bindings": [],
+    "normalized": "3040525b9a9afff4152b1baa1fce9ae9af7616ee61fb97d7ace42d4ea746e98e",
+    "reviewed": "3040525b9a9afff4152b1baa1fce9ae9af7616ee61fb97d7ace42d4ea746e98e",
+    "checks": 7,
+    "decision": "synthetic reference"
+  }
+}

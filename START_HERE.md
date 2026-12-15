@@ -25,7 +25,7 @@
 | Synthetic geometry | Reconstructed three editable figures from 112 synthetic slices. Two builds matched. |
 | CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
 
-**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. [AS-403](evidence/AS-403.md) closed 26 more synthetic suites including one correction. [AS-476](evidence/AS-476.md) closed 72 more including two fixture corrections. Review resumes with AS-404. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
+**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. [AS-403](evidence/AS-403.md) closed 26 more synthetic suites including one correction. [AS-476](evidence/AS-476.md) closed 72 more including two fixture corrections. [AS-477](evidence/AS-477.md) closed 25 mesh references including eight corrections. AS-429 held. Review resumes with AS-430 after recovery. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
 
 **Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
 
@@ -49,7 +49,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. While waiting, independently review AS-404–428 against synthetic mesh controls. Preserve the AS-429 hold.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. While waiting, verify an asymmetric synthetic mask-to-triangle export and Blender bounds using the isolated project tools. Preserve the AS-429 hold until automatic recovery. Check label capacity before rotation.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
