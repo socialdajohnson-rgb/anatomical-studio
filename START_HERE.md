@@ -8,7 +8,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · Timer resumed at AS-516 after AS-515. Preserve the blocked receipt. AS-556–627 prepared under AS-555. Check the live manifest and receipts before dispatch.
+**Opus availability** · Timer resumed at AS-516 after AS-515. Preserve the blocked receipt. AS-516–551 returned for review. AS-556–627 started under AS-555. Check the live manifest and receipts before dispatch.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
