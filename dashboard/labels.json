@@ -155,7 +155,7 @@
     "AS-029": [
       "opus",
       "Prepare the offline intake rehearsal",
-      "Generate deliberately flawed synthetic series for integration tests."
+      "Integrated tilted synthetic series and nine isolated faults."
     ],
     "AS-030": [
       "opus",
@@ -240,7 +240,7 @@
     "AS-046": [
       "opus",
       "Synthetic intake test cases",
-      "Independent synthetic test vectors for AS-029."
+      "All 19 examples tested through the combined checks."
     ],
     "AS-047": [
       "opus",
@@ -285,7 +285,7 @@
     "AS-055": [
       "opus",
       "Review · Prepare the offline intake rehearsal",
-      "Check AS-029 against its contract and report minimal counterexamples."
+      "Static review verified independently across eight seeds."
     ],
     "AS-056": [
       "opus",
@@ -400,7 +400,7 @@
     "AS-078": [
       "opus",
       "Regression · Synthetic fault isolation",
-      "Exercise AS-029 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed synthetic checks."
     ],
     "AS-079": [
       "opus",
@@ -415,17 +415,17 @@
     "AS-081": [
       "opus",
       "Integration · Selection to series identity",
-      "Rehearse the boundary between AS-016 and AS-017 with synthetic examples."
+      "Integrated with corrected handoff expectations and passed."
     ],
     "AS-082": [
       "opus",
       "Integration · Synthetic identity rehearsal",
-      "Rehearse the boundary between AS-029 and AS-017 with synthetic examples."
+      "Integrated with corrected handoff expectations and passed."
     ],
     "AS-083": [
       "opus",
       "Integration · Synthetic decode rehearsal",
-      "Rehearse the boundary between AS-029 and AS-018 with synthetic examples."
+      "Integrated with corrected handoff expectations and passed."
     ],
     "AS-084": [
       "opus",
@@ -435,22 +435,22 @@
     "AS-085": [
       "opus",
       "Integration · Header identity and memory",
-      "Rehearse the boundary between AS-017 and AS-018 with synthetic examples."
+      "Integrated and passed synthetic checks."
     ],
     "AS-086": [
       "opus",
       "Integration · Oblique phantom landmarks",
-      "Rehearse the boundary between AS-029 and AS-019 with synthetic examples."
+      "Integrated and passed synthetic checks."
     ],
     "AS-087": [
       "opus",
       "Integration · Affine to scene comparison",
-      "Rehearse the boundary between AS-019 and AS-023 with synthetic examples."
+      "Integrated and passed synthetic checks."
     ],
     "AS-088": [
       "opus",
       "Integration · Mask grid provenance",
-      "Rehearse the boundary between AS-019 and AS-022 with synthetic examples."
+      "Integrated with corrected handoff expectations and passed."
     ],
     "AS-089": [
       "opus",
@@ -510,7 +510,7 @@
     "AS-100": [
       "opus",
       "Integration · Admission rehearsal decision table",
-      "Rehearse the boundary between AS-016 and AS-017 and AS-018 and AS-029 with synthetic examples."
+      "Integrated with corrected handoff expectations and passed."
     ],
     "7ba97f6eb252": [
       "AS-101",
@@ -570,17 +570,17 @@
     "AS-112": [
       "opus",
       "Sequence slices for independent review",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+      "Integrated after correcting tolerances, input order dependence and jitter arithmetic."
     ],
     "AS-113": [
       "opus",
       "Check rescale values before display",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+      "Checked signed and unsigned bounds for every stored bit depth from one to sixteen."
     ],
     "AS-114": [
       "opus",
       "Prepare orientation review positions",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+      "Checked navigation axes, endpoints, extents and centers."
     ],
     "AS-115": [
       "opus",
@@ -715,17 +715,17 @@
     "AS-141": [
       "opus",
       "Shuffled slices to physical order",
-      "Use the tilted case to project and sort actual positions. Independently check monotonic coordinates, reversal and seed invariance of ordered geometry. Distinguish duplicate position from duplicate UID."
+      "Integrated with corrected handoff expectations and passed."
     ],
     "AS-142": [
       "opus",
       "Physical ordering and navigation",
-      "Derive z spacing from projected positions for non-square tilted data. Check axial navigation maps to ordered source indices after shuffling, and physical extents use correct axes."
+      "Integrated with corrected handoff expectations and passed."
     ],
     "AS-143": [
       "opus",
       "Per-slice scale after reordering",
-      "Assign different slopes and intercepts to individual positions. Reorder complete records together and verify scale extrema against direct endpoint arithmetic. Expose any gap if union alone cannot detect a wrong position pairing."
+      "Integrated with corrected handoff expectations and passed."
     ],
     "AS-144": [
       "opus",
@@ -1176,6 +1176,11 @@
       "AS-233",
       "From synthetic slices to editable art",
       "Verify three geometric shapes after a Blender save and reopen."
+    ],
+    "27d2c4fb7048": [
+      "AS-234",
+      "Review the scan handoff",
+      "Verify synthetic case identity, slice order, scaling and memory checks."
     ]
   }
 }

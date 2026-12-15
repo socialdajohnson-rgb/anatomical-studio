@@ -18,6 +18,8 @@ python3 checks/selection_preflight.py
 (cd tools && python3 -m unittest voxel_frame mask_overlap restart_evidence geometry_compare freeze_state)
 python3 -I checks/geometry_release.py
 python3 -I checks/reviewed_suites.py
+(cd tools && python3 -m unittest synthetic_case slice_order rescale_bounds plane_samples)
+python3 -I checks/slice_handoff.py
 python3 checks/storage_test.py
 python3 tools/candidates_test.py
 sha256sum -c --quiet evidence/AS-125.sha256

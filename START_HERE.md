@@ -17,7 +17,7 @@
 | Work | Status |
 |---|---|
 | Project home and decision record | Recorded in local Git and workstation conductor |
-| Opus 5.5 | Thirteen technical modules or assignments integrated. Ten additional regression suites checked. AS-015 returned for correction. Check the dashboard for drafts. |
+| Opus 5.5 | Seventeen technical modules or assignments integrated. Twenty-two additional regression suites checked. AS-015 returned for correction. Check the dashboard for drafts. |
 | Qwen 35B A3B | Three local CPU assignments reviewed |
 | Claude Code session | Helped verify the dashboard. AS-008 and AS-009 catalog work checked. AS-010 and AS-011 verified with the first public series. |
 | Synthetic geometry | Reconstructed three editable figures from 112 synthetic slices. Two builds matched. |
@@ -25,7 +25,7 @@
 
 **Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
 
-**Synthetic intake** · [AS-124 checks](evidence/AS-124.md) cover selection, series identity and a lower-bound memory estimate. All 66 examples matched after review. Next inspect AS-029 and rehearse selection and identity with AS-081 and AS-082 offline. Review AS-083 and AS-084 as their dependencies become available. AS-089 stays blocked.
+**Synthetic intake** · [AS-124 checks](evidence/AS-124.md) cover selection, series identity and a lower-bound memory estimate. All 66 examples matched after review. [AS-234](evidence/AS-234.md) checked the combined handoff, including series order, navigation and per-slice scaling. AS-084 still needs install-plan review. AS-089 stays blocked.
 
 **AS-005 preflight complete** · [Catalog evidence and workstation inventory](evidence/AS-005.md). Both public sources listed. No individual records or scans retrieved. M1 remains open.
 
