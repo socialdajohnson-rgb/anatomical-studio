@@ -1,22 +1,22 @@
-# Isolated tool setup | CPU environment verified without model weights
+# Isolated tool setup | Offline CPU model checks
 
-Drafted by Claude Code on 13 December 2026 for Codex review. Storage approved on 14 December. [AS-125](../evidence/AS-125.md) staged the IDC index and pydicom wheels. Recheck their hashes before reuse. AS-126 installed the local metadata readers. AS-231 added NumPy for local decoding and three-plane display. AS-326 installed and tested the CPU environment in isolation. Model weights and actual inference remain pending. Facts cite TotalSegmentator v2.18.0 source as read on 13 December 2026.
+Drafted by Claude Code on 13 December 2026 for Codex review. Storage approved on 14 December. [AS-125](../evidence/AS-125.md) staged the IDC index and pydicom wheels. Recheck their hashes before reuse. AS-126 installed the local metadata readers. AS-231 added NumPy for local decoding and three-plane display. AS-326 installed and tested the CPU environment in isolation. AS-327 staged the six model archives and corrected the CPU vision package. Facts cite TotalSegmentator v2.18.0 source as read on 13 December 2026.
 
 ## Order of work
 
 1. **Metadata readers installed** · Python 3.12 with pydicom 3.0.2, DuckDB 2.0.1 and NumPy 2.2.6. See [AS-126](../evidence/AS-126.md) and the offline rebuild instructions below.
-2. **CPU environment installed** · [AS-326](../evidence/AS-326.md) verified all 114 pinned wheels and tested .venv/seg. Use `bash checks/seg_cpu.sh` for network-isolated checks. Keep reporting disabled in every sandbox.
+2. **CPU environment installed** · [AS-326](../evidence/AS-326.md) verified all 114 pinned wheels and tested imports in .venv/seg. Use .venv/seg-cpu and plan/seg-cpu.lock for inference after the [AS-327](../evidence/AS-327.md) correction. Use `bash checks/seg_cpu.sh` for network-isolated checks. Keep reporting disabled in every sandbox.
 3. **3D Slicer 5.12.4** · Download the Linux archive (498,717,156 bytes) and check the published SHA-512 before extracting into its own application directory beside Blender. Confirm from Slicer's documentation how to keep its settings and database private before first launch. That option is not verified here.
 
-Use the [AS-326 cumulative charge](../evidence/AS-326.md) of 768,840,342 bytes, including the AS-236 baseline. Reuse the verified wheel and metadata in private/as237. Add later setup metadata, downloads and failed attempts to the byte log before estimating new work. Count identical, consistently declared software content once per planned fetch and enforce one fetch per digest. tools/transfer_guard.py holds scan limits only. Keep software counts separately.
+Use the [AS-327 cumulative charge](../evidence/AS-327.md) of 2,075,392,204 bytes, including the AS-236 baseline. Reuse the verified wheel and metadata in private/as237. Add later setup metadata, downloads and failed attempts to the byte log before estimating new work. Count identical, consistently declared software content once per planned fetch and enforce one fetch per digest. tools/transfer_guard.py holds scan limits only. Keep software counts separately.
 
 ## TotalSegmentator, private and offline
 
 - `TOTALSEG_HOME_DIR=<project>/private/totalseg` and `TOTALSEG_WEIGHTS_PATH=<project>/private/totalseg/weights` on every call. The defaults otherwise go to `~/.totalsegmentator`. (config.py `get_totalseg_dir`, `get_weights_dir`)
 - **Before first use**, create `private/totalseg/config.json` with `"send_usage_stats": false`. `setup_totalseg` keeps an existing file and creates one with stats **on** only when none exists. When on, each prediction posts the task, options, platform, Python version, a random ID and the counter to stats.totalsegmentator.com. (config.py `setup_totalseg`, `send_usage_stats`)
-- **Weights** · Download the five zips (291–295) and crop model 298 from the v2.0.0-weights GitHub release yourselves. Record each sha256, because the release publishes none, then unzip into the weights path. The built-in downloader runs only when a weights folder is missing, and it deletes the zip after extracting, so letting it fetch would leave nothing to hash. (libs.py `download_pretrained_weights`, `download_url_and_unpack`)
+- **Weights staged** · Verify with `sha256sum -c evidence/AS-327-models.sha256`. Only to rebuild missing private/totalseg from the local archives, preflight 2 GiB extra space and run `python3 -I checks/stage_weights.py` then verify again. Keep archive pins and never download automatically. The synthetic sandbox mounts just the weights read-only at /weights and creates a fresh offline config in /tmp/seg.
 - Use only the open `total` task. Commercial tasks call a licence server. Keep `body_seg` off, which is the default, so model 300 is not fetched.
-- **Offline check** · After weights are in place, run one synthetic or A/B case with networking unavailable to the process, if an unprivileged method works on this workstation. Otherwise watch for outbound connections during the run. Record which method was used.
+- **Offline check** · Run `bash checks/seg_cpu.sh` then `bash checks/seg_synthetic.sh`. Keep forced weights-only loading and network isolation on subsequent runs. No public case in either test.
 
 ## Exit criteria for setup
 

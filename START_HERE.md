@@ -8,7 +8,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · AS-299 reached a subscription hold. Recovery timer waiting until at least 23:21 Pacific. AS-300 next with 26 untouched orders. Preserve the held manifest. Prior reserves consumed.
+**Opus availability** · AS-299 reached a subscription hold. Recovery timer waiting until at least 23:21 Pacific. AS-300 next with 26 untouched orders. Preserve the held manifest. Separate [36-order reserve](tasks/reserve-327.json) ready after drain and worker exit.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -37,7 +37,7 @@
 
 **Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
 
-**Setup capacity** · [AS-326](evidence/AS-326.md) installed 114 verified packages. The network-isolated CPU smoke test passed. No weights or inference yet. Setup allowance remaining 5,673,610,602 bytes.
+**Setup capacity** · [AS-326](evidence/AS-326.md) installed 114 verified packages. [AS-327](evidence/AS-327.md) corrected torchvision, staged six model archives and passed isolated synthetic empty-crop inference. Use .venv/seg-cpu. Setup allowance remaining 4,367,058,740 bytes.
 
 **Storage** · Alex approved 1 TB of local project space at PM discretion. See [limits, staged files and verification](evidence/AS-125.md).
 
@@ -47,7 +47,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. While human review is pending, verify model weight sources and prepare a network-isolated synthetic segmentation run.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Verify full-resolution inference and alignment before preparing a focused local spleen overlay for human review.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 

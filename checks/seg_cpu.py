@@ -14,6 +14,8 @@ cfg.mkdir(exist_ok=True)
 (cfg/'weights').mkdir(exist_ok=True)
 (cfg/'config.json').write_text(json.dumps(dict(send_usage_stats=False,prediction_counter=0,totalseg_id="offline-synthetic")))
 import torch,numpy as np,nibabel as nib,SimpleITK as sitk
+import torchvision
+assert torchvision.extension._has_ops() and torchvision.ops.nms(torch.zeros((1,4)),torch.ones(1),0.5).tolist()==[0]
 from totalsegmentator.config import setup_totalseg
 assert setup_totalseg()['send_usage_stats'] is False
 from totalsegmentator.python_api import totalsegmentator
