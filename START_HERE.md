@@ -1,6 +1,6 @@
 # Anatomical Studio | 15 December 2026
 
-[Dashboard](delivery/dashboard/index.html) · [Plan](plan/Anatomical-Studio-Plan.md) · [Decisions](plan/decisions.md) · [Case rules](plan/cases.md) · [Delegation](agents/README.md)
+[Dashboard](delivery/dashboard/index.html) · [Original plan](plan/Anatomical-Studio-Plan.md) · [Decisions](plan/decisions.md) · [Case rules](plan/cases.md) · [Delegation](agents/README.md)
 
 **Destination** · A local, guided path from a scan to editable, interactive art. Prove the pipeline on three public cases before personal use.
 

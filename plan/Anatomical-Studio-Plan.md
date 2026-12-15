@@ -123,12 +123,12 @@ Anatomical Studio
 ### The handoff that proves it works
 
 1. **Assign.** I record a task ID, attempt ID, branch, starting commit, allowed files, inputs, time and cost limits, tests, owner and stop rule before dispatch. A fresh agent receives that brief and the relevant evidence. Alex does not relay messages between agents.
-2. **Build.** Codex reads relevant replies and assigns one useful pipeline outcome. Opus returns source and limitations through the restricted subscription launcher. Codex handles Git, protected checks and integration under [the current procedure](../agents/README.md).
+2. **Build.** I use a supervised Claude Code invocation for the requested Opus version in a separate working copy. I verify model identity and billing first. I check access restrictions separately from Git isolation. The worker must be unable to rewrite the acceptance tests or official results. It returns the commit, commands, changed files, observed failures and limitations.
 3. **Check.** I inspect the diff and run protected checks against the exact candidate in a clean copy. If integration changes the tested tree, I rerun the checks. After a failure I return the smallest reproducible example. After two failed attempts I stop retries and investigate before spending more.
 4. **Record.** I link the accepted revision, evidence, measured cost or unknowns, pending reviews and exact next action. A stale checkpoint or missing file blocks acceptance. I preserve prior attempts.
 5. **Resume.** With an empty conversation, I read the scope and latest record, compare Git and the run folder, verify the evidence and check for a live worker before dispatch. If a worker is still active, I observe it. If the commit exists, I check it before starting more work. I preserve unfinished edits and investigate uncertain ownership.
 
-**Engineering baseline.** [Synthetic export and Blender verification](../evidence/AS-555.md) provide the starting point. See [current work](../START_HERE.md) before assigning another problem.
+**First technical work order for Opus.** Build the export and Blender import path for an asymmetric synthetic object with labeled left and right landmarks in known millimetres. Return one commit, a scene and measured coordinates. I will withhold a mirrored copy and a wrong-scale copy from the worker’s test set. I will interrupt the handoff after the commit but before the ledger update, resume with a clean conversation and verify that both defects and a missing evidence file prevent acceptance. The correct change must advance the queue exactly once.
 
 **Continuity in stages.** Start with supervised work and a tested restart. Consider a small local runner only after the manual handoff works. Before unattended use, prove single-worker enforcement, timeouts, cancellation, quota handling, recovery and a hard stop at the agreed boundary. Without an active session or a separately enabled runner, saved state waits for the next session.
 
