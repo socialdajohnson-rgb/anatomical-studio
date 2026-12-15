@@ -15,7 +15,8 @@ STATUSES = {'completed':'done','blocked':'blocked','cancelled':'cancelled',
             'interrupted':'interrupted','planned':'planned','running':'assigned'}
 
 def data(path,root):
-    if path.resolve() != path or not path.is_relative_to(root) or not path.is_file() or path.stat().st_size>65536:
+    limit = 262144 if path == root / "dashboard/labels.json" else 65536
+    if path.resolve() != path or not path.is_relative_to(root) or not path.is_file() or path.stat().st_size>limit:
         raise ValueError("Unsafe record")
     obj=json.loads(path.read_bytes())
     if type(obj)!=dict: raise ValueError("Invalid record")

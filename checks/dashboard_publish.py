@@ -45,6 +45,17 @@ class PublishingTests(unittest.TestCase):
     def write(self, name, value):
         (self.root / name).write_text(json.dumps(value))
 
+    def test_only_catalog_gets_larger_limit(self):
+        labels=self.root/'dashboard/labels.json'
+        for path,limit in [(labels,262144),(self.job/'attempt-1/receipt.json',65536),
+                           (self.root/'evidence/labels.json',65536)]:
+            path.write_bytes(b'{}'+b' '*(limit-2))
+            self.assertEqual(app.data(path,self.root),{})
+            with path.open('ab') as stream:
+                stream.write(b' ')
+            with self.assertRaises(ValueError):
+                app.data(path,self.root)
+
     def test_project_privacy_and_stale_assignment(self):
         report = app.snapshot(self.root, self.db)
         self.assertEqual(report["warnings"], [])
