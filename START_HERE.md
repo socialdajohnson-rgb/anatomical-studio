@@ -2,7 +2,7 @@
 
 [Open the agent dashboard](delivery/dashboard/index.html) · [Activity and verification](evidence/AS-006.md)
 
-**Hands-on review** · [Open the A1 checklist](review/first-look.html) on this workstation. [AS-275 checks](evidence/AS-275.md). Human observations pending.
+**Hands-on review** · [Open the A1 checklist](review/first-look.html) on this workstation. [AS-275 checks](evidence/AS-275.md). [First review recorded](evidence/AS-275-review.md). Viewer easy to use. Both kidneys complete by owner review. Spleen uncertain in all three views.
 
 **Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. AS-026 was integrated with corrections in [AS-101](evidence/AS-101.md). Check [AS-032](evidence/AS-032.md) and run `python3 tools/review_queue.py --brief`. Refill useful work before a deep review. Use the reserve procedure in agents/README.md. Do not replay returned work.
 
@@ -47,7 +47,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Confirm visual coverage of both kidneys and spleen before accepting A. Keep C reserved. While human review is pending, verify model weight sources and prepare a network-isolated synthetic segmentation run.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. While human review is pending, verify model weight sources and prepare a network-isolated synthetic segmentation run.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 

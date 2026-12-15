@@ -7,6 +7,11 @@
     "Delivery review"
   ],
   "work": {
+    "2812dd69095e": [
+      "AS-275",
+      "Record the first viewer review",
+      "Verify the original viewer and preserve partial feedback without selecting a case."
+    ],
     "b6d54ce959e5": [
       "AS-275",
       "Prepare the first hands-on review",
