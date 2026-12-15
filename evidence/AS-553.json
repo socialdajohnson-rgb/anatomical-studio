@@ -1,0 +1,592 @@
+{
+  "480": {
+    "job": "AS-480",
+    "title": "Bind segment layers.",
+    "packet": "b042f3c42c69b6709db664039f1850408349a5deee69baeadde6e1d7d859785c",
+    "response": "3119f96444d3adf2d74c665d78f833bf2b224c90ee3eca725aa7fdcec4f459c2",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "layers"
+    ],
+    "bindings": [],
+    "normalized": "2f3a5ff8eeba35a37b10965378ed656fc95241da8b78a5ebccd3bd1495163380",
+    "reviewed": "2f3a5ff8eeba35a37b10965378ed656fc95241da8b78a5ebccd3bd1495163380",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "481": {
+    "job": "AS-481",
+    "title": "Decode editor layers.",
+    "packet": "eb7a14f91626d1b435d35478bec3a0474c5f2dfba43339ba97339087dee0dcbf",
+    "response": "7b29f9ed43761ed2c5e0f0d48e40afc87034a8d560866471aa5fbcd14eb8e0c6",
+    "unwrapped": true,
+    "tests": 4,
+    "functions": [
+      "unpack"
+    ],
+    "bindings": [],
+    "normalized": "d3b3d728eff2184d97bb6310c0e9d8405e3f8cc4ed6dbe23ab60648f381dd41d",
+    "reviewed": "d3b3d728eff2184d97bb6310c0e9d8405e3f8cc4ed6dbe23ab60648f381dd41d",
+    "checks": 4,
+    "decision": "synthetic reference"
+  },
+  "482": {
+    "job": "AS-482",
+    "title": "Repack edited segments.",
+    "packet": "5f4f0f4182fb9326579b19c29fdc3352f28794507f098a86f68dfc6a0d3cfb0e",
+    "response": "6c7d36f911b4c7b3561c1c378379c3d3e3fbb0017c87477a07686ef0f1711612",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "pack"
+    ],
+    "bindings": [],
+    "normalized": "ff70616bfb255d221592e1e5759f929dee617d06206c7f4800efe06d37cc7996",
+    "reviewed": "ff70616bfb255d221592e1e5759f929dee617d06206c7f4800efe06d37cc7996",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "483": {
+    "job": "AS-483",
+    "title": "Check cropped extents.",
+    "packet": "22a7af23b19b8722bd91a71354c943443890e6b6ba074ddd5df5645f5496dfc7",
+    "response": "7fc4d668c556836e26c3bdae60386e78a5add94361d4ff30b13ea6595535b843",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "extent"
+    ],
+    "bindings": [],
+    "normalized": "e9504d772723bdcc7f6ca3c4806a99d1018d5f596e2f8eb8561c99f45d38ea01",
+    "reviewed": "e9504d772723bdcc7f6ca3c4806a99d1018d5f596e2f8eb8561c99f45d38ea01",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "484": {
+    "job": "AS-484",
+    "title": "Restore extent offset.",
+    "packet": "d6f4fc84e9889bc2447df684c3f95ae40c417190296c8e81d352732c86aa55b5",
+    "response": "801de7bbf833942d58ea2f8e4ff39281dc6652c5b15c10fcd70f92c20172f9b2",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "shift"
+    ],
+    "bindings": [],
+    "normalized": "d27dc9194852e6bf97dea1446e153cc41674e02ff89a443ebad395d56ce7de27",
+    "reviewed": "31266013598d55753a92f6c11008d16bfea51c3666b95542683cfdf2dad636a0",
+    "checks": 8,
+    "decision": "corrected reference"
+  },
+  "485": {
+    "job": "AS-485",
+    "title": "Reconcile edit masks.",
+    "packet": "4f740c94ff74b04d4752d328708cbe1c57cb95b0257368572455fce36f88604b",
+    "response": "8faea8e6413cfc3ee625404874d2310a913d3664d84294fe22569e6a5175067a",
+    "unwrapped": true,
+    "tests": 6,
+    "functions": [
+      "changes"
+    ],
+    "bindings": [],
+    "normalized": "b5998516646b2b2daf91344570d02f2168115e6b8e36e4c2ebdb96ab0058c781",
+    "reviewed": "b5998516646b2b2daf91344570d02f2168115e6b8e36e4c2ebdb96ab0058c781",
+    "checks": 6,
+    "decision": "synthetic reference"
+  },
+  "486": {
+    "job": "AS-486",
+    "title": "Check immutable neighbors.",
+    "packet": "e6dfaa6cee0e39d2b4eb624eacbb2a879fd7319c318d6e14589ecec2ff09604b",
+    "response": "b3e10fd9e38724df68683900973602ba7f70da75fb0ba0f8508df57789025bed",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "untouched"
+    ],
+    "bindings": [],
+    "normalized": "82dba9fa3aa114b41d0ab5f7f615bef38c199f5c1a94a2ee83b436d5113b6278",
+    "reviewed": "82dba9fa3aa114b41d0ab5f7f615bef38c199f5c1a94a2ee83b436d5113b6278",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "487": {
+    "job": "AS-487",
+    "title": "Validate volume axes.",
+    "packet": "2c68992d1c4755590da259e56d48b74514c5705da1b70a63d24008531d861e40",
+    "response": "a38b9a892710c0bc08d04ce91ac9ecfddb704bf096005e8ae477a593bd0b3469",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "axes"
+    ],
+    "bindings": [],
+    "normalized": "65f1497ee15f244337792552a5859b8b800b5e8a863e58a4aa1be5a5a4bd7925",
+    "reviewed": "65f1497ee15f244337792552a5859b8b800b5e8a863e58a4aa1be5a5a4bd7925",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "488": {
+    "job": "AS-488",
+    "title": "Separate interleaved data.",
+    "packet": "2832ae0a43b5aefaec35c08c6fdca09b0816e44369863014339f0a1ebfc502f0",
+    "response": "9f97a46f9746db83b1cbfdd6d8cf698f284e9975847b8500c6f7640ee81f56dc",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "split"
+    ],
+    "bindings": [],
+    "normalized": "81913f0a9d2fe1f8c4b2b92e719f678d9ae585a5ed9a1714c257f4e5b582a232",
+    "reviewed": "81913f0a9d2fe1f8c4b2b92e719f678d9ae585a5ed9a1714c257f4e5b582a232",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "489": {
+    "job": "AS-489",
+    "title": "Verify physical basis.",
+    "packet": "582facb56106611e89be1bc7aca812a0b21ffb785fbbd56a8ee7bbaa66df42fc",
+    "response": "2269361960343826b206b8c408bc072f90d21518d58196c37500667f7bfeaf83",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "basis"
+    ],
+    "bindings": [],
+    "normalized": "716a0aacd93365fcc4be117e5de324afb71e78eb9e8999294933cd405e2ba36f",
+    "reviewed": "716a0aacd93365fcc4be117e5de324afb71e78eb9e8999294933cd405e2ba36f",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "490": {
+    "job": "AS-490",
+    "title": "Compare grid corners.",
+    "packet": "f5d4304871f8ab4f66302b1bf7fd5e0fc3969d599f3b157316a21a4c441ad8e5",
+    "response": "f9b477a512c966554660c93783768cc7c0993b77f73c44c167b10b033988fb8c",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "corners"
+    ],
+    "bindings": [],
+    "normalized": "9b1d8e3209343b4b1ce9630adfcc6a1082a4e1a2b1d7bbdf0dbd3095f1242f19",
+    "reviewed": "9b1d8e3209343b4b1ce9630adfcc6a1082a4e1a2b1d7bbdf0dbd3095f1242f19",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "491": {
+    "job": "AS-491",
+    "title": "Reopen edited masks.",
+    "packet": "0f5972d8c16057cb5b61e9ee87110b0cef1b32d77a45884e25da97d43afabb1d",
+    "response": "c9d500df1d10ef52c25cfd88a7bc0068c8041d02c134920d96064b5ed4eda4b5",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "reopen"
+    ],
+    "bindings": [],
+    "normalized": "ec85c6cad37ad47a63ffda5121e210ac159e99be4ca3d62f627ac70641cea918",
+    "reviewed": "cc65e723641d449dca682b285a88be6a81d3e5984a18265666a5e56187a6681f",
+    "checks": 9,
+    "decision": "corrected reference"
+  },
+  "492": {
+    "job": "AS-492",
+    "title": "Tests \u00b7 Bind segment layers.",
+    "packet": "c67634a4bc4bc9f6e9ef49d50a27fb4457769c8d3c1e6a009624fa12784282e4",
+    "response": "8333699076004910f957d81efa18299ceb36d78acb90ad04c71c0757785c4bab",
+    "unwrapped": true,
+    "tests": 14,
+    "functions": [
+      "rec",
+      "base",
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "1a80a493a36051ddae43597d8b2a8a36cf1cc07a768ed1c7637e6e322231a5d7",
+    "reviewed": "1a80a493a36051ddae43597d8b2a8a36cf1cc07a768ed1c7637e6e322231a5d7",
+    "checks": 14,
+    "decision": "synthetic reference"
+  },
+  "493": {
+    "job": "AS-493",
+    "title": "Tests \u00b7 Decode editor layers.",
+    "packet": "59d9ea2668be7797c5de1ffbe1b83e1182faceba361f80b141b356630f762175",
+    "response": "e0cc27be15a788eee700e08d85fbc4270fc7c431767d0ed99573e4d4345ee5a8",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "oracle",
+      "make_planes"
+    ],
+    "bindings": [],
+    "normalized": "dbb4db73828bbfe4ccbc32d25143a7f9dfd7fab7442a2cff02024e297c5da1a6",
+    "reviewed": "dbb4db73828bbfe4ccbc32d25143a7f9dfd7fab7442a2cff02024e297c5da1a6",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "494": {
+    "job": "AS-494",
+    "title": "Tests \u00b7 Repack edited segments.",
+    "packet": "d1cbc10dc1368bf91d2c85b44c6b1b4508e1ddecbeef3aad1e722fc9479c5416",
+    "response": "2bf6d2a184681eee3ab59215ccbaf0794fb2e0ef228786ee3fbf90849cdfeb91",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "oracle",
+      "base",
+      "with_",
+      "without"
+    ],
+    "bindings": [],
+    "normalized": "c11582ee96173844ac6bb8bf993b0feae57858de9e8f352093c68b4c835e9b5b",
+    "reviewed": "c11582ee96173844ac6bb8bf993b0feae57858de9e8f352093c68b4c835e9b5b",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "495": {
+    "job": "AS-495",
+    "title": "Tests \u00b7 Check cropped extents.",
+    "packet": "a7acb9066a0193fc198102cd73814b05f495f3ee5d54c2474b8df1ff8d604a2e",
+    "response": "e864c27e9d929e9bc27df56b8c2a23690ea8fcbb4002dd571f6eb8df50286c84",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "oracle",
+      "build"
+    ],
+    "bindings": [],
+    "normalized": "c6e66c78adbc50d2938811dfa933d0d7c32482163e62e5df627111b2aa580727",
+    "reviewed": "c6e66c78adbc50d2938811dfa933d0d7c32482163e62e5df627111b2aa580727",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "496": {
+    "job": "AS-496",
+    "title": "Tests \u00b7 Restore extent offset.",
+    "packet": "9b1ae9ee84080bce62618e529a701c3a7cc152bed5954ab6f9a27d11bd0d7093",
+    "response": "8c838fc08548ad8fc44884f349881e23a90ca98b2818839c58c1ecaf1574c2ac",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "oracle",
+      "flat",
+      "ordered_pairs"
+    ],
+    "bindings": [],
+    "normalized": "f2bbd2cadae3745de65bf1ba7ec87d33e9a581d112c2f84bb6eb757a08327a37",
+    "reviewed": "f2bbd2cadae3745de65bf1ba7ec87d33e9a581d112c2f84bb6eb757a08327a37",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "497": {
+    "job": "AS-497",
+    "title": "Tests \u00b7 Reconcile edit masks.",
+    "packet": "9fd0c625f25a6ed0a8f365d2bd2ab0f8847159a83524fc1eb7561990aba1211a",
+    "response": "b1f84300b7936d9d2f2ce8cdd0ef2e133abf41d696c29890cd02432d80cd1394",
+    "unwrapped": true,
+    "tests": 15,
+    "functions": [
+      "oracle",
+      "rng_mask"
+    ],
+    "bindings": [],
+    "normalized": "9603bf142ae55bae67e1cdf8e2bbcab0f81dd10f29c1beeb798cceba8ad8ab2f",
+    "reviewed": "9603bf142ae55bae67e1cdf8e2bbcab0f81dd10f29c1beeb798cceba8ad8ab2f",
+    "checks": 15,
+    "decision": "synthetic reference"
+  },
+  "498": {
+    "job": "AS-498",
+    "title": "Tests \u00b7 Check immutable neighbors.",
+    "packet": "e384488d66cdf9eeee8d3d33ebf5122235f530d3119ac985ddf361cc05346fd8",
+    "response": "911a4ab524518914475405ae68512c8d318e5513d7f97f773cfb65e5c0b03512",
+    "unwrapped": true,
+    "tests": 15,
+    "functions": [
+      "oracle",
+      "mask",
+      "flip",
+      "pair"
+    ],
+    "bindings": [],
+    "normalized": "afedb3447308b042fca3e37c6eee6051dce58a34caf6e7551f8efd4a09ac1f0c",
+    "reviewed": "afedb3447308b042fca3e37c6eee6051dce58a34caf6e7551f8efd4a09ac1f0c",
+    "checks": 15,
+    "decision": "synthetic reference"
+  },
+  "499": {
+    "job": "AS-499",
+    "title": "Tests \u00b7 Validate volume axes.",
+    "packet": "8422c00f911477164dfa42a240f7da961dac3ff210b175f67fb03204a61b5ab7",
+    "response": "c94a7b11170449faec69e16751465f2478c2fc4588e91813604d271c58784ab1",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "f2b4b1e4e99d68ab1c35f281c3d5d2738698ca0c614a104f99119bcfbe01ec59",
+    "reviewed": "5960facd9eeb8997ecb986f50b0bb2e54b489beb6bf076076ac731f9e56aab97",
+    "checks": 11,
+    "decision": "corrected reference"
+  },
+  "500": {
+    "job": "AS-500",
+    "title": "Tests \u00b7 Separate interleaved data.",
+    "packet": "957244d2cc1aa1d6d6c2c19381d782e289e780b4bf75d7d70c565622cfcf48ab",
+    "response": "08c4e7fd79e9de3c6166c1712d7fc665191ea968d3c4f2038b288c16133ff155",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [],
+    "bindings": [],
+    "normalized": "b9d3a0bc4d7baa9ca5beb93b090df9fad9033bb2df909f8d8a3ced9a14144f1a",
+    "reviewed": "b9d3a0bc4d7baa9ca5beb93b090df9fad9033bb2df909f8d8a3ced9a14144f1a",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "501": {
+    "job": "AS-501",
+    "title": "Tests \u00b7 Verify physical basis.",
+    "packet": "f550f2bdfc75d753e0d18c484e2f2bf867c69d1422b671b8509a9b9d31ce305a",
+    "response": "cddd604fd88a01c21ce28f929ece9daa839dc09f9299fffae5db9801058d595f",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "det",
+      "columns_matrix",
+      "oracle",
+      "lps_point",
+      "apply"
+    ],
+    "bindings": [],
+    "normalized": "3767abd445c469aea6ba78bf321b5636bdb1ee054251171419dfccb23e9aea62",
+    "reviewed": "5f17a026af12901bc52a03aa29ce47f8a1934e559daf2f26828cd8c1c769eb41",
+    "checks": 13,
+    "decision": "corrected reference"
+  },
+  "502": {
+    "job": "AS-502",
+    "title": "Tests \u00b7 Compare grid corners.",
+    "packet": "d320f0bd6cbb46ce65af19f5882992c39ba938b305253027b304f34db7da6452",
+    "response": "5f6a7970b1935125c6766d9d4ddc405f009431ec8bfe35ba3d881ebba4ce8abb",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "oracle",
+      "det3"
+    ],
+    "bindings": [],
+    "normalized": "e375317253dae4e2e6d0a6561832753629db9f7e84a1c067809b723863233d70",
+    "reviewed": "e375317253dae4e2e6d0a6561832753629db9f7e84a1c067809b723863233d70",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "503": {
+    "job": "AS-503",
+    "title": "Tests \u00b7 Reopen edited masks.",
+    "packet": "5cf0623127bccfd1c7c2f53fc952c6f294fb0503e50cd94751964d325f8afd85",
+    "response": "fca635946c698d5796dd684c10f950d7d1950e963410f917917bb33db3882517",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "oracle",
+      "mask",
+      "triple",
+      "flip",
+      "with_value"
+    ],
+    "bindings": [],
+    "normalized": "93274b3f85c112f8cb6b8a5d15ae1f229ab98096cab04045fca98f0b6eb0be7e",
+    "reviewed": "c50bbe47d1ae416988c38d010bab0cac5d94b8a022b242e8bc00a60fbd72f8d4",
+    "checks": 10,
+    "decision": "corrected reference"
+  },
+  "504": {
+    "job": "AS-504",
+    "title": "Integration \u00b7 Metadata to masks.",
+    "packet": "8393988fc38ed9b34d31c90aba9be6e2d7475f8c3c19726ff1f2460fb3ebb440",
+    "response": "4d8058b51ef816aba39be38f5ce74205314c3579249e57729bac5663b4129a7e",
+    "unwrapped": true,
+    "tests": 6,
+    "functions": [
+      "xyz",
+      "flat",
+      "expected_masks",
+      "build_planes",
+      "diff",
+      "mod"
+    ],
+    "bindings": [],
+    "normalized": "ccfc7bd1be11bc56f5587c512ffc4180546c5864db5c932a59eec61a826d0d5b",
+    "reviewed": "a799579838364daee7f945229093b37b1194f56794545b3fd53324b9d51a38a2",
+    "checks": 6,
+    "decision": "corrected reference"
+  },
+  "505": {
+    "job": "AS-505",
+    "title": "Integration \u00b7 Editable round trip.",
+    "packet": "f43367188b7a2db4436e8d77296c635a8bf3045fb3f90f0629d0ac718e7492ff",
+    "response": "f575ae3d65349885801bd3b0684d9e6072e98ee7051b0cd21c8f01c316052498",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "masks",
+      "ref_decode"
+    ],
+    "bindings": [],
+    "normalized": "e38da502c002d2539a5ea7b66b4fc4ca59501697047d47dce8b67f3961c18776",
+    "reviewed": "e38da502c002d2539a5ea7b66b4fc4ca59501697047d47dce8b67f3961c18776",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "506": {
+    "job": "AS-506",
+    "title": "Integration \u00b7 Decoded extents.",
+    "packet": "08fe62c2436e45726a21160830ca7be0193ec6a5530f734a3863bdac99ed493c",
+    "response": "c7f28a350d3e3e1f5c837db7487ed1d6e95e58a380527f07aa9f2336362aaa7d",
+    "unwrapped": true,
+    "tests": 5,
+    "functions": [
+      "flat",
+      "paint",
+      "mask_of",
+      "box"
+    ],
+    "bindings": [],
+    "normalized": "84a64049b6a582a668d95768b7dc2c862443d23b730289902f255bfe938c53f3",
+    "reviewed": "84a64049b6a582a668d95768b7dc2c862443d23b730289902f255bfe938c53f3",
+    "checks": 5,
+    "decision": "synthetic reference"
+  },
+  "507": {
+    "job": "AS-507",
+    "title": "Integration \u00b7 Restore crop extents.",
+    "packet": "91e86683d77eda2d8a372202b698029631429b82e834387e0c0cbd8d3deb6617",
+    "response": "773ce34078e5be7ffa4415e7effb862de650d11d5dbdadff5ae701df9b26ad06",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "20f8efd142e2634245f714a70f0f84710d6d3f95345e7aa4de51fc72f895a5a5",
+    "reviewed": "20f8efd142e2634245f714a70f0f84710d6d3f95345e7aa4de51fc72f895a5a5",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "508": {
+    "job": "AS-508",
+    "title": "Integration \u00b7 Neighbor contamination.",
+    "packet": "f95a844c6489e3c6d3d7533085c54b3547d13156152f9ee74994d5b77e4b675c",
+    "response": "98a185230181a7a98093f02af123c3c502bcc8af94fa0c50a58e4b6ec8f3f23a",
+    "unwrapped": true,
+    "tests": 6,
+    "functions": [
+      "flat",
+      "mask",
+      "flip",
+      "ref_changes",
+      "fixture"
+    ],
+    "bindings": [],
+    "normalized": "2527ebe9a773496dba99dd4db5a44b19bdd41e0dd55561504855627a0e2ae95b",
+    "reviewed": "2527ebe9a773496dba99dd4db5a44b19bdd41e0dd55561504855627a0e2ae95b",
+    "checks": 6,
+    "decision": "synthetic reference"
+  },
+  "509": {
+    "job": "AS-509",
+    "title": "Integration \u00b7 Reopened edit scope.",
+    "packet": "20bff2b1cd9cbab564038e4f2e7dd71afd1fe676d589cfef091d40795cc92c9e",
+    "response": "e827970c3d8d3d98f2b56c989b50bedd1319ed8ecf2fa7bd61922fba909d809b",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "encode",
+      "decode",
+      "oracle_diff",
+      "fixture"
+    ],
+    "bindings": [],
+    "normalized": "9d5d8fec3d933d4ab49a356d70335edba0ecd629f0c8364eacd3de5a9e548154",
+    "reviewed": "9d5d8fec3d933d4ab49a356d70335edba0ecd629f0c8364eacd3de5a9e548154",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "510": {
+    "job": "AS-510",
+    "title": "Integration \u00b7 Layer axis handoff.",
+    "packet": "6d891d14fde1c565e4a43867f8b4c6c781d2b780a6ae4e903b2189dfbcdc429d",
+    "response": "d8969e037c4ceeec35b87ff8af74780815263679ff434300462e00d5fb9ad548",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "oracle_split",
+      "oracle_join"
+    ],
+    "bindings": [],
+    "normalized": "62bda30420b2dc660e51b47dbfdf8ec9c6443073a488d7b2be58ec681bdfecb6",
+    "reviewed": "5e39ae671ff23393d55c857ebce74745340fdaf1f2903100b0cb86144daa7ed1",
+    "checks": 7,
+    "decision": "corrected reference"
+  },
+  "511": {
+    "job": "AS-511",
+    "title": "Integration \u00b7 Layer bytes to labels.",
+    "packet": "909bf68116d2041684d0f7a48681a4ff863381997689cf36dda196d2d727437e",
+    "response": "dcf4e4b183639490fbbac3e92e09de797ee69de3ebe6333d514a0f4578780816",
+    "unwrapped": true,
+    "tests": 5,
+    "functions": [
+      "ref_split",
+      "ref_unpack"
+    ],
+    "bindings": [],
+    "normalized": "53f08cbb2f4de536cad6ab13af388d3abec04fb2d7b26bc044668be99812b742",
+    "reviewed": "53f08cbb2f4de536cad6ab13af388d3abec04fb2d7b26bc044668be99812b742",
+    "checks": 5,
+    "decision": "synthetic reference"
+  },
+  "512": {
+    "job": "AS-512",
+    "title": "Integration \u00b7 Physical grid restoration.",
+    "packet": "ef2b228f986cf04230cca4cdac1dcf64fa5c2567bb77eb8bf10f572fe15205d5",
+    "response": "c0ec740bb7da584abea74e777bb3ff35567924763bf0fe33c4ab2123217a087a",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "be71cf809b378838e9fe40aff9aa7aa270ef2d7b09e453fa77caea14146cd73a",
+    "reviewed": "be71cf809b378838e9fe40aff9aa7aa270ef2d7b09e453fa77caea14146cd73a",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "513": {
+    "job": "AS-513",
+    "title": "Integration \u00b7 Layer permutation fidelity.",
+    "packet": "80776dcfc0b711b4c735fa34dc6a4a0db10ae8c8fcf23bc2caddec757354c54e",
+    "response": "387838e6ab4c7383fb9b768f158822506677f78f2b95ab397910600d9fa54e35",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "02e76af82aab1175b2c51902b7c60c61ca24861af6363255110cd694483cf312",
+    "reviewed": "02e76af82aab1175b2c51902b7c60c61ca24861af6363255110cd694483cf312",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "514": {
+    "job": "AS-514",
+    "title": "Integration \u00b7 Edit isolation.",
+    "packet": "0ea2529af1885c6ed890e2df3e5c4b34766676dc2443e9ba9015dfdfea3eff78",
+    "response": "481b80d924f7475666ca31b0608ede553755fe557d85d7c5c67f6f50240d3d65",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [],
+    "bindings": [],
+    "normalized": "0585a6c11ec5cbcf6c892328045ad56e9b9ebdcf79f62dff11227a3fb5a7b4fa",
+    "reviewed": "0585a6c11ec5cbcf6c892328045ad56e9b9ebdcf79f62dff11227a3fb5a7b4fa",
+    "checks": 7,
+    "decision": "synthetic reference"
+  }
+}
