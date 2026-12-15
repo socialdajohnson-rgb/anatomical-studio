@@ -1,2031 +1,409 @@
 {
-  "milestones": [
-    "Pilot readiness",
-    "Recovery test",
-    "Build on A and B",
-    "Repeat three cases",
-    "Delivery review"
-  ],
+  "milestones": ["Pilot readiness", "Recovery test", "Build on A and B", "Repeat three cases", "Delivery review"],
   "work": {
-    "dbb356aca239": [
-      "AS-365",
-      "Verify full-resolution prediction",
-      "Exercise the local CPU model and verify alignment on synthetic inputs."
-    ],
-    "56d7853e7d70": [
-      "AS-364",
-      "Review the returned engineering backlog",
-      "Verify the returned work against synthetic tests and document each decision."
-    ],
-    "2812dd69095e": [
-      "AS-275",
-      "Record the first viewer review",
-      "Verify the original viewer and preserve partial feedback without selecting a case."
-    ],
-    "b6d54ce959e5": [
-      "AS-275",
-      "Prepare the first hands-on review",
-      "Check coverage and usability with a private offline checklist."
-    ],
-    "128de2aaf15c": [
-      "AS-012",
-      "Hourly recovery and work queue",
-      "Coordinate hourly project callbacks and a finite queue of independently reviewable Opus assignments."
-    ],
-    "AS-013": [
-      "opus",
-      "Harden scan geometry checks",
-      "Integrated after new malformed input, privacy and ordering checks passed on synthetic headers."
-    ],
-    "b23f9921a35c": [
-      "AS-001",
-      "Project setup and handoff",
-      "Established the local repository and team instructions. Verified both workers with synthetic assignments."
-    ],
-    "67766e14927f": [
-      "AS-005",
-      "Public CT catalog review",
-      "Checked two candidate catalogs and inventoried the workstation. No scans were downloaded."
-    ],
-    "a72908e3321d": [
-      "AS-008",
-      "CT size check",
-      "Read published sizes for every candidate CT scan. Three scans fit well within the proposed 2 GiB cap. No scans downloaded."
-    ],
-    "0410576d84f4": [
-      "AS-010",
-      "Download safety meter",
-      "Built a meter that counts failed attempts and enforces a configurable download limit. Passed nine offline tests."
-    ],
-    "ed1eeb221694": [
-      "AS-011",
-      "Scan file checks",
-      "Tested checks for missing slices, spacing and recorded age on synthetic examples. No scans were downloaded."
-    ],
-    "0ecc57f6f2da": [
-      "AS-009",
-      "Scan order set in advance",
-      "Fixed the order candidate scans will be tried before any download. The first two cases have 80 candidates and the reserved third has 764. No cases selected yet."
-    ],
-    "1617de6c6d00": [
-      "AS-006",
-      "Agent dashboard",
-      "Connected the dashboard to the project ledger and worker receipts. Verified automatic updates during a real Qwen assignment."
-    ],
-    "AS-002": [
-      "opus",
-      "Blender geometry test",
-      "Built a three-object calibration scene and verified the OBJ round trip. The independent checks rejected all three deliberate errors."
-    ],
-    "AS-003": [
-      "qwen",
-      "Calibration color palette",
-      "Selected aqua, amber and violet. The palette passed validation and was applied to a separate Blender scene."
-    ],
-    "AS-004": [
-      "qwen",
-      "Interface messages",
-      "Drafted three short messages for the local guide. Two were kept and one was corrected during review."
-    ],
-    "AS-007": [
-      "qwen",
-      "Dashboard wording",
-      "Proposed two lines about the next pilot decision. Each omitted a condition, so the manager combined and edited them."
-    ],
-    "AS-006": [
-      "opus",
-      "Agent status logic",
-      "Wrote the dashboard logic for active, returned and interrupted assignments. Passed five independent tests."
-    ],
-    "AS-014": [
-      "opus",
-      "Protect partial downloads",
-      "Integrated after synthetic tests for partial files, short streams, interruption and byte accounting passed."
-    ],
-    "AS-015": [
-      "opus",
-      "Check transfer records",
-      "Returned for correction. The draft treated the shared AB pool as two pools. AS-026 replaces this draft. No code from AS-015 was used."
-    ],
-    "AS-016": [
-      "opus",
-      "Verify candidate selection",
-      "Integrated. Synthetic checks confirm case order, distinct subjects and a separate reserve."
-    ],
-    "AS-017": [
-      "opus",
-      "Check a scan against its manifest",
-      "Integrated with strict ASCII checks for scout and localizer labels."
-    ],
-    "AS-018": [
-      "opus",
-      "Bound memory before decoding",
-      "Integrated with a blank syntax check. The estimate includes one scratch slice."
-    ],
-    "AS-019": [
-      "opus",
-      "Check coordinate conversion",
-      "Superseded by AS-102 after an orientation error."
-    ],
-    "AS-020": [
-      "opus",
-      "Validate restart evidence",
-      "Superseded by AS-104 for strict attempt and digest checks."
-    ],
-    "AS-021": [
-      "opus",
-      "Check the run manifest",
-      "Verify reproducibility information before a run can count."
-    ],
-    "AS-022": [
-      "opus",
-      "Compare repeated masks",
-      "Superseded by AS-103 for exact grid validation."
-    ],
-    "AS-023": [
-      "opus",
-      "Check model placement",
-      "Integrated with stricter field and overflow checks."
-    ],
-    "AS-024": [
-      "opus",
-      "Track visual inspection",
-      "Keep unreviewed or corrected outputs separate from creative acceptance."
-    ],
-    "AS-025": [
-      "opus",
-      "Check the six-run pilot report",
-      "Ensure all six runs and nine structure comparisons use the same frozen setup."
-    ],
-    "AS-026": [
-      "opus",
-      "Correct the transfer record check",
-      "Integrated with a manager correction for failed streams and unresolved cancellation. Passed eight independent compatibility tests."
-    ],
-    "AS-027": [
-      "opus",
-      "Limit transport reads",
-      "Stop a download at the remaining authorized byte count."
-    ],
-    "AS-028": [
-      "opus",
-      "Preflight archive contents",
-      "Reject ambiguous or oversized file lists before opening an archive."
-    ],
-    "AS-029": [
-      "opus",
-      "Prepare the offline intake rehearsal",
-      "Integrated tilted synthetic series and nine isolated faults."
-    ],
-    "AS-030": [
-      "opus",
-      "Verify setup allowances",
-      "Integrated after checking consistent aliases and strict reuse."
-    ],
-    "AS-031": [
-      "opus",
-      "Test the case freeze rules",
-      "Integrated and tested against every ordering of six scored runs."
-    ],
-    "878ee0e8fdf9": [
-      "AS-032",
-      "Opus work reserve",
-      "Increase the supply of approved work and route synthetic verification to Opus."
-    ],
-    "AS-033": [
-      "opus",
-      "Budget validation tests",
-      "All 25 synthetic budget examples matched. Separate receiver tests exposed a compatibility issue resolved in AS-101."
-    ],
-    "AS-034": [
-      "opus",
-      "Candidate selection test cases",
-      "All 22 synthetic selection examples matched."
-    ],
-    "AS-035": [
-      "opus",
-      "Series identity test cases",
-      "All 22 synthetic identity examples matched."
-    ],
-    "AS-036": [
-      "opus",
-      "Memory limits test cases",
-      "All 22 synthetic memory examples matched, including varying stored precision."
-    ],
-    "AS-037": [
-      "opus",
-      "Scene coordinates test cases",
-      "All 22 coordinate examples checked."
-    ],
-    "AS-038": [
-      "opus",
-      "Restart decisions test cases",
-      "Verified holds for mismatched hashes and retested all 22 with a consistent base."
-    ],
-    "AS-039": [
-      "opus",
-      "Run records test cases",
-      "Independent synthetic test vectors for AS-021."
-    ],
-    "AS-040": [
-      "opus",
-      "Mask comparison test cases",
-      "All 20 overlap examples checked."
-    ],
-    "AS-041": [
-      "opus",
-      "Landmark transfer test cases",
-      "All 22 geometry examples checked."
-    ],
-    "AS-042": [
-      "opus",
-      "Visual review test cases",
-      "Independent synthetic test vectors for AS-024."
-    ],
-    "AS-043": [
-      "opus",
-      "Six-run report test cases",
-      "Independent synthetic test vectors for AS-025."
-    ],
-    "AS-044": [
-      "opus",
-      "Transport reads test cases",
-      "Independent synthetic test vectors for AS-027."
-    ],
-    "AS-045": [
-      "opus",
-      "Archive limits test cases",
-      "Independent synthetic test vectors for AS-028."
-    ],
-    "AS-046": [
-      "opus",
-      "Synthetic intake test cases",
-      "All 19 examples tested through the combined checks."
-    ],
-    "AS-047": [
-      "opus",
-      "Software allowance test cases",
-      "All 21 setup planning cases verified against the final calculator."
-    ],
-    "AS-048": [
-      "opus",
-      "Case freeze test cases",
-      "All 21 freeze examples checked."
-    ],
-    "AS-049": [
-      "opus",
-      "Review · Correct the transfer record check",
-      "Check AS-026 against its contract and report minimal counterexamples."
-    ],
-    "AS-050": [
-      "opus",
-      "Review · Verify candidate selection",
-      "Reviewed. Independent checks covered skips, rejections and reuse across pools."
-    ],
-    "AS-051": [
-      "opus",
-      "Review · Check a scan against its manifest",
-      "Resolved. Allow lists or tuples of ASCII strings and compare trimmed labels without regard to case."
-    ],
-    "AS-052": [
-      "opus",
-      "Review · Bound memory before decoding",
-      "Report rejected. Independent arithmetic found a missing scratch slice in the review."
-    ],
-    "AS-053": [
-      "opus",
-      "Review · Limit transport reads",
-      "Check AS-027 against its contract and report minimal counterexamples."
-    ],
-    "AS-054": [
-      "opus",
-      "Review · Preflight archive contents",
-      "Check AS-028 against its contract and report minimal counterexamples."
-    ],
-    "AS-055": [
-      "opus",
-      "Review · Prepare the offline intake rehearsal",
-      "Static review verified independently across eight seeds."
-    ],
-    "AS-056": [
-      "opus",
-      "Review · Check coordinate conversion",
-      "Confirmed the orientation issue and verified its correction."
-    ],
-    "AS-057": [
-      "opus",
-      "Review · Validate restart evidence",
-      "Resolved attempt order and response digest requirements."
-    ],
-    "AS-058": [
-      "opus",
-      "Review · Verify setup allowances",
-      "Review checked. Corrected the original treatment of compatible aliases."
-    ],
-    "AS-059": [
-      "opus",
-      "Review · Check the run manifest",
-      "Check AS-021 against its contract and report minimal counterexamples."
-    ],
-    "AS-060": [
-      "opus",
-      "Review · Compare repeated masks",
-      "Confirmed the grid issue and verified exact arithmetic."
-    ],
-    "AS-061": [
-      "opus",
-      "Review · Check model placement",
-      "Independent checks added schema and overflow controls."
-    ],
-    "AS-062": [
-      "opus",
-      "Review · Track visual inspection",
-      "Check AS-024 against its contract and report minimal counterexamples."
-    ],
-    "AS-063": [
-      "opus",
-      "Review · Check the six-run pilot report",
-      "Check AS-025 against its contract and report minimal counterexamples."
-    ],
-    "AS-064": [
-      "opus",
-      "Review · Test the case freeze rules",
-      "A revision requires a previous freeze."
-    ],
-    "AS-065": [
-      "opus",
-      "Regression · Meter compatibility",
-      "Integrated and passed with corrected fixtures."
-    ],
-    "AS-066": [
-      "opus",
-      "Regression · Candidate trace replay",
-      "Integrated and passed with corrected fixtures."
-    ],
-    "AS-067": [
-      "opus",
-      "Regression · Series mixture properties",
-      "Integrated and passed regression tests."
-    ],
-    "AS-068": [
-      "opus",
-      "Regression · Budget scaling properties",
-      "Integrated and passed regression tests."
-    ],
-    "AS-069": [
-      "opus",
-      "Regression · Space conversion round trips",
-      "Integrated and passed regression tests."
-    ],
-    "AS-070": [
-      "opus",
-      "Regression · Recovery state transitions",
-      "Integrated and passed with corrected fixtures."
-    ],
-    "AS-071": [
-      "opus",
-      "Regression · Manifest isolation",
-      "Exercise AS-021 across many synthetic combinations using independent expected outcomes."
-    ],
-    "AS-072": [
-      "opus",
-      "Regression · Streaming equivalence",
-      "Integrated and passed with corrected fixtures."
-    ],
-    "AS-073": [
-      "opus",
-      "Regression · Chirality invariants",
-      "Integrated and passed regression tests."
-    ],
-    "AS-074": [
-      "opus",
-      "Regression · Visual flag truth table",
-      "Exercise AS-024 across many synthetic combinations using independent expected outcomes."
-    ],
-    "AS-075": [
-      "opus",
-      "Regression · Frozen run permutations",
-      "Exercise AS-025 across many synthetic combinations using independent expected outcomes."
-    ],
-    "AS-076": [
-      "opus",
-      "Regression · Read cancellation accounting",
-      "Exercise AS-027 across many synthetic combinations using independent expected outcomes."
-    ],
-    "AS-077": [
-      "opus",
-      "Regression · Archive accounting properties",
-      "Exercise AS-028 across many synthetic combinations using independent expected outcomes."
-    ],
-    "AS-078": [
-      "opus",
-      "Regression · Synthetic fault isolation",
-      "Integrated and passed synthetic checks."
-    ],
-    "AS-079": [
-      "opus",
-      "Regression · Software cost invariants",
-      "All eight tests passed with one transfer per unique digest."
-    ],
-    "AS-080": [
-      "opus",
-      "Regression · Reserve exposure histories",
-      "Integrated and passed regression tests."
-    ],
-    "AS-081": [
-      "opus",
-      "Integration · Selection to series identity",
-      "Integrated with corrected handoff expectations and passed."
-    ],
-    "AS-082": [
-      "opus",
-      "Integration · Synthetic identity rehearsal",
-      "Integrated with corrected handoff expectations and passed."
-    ],
-    "AS-083": [
-      "opus",
-      "Integration · Synthetic decode rehearsal",
-      "Integrated with corrected handoff expectations and passed."
-    ],
-    "AS-084": [
-      "opus",
-      "Integration · Orders and software budgets",
-      "Verified separate scan and setup limits and conflicting cache states."
-    ],
-    "AS-085": [
-      "opus",
-      "Integration · Header identity and memory",
-      "Integrated and passed synthetic checks."
-    ],
-    "AS-086": [
-      "opus",
-      "Integration · Oblique phantom landmarks",
-      "Integrated and passed synthetic checks."
-    ],
-    "AS-087": [
-      "opus",
-      "Integration · Affine to scene comparison",
-      "Integrated and passed synthetic checks."
-    ],
-    "AS-088": [
-      "opus",
-      "Integration · Mask grid provenance",
-      "Integrated with corrected handoff expectations and passed."
-    ],
-    "AS-089": [
-      "opus",
-      "Usage limit · Dec 14, 1:10 pm PT",
-      "Opus reported the five-hour subscription limit. The transfer budget rehearsal produced no draft. Hold this attempt and check access at the next eligible hourly return."
-    ],
-    "AS-090": [
-      "opus",
-      "Integration · Source stream to archive limits",
-      "Rehearse the boundary between AS-027 and AS-028 with synthetic examples."
-    ],
-    "AS-091": [
-      "opus",
-      "Integration · Archive count to identity",
-      "Rehearse the boundary between AS-028 and AS-017 with synthetic examples."
-    ],
-    "AS-092": [
-      "opus",
-      "Integration · Recovery and frozen versions",
-      "Integrated and passed with corrected fixtures."
-    ],
-    "AS-093": [
-      "opus",
-      "Integration · Run normalization to scoring",
-      "Rehearse the boundary between AS-021 and AS-025 with synthetic examples."
-    ],
-    "AS-094": [
-      "opus",
-      "Integration · Structure comparison to scoring",
-      "Rehearse the boundary between AS-022 and AS-023 and AS-025 with synthetic examples."
-    ],
-    "AS-095": [
-      "opus",
-      "Integration · Review versus numerical repeatability",
-      "Rehearse the boundary between AS-024 and AS-025 with synthetic examples."
-    ],
-    "AS-096": [
-      "opus",
-      "Integration · Reserve-case audit trail",
-      "Rehearse the boundary between AS-031 and AS-025 with synthetic examples."
-    ],
-    "AS-097": [
-      "opus",
-      "Integration · Transfer failure to restart",
-      "Rehearse the boundary between AS-027 and AS-020 with synthetic examples."
-    ],
-    "AS-098": [
-      "opus",
-      "Integration · Header geometry rehearsal",
-      "Rehearse the boundary between AS-029 and AS-013 with synthetic examples."
-    ],
-    "AS-099": [
-      "opus",
-      "Integration · Software hashes in run records",
-      "Rehearse the boundary between AS-030 and AS-021 with synthetic examples."
-    ],
-    "AS-100": [
-      "opus",
-      "Integration · Admission rehearsal decision table",
-      "Integrated with corrected handoff expectations and passed."
-    ],
-    "7ba97f6eb252": [
-      "AS-101",
-      "Check interrupted transfer records",
-      "Resolved the saved transfer record mismatch in offline tests. Prepared 33 untouched orders for the next available Opus session."
-    ],
-    "AS-102": [
-      "opus",
-      "Correct oblique coordinate conversion",
-      "Verified scan coordinates and inverse mapping."
-    ],
-    "AS-103": [
-      "opus",
-      "Correct mask grid arithmetic",
-      "Verified exact grid validation and streamed mask overlap."
-    ],
-    "AS-104": [
-      "opus",
-      "Tighten restart evidence",
-      "Verified offline restart decisions and rejection of incomplete evidence."
-    ],
-    "AS-105": [
-      "opus",
-      "Combine synthetic intake decisions",
-      "Checked fail-fast intake. A pass allows visual review only."
-    ],
-    "AS-106": [
-      "opus",
-      "Project the remaining transfer budget",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-107": [
-      "opus",
-      "Verify a fixed candidate manifest",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-108": [
-      "opus",
-      "Cross-check public catalog metadata",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-109": [
-      "opus",
-      "Gate source evidence before selection",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-110": [
-      "opus",
-      "Verify the local instance digest set",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-111": [
-      "opus",
-      "Validate archive to instance mapping",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-112": [
-      "opus",
-      "Sequence slices for independent review",
-      "Integrated after correcting tolerances, input order dependence and jitter arithmetic."
-    ],
-    "AS-113": [
-      "opus",
-      "Check rescale values before display",
-      "Checked signed and unsigned bounds for every stored bit depth from one to sixteen."
-    ],
-    "AS-114": [
-      "opus",
-      "Prepare orientation review positions",
-      "Checked navigation axes, endpoints, extents and centers."
-    ],
-    "AS-115": [
-      "opus",
-      "Validate visual coverage records",
-      "Incomplete coverage fails and uncertainty stays pending."
-    ],
-    "AS-116": [
-      "opus",
-      "Keep the reserve isolated",
-      "Checked that the reserved case cannot be used in development."
-    ],
-    "AS-117": [
-      "opus",
-      "Track exclusions and case replacement",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-118": [
-      "opus",
-      "Reconcile final case slots",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-119": [
-      "opus",
-      "Verify local checkpoint lineage",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-120": [
-      "opus",
-      "Validate evidence before resuming",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-121": [
-      "opus",
-      "Summarize run resources without identifiers",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-122": [
-      "opus",
-      "Keep generated status messages private",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "AS-123": [
-      "opus",
-      "Verify the readiness report",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
-    ],
-    "aae6a4e22e9e": [
-      "AS-124",
-      "Synthetic intake review",
-      "Verify candidate selection, scan identity and memory estimates locally."
-    ],
-    "efc096d73f88": [
-      "AS-125",
-      "Project storage and public catalog",
-      "Check the 1 TB ceiling, available space and official public catalog files."
-    ],
-    "d090a495ffac": [
-      "AS-126",
-      "Pilot readers and project autonomy",
-      "Keep work moving under standing approval and verify the public catalog in isolation."
-    ],
-    "c007b3f25696": [
-      "AS-127",
-      "First public case preflight",
-      "Verify the source, eligibility rules, file count and size before transferring any scans."
-    ],
-    "1db28f26cefa": [
-      "AS-128",
-      "Prepare the next Opus work window",
-      "Estimate available work from actual durations and fill gaps in integration coverage."
-    ],
-    "AS-129": [
-      "opus",
-      "Rank integrity before selection",
-      "Change an opaque series while retaining rank and key. Show why selection alone misses this and require the seeded key check before choosing. Include a legal subject skip after rejection."
-    ],
-    "AS-130": [
-      "opus",
-      "Frozen order and updated catalog",
-      "Compare a valid ranked subset against a second inventory in different order. Change study, release or count without changing the rank hash. Require the independent catalog match."
-    ],
-    "AS-131": [
-      "opus",
-      "Catalog disagreement and capacity",
-      "Use an exact capacity boundary including integer reservation. Change reported size only on the second source. A cheaper estimate must never turn disagreement into permission to transfer."
-    ],
-    "AS-132": [
-      "opus",
-      "Next rank and remaining allowance",
-      "Compare the planned prefix to the next chosen rank for consistent histories. Include an unfinished attempt, a charged failure and a prior rejection. Explicitly distinguish retry and rejection."
-    ],
-    "AS-133": [
-      "opus",
-      "Prior charges and capacity",
-      "Build shared synthetic receipt data. Confirm reservation and spent totals agree for interrupted, failed and received cases. A forged spend or ambiguous state cannot lead to clearance."
-    ],
-    "AS-134": [
-      "opus",
-      "Budget before stream consumption",
-      "Prove a no-fit plan makes zero reader calls. For a valid plan separate reserved overhead from actual payload. Instrument read limits and early EOF with a pure memory reader."
-    ],
-    "AS-135": [
-      "opus",
-      "Catalog record and header identity",
-      "Pass a matched series and study pair into the identity plan. Vary counts, study and unexpected instances without changing other records. Catalog success cannot replace header verification."
-    ],
-    "AS-136": [
-      "opus",
-      "Source eligibility after catalog agreement",
-      "A pair of identical inventories may still be restricted or from the wrong release. Build evidence from explicit flags and require both checks. Test A and the defaced reserve C."
-    ],
-    "AS-137": [
-      "opus",
-      "Stream bytes to object digests",
-      "Read several tiny objects in distinct chunk sizes and compute SHA-256 for each receipt. Detect equal-size corruption, missing members, early EOF and a valid permutation."
-    ],
-    "AS-138": [
-      "opus",
-      "Inventory to extracted sizes",
-      "Project only names and sizes after a valid archive plan. Distinguish acceptable compression from wrong expanded sizes, collisions and substitutions. No archive or disk access."
-    ],
-    "AS-139": [
-      "opus",
-      "Mapping to digest comparison",
-      "Use an exact name-to-instance map and independently pinned expected digests. Show that exchanging same-size contents can pass structural reconciliation but must fail the checksum comparison."
-    ],
-    "AS-140": [
-      "opus",
-      "Source fingerprint and event chain",
-      "Bind a canonical matched member digest to the first event input. Alter one object and recompute a self-consistent history. Demonstrate why comparison to the independently recorded root is essential."
-    ],
-    "AS-141": [
-      "opus",
-      "Shuffled slices to physical order",
-      "Integrated with corrected handoff expectations and passed."
-    ],
-    "AS-142": [
-      "opus",
-      "Physical ordering and navigation",
-      "Integrated with corrected handoff expectations and passed."
-    ],
-    "AS-143": [
-      "opus",
-      "Per-slice scale after reordering",
-      "Integrated with corrected handoff expectations and passed."
-    ],
-    "AS-144": [
-      "opus",
-      "Byte budget and numeric range",
-      "Integrated and passed after aligning the handoff tests."
-    ],
-    "AS-145": [
-      "opus",
-      "Identity gate short circuit",
-      "Integrated and passed the identity handoff checks."
-    ],
-    "AS-146": [
-      "opus",
-      "Budget gate and review handoff",
-      "Integrated and passed after aligning the handoff tests."
-    ],
-    "AS-147": [
-      "opus",
-      "Review readiness and coverage",
-      "Integrated and passed after aligning the handoff tests."
-    ],
-    "AS-148": [
-      "opus",
-      "Navigation never supplies review evidence",
-      "Integrated and passed after aligning the handoff tests."
-    ],
-    "AS-149": [
-      "opus",
-      "Release evidence and roster lock",
-      "Map independently validated terms to the corresponding roster slot. Mutate reserve defacing or license while the other two sources remain valid. Demonstrate distinct-case checks remain necessary even with valid terms."
-    ],
-    "AS-150": [
-      "opus",
-      "Coverage evidence and case lock",
-      "Vary the reserve chest and abdominal assessments independently. Bind only explicitly reviewed complete observations to the corresponding candidate fields. Unknown and rejected views cannot yield a locked roster."
-    ],
-    "AS-151": [
-      "opus",
-      "Exclusions and replacement rank",
-      "Compare rejected pre-freeze events with sequential slot replacement. Exercise two exclusions, duplicate history and a post-freeze failure. Prove selection by itself cannot allow a frozen replacement."
-    ],
-    "AS-152": [
-      "opus",
-      "Case roster to readiness",
-      "Use three synthetic slot candidates with explicit unique provenance. Require a complete roster check before marking the case lock flag. Exercise missing cases, duplicated study, optional worker and denied budget."
-    ],
-    "AS-153": [
-      "opus",
-      "Freeze history and reserve policy",
-      "Integrated and passed after aligning the handoff tests."
-    ],
-    "AS-154": [
-      "opus",
-      "Checkpoint lineage and actual inventory",
-      "Derive matching stage receipts for a chain prefix. Delete a middle output while its receipt and event remain valid. Verify downstream invalidation and distinguish an unstarted suffix from a gap."
-    ],
-    "AS-155": [
-      "opus",
-      "Recovery state on the dashboard",
-      "Exercise a missing output, stale downstream artifacts and a partial prefix. Convert only fixed fields to user status. A held stage cannot display complete, expose the observed digest or claim replay."
-    ],
-    "AS-156": [
-      "opus",
-      "Resource coverage and progress display",
-      "Simulate partial stage measurements, unknown GPU and very large counters. Keep elapsed time and resource peaks distinct from progress counts. Ensure safe status with no raw measurements leaking."
-    ],
-    "AS-157": [
-      "opus",
-      "Setup allowance and readiness",
-      "Use failed prior downloads and hash-verified reuse at the exact software allowance edge. Distinguish an approved limit from a plan that fits. No approval should be inferred from small or zero cost."
-    ],
-    "AS-158": [
-      "opus",
-      "Permitted reserve screening",
-      "Integrated and passed after aligning the handoff tests."
-    ],
-    "c8d97367a20e": [
-      "AS-159",
-      "Resume technical reviews",
-      "Start one subscription worker and verify the first returned assignment after the reset."
-    ],
-    "e615db7c978e": [
-      "AS-160",
-      "Automatic Opus recovery",
-      "Resume untouched orders after verified subscription resets, independently of Codex."
-    ],
-    "3da41593ebf4": [
-      "AS-161",
-      "First public series intake",
-      "All 251 files verified locally. Technical checks passed. Visual coverage awaits review."
-    ],
-    "AS-162": [
-      "opus",
-      "Verify the first series transfer boundary",
-      "Design an in-memory fault-injection unittest suite for chunks(entries, get, hashes)."
-    ],
-    "AS-163": [
-      "opus",
-      "Check byte offsets on local reopen",
-      "Implement offsets(lengths, extent, cap) for an ordered single-series container."
-    ],
-    "AS-164": [
-      "opus",
-      "Normalize technical header fields",
-      "Design a plain-dictionary normalizer for raw technical tag values represented by strings, ints and lists."
-    ],
-    "AS-165": [
-      "opus",
-      "Check synthetic implicit and explicit encodings",
-      "Design reproducible tiny in-memory DICOM fixtures using pydicom 3."
-    ],
-    "AS-166": [
-      "opus",
-      "Rehearse signed stored-value conversion",
-      "Implement a pure reference oracle decode_word(word,stored,signed,slope,intercept)."
-    ],
-    "AS-167": [
-      "opus",
-      "Calibrate orthogonal preview orientation",
-      "Implement pure plane_indices(shape,plane,index) returning dimensions and a coordinate mapping function for a z,y,x stack."
-    ],
-    "AS-168": [
-      "opus",
-      "Verify preview intensity mapping",
-      "Implement display_copy(samples, low, high) mapping a finite list of already scaled synthetic values to grayscale integers 0."
-    ],
-    "AS-169": [
-      "opus",
-      "Audit visual review evidence binding",
-      "Verified that changed sources, configuration and views invalidate prior evidence."
-    ],
-    "AS-170": [
-      "opus",
-      "Verify source stack to preview correspondence",
-      "Build a tiny asymmetric synthetic z,y,x volume with per-slice slopes/intercepts and shuffled physical input."
-    ],
-    "3463d316307f": [
-      "AS-171",
-      "Refresh engineering assignments",
-      "Prepare bounded synthetic work for the transition from local image review to an editable model."
-    ],
-    "AS-172": [
-      "opus",
-      "Decode packed signed rows",
-      "Alternate pad bits, byte boundaries and asymmetric ramp to catch transposition."
-    ],
-    "AS-173": [
-      "opus",
-      "Keep rescaling paired with position",
-      "Reverse order, shuffle and change only the middle transform. Detect applying the first slope to all."
-    ],
-    "AS-174": [
-      "opus",
-      "Check source to output sample equality",
-      "Include corners, interior asymmetric impulse, negative indexing and one sample just beyond tolerance."
-    ],
-    "AS-175": [
-      "opus",
-      "Physical preview aspect correction",
-      "Check transposed grids, anisotropic pixels, rational half ties and extreme ratios."
-    ],
-    "AS-176": [
-      "opus",
-      "Map preview selections back to voxels",
-      "Verify half-open border, non-square scaling, downsampling and an even center tie."
-    ],
-    "AS-177": [
-      "opus",
-      "Prepare synchronized crosshairs",
-      "Use noncubic shapes, edge positions and all three inverse reconstructions."
-    ],
-    "AS-178": [
-      "opus",
-      "Create privacy-safe grayscale review frames",
-      "Independently parse lengths, CRCs, decoded samples, odd widths and no ancillary chunks."
-    ],
-    "AS-179": [
-      "opus",
-      "Bind scan spacing to output grid",
-      "Tilted handed basis, unequal scales, nonzero origin, orthonormality within 1e-6 and cell-center convention."
-    ],
-    "AS-180": [
-      "opus",
-      "Audit redundant coordinate metadata",
-      "Allow small roundoff, catch accumulated drift across long extent, near-coincident reflected tiny grid and offsets."
-    ],
-    "AS-181": [
-      "opus",
-      "Protect orientation on lossless grid permutations",
-      "Generate all 48 signed permutations, check inverse and anisotropic examples."
-    ],
-    "AS-182": [
-      "opus",
-      "Match segmentation labels to objects",
-      "Permute numeric IDs, unknown codes, same-count side swaps and empty masks. Count cannot prove side identity."
-    ],
-    "AS-183": [
-      "opus",
-      "Flag masks touching the volume edge",
-      "Singleton dimensions count both opposing faces, asymmetric reversed indices, edge and interior points."
-    ],
-    "AS-184": [
-      "opus",
-      "Track disconnected mask components",
-      "Diagonal contacts, sparse huge shape, thin bridge, permutation, no silent cleanup."
-    ],
-    "AS-185": [
-      "opus",
-      "Quantify per-plane contour overlays",
-      "Diagonal contact, hollow shape, single row, borders and translation inside margin."
-    ],
-    "AS-186": [
-      "opus",
-      "Bind exported voxel faces to the scanner grid",
-      "Opposing face midpoints, neighboring shared faces and anisotropic physical scaling."
-    ],
-    "AS-187": [
-      "opus",
-      "Inspect raw triangle mesh topology",
-      "Tetrahedron, removed face, flipped face and three-way shared edge. No geometry repair."
-    ],
-    "AS-188": [
-      "opus",
-      "Check mesh area and signed orientation",
-      "Translated tetrahedron, winding reversal and independent quadratic/cubic scale laws."
-    ],
-    "AS-189": [
-      "opus",
-      "Verify immutable raw mesh content",
-      "Golden asymmetric coordinates, face order and winding change, negative zero equality and axis mutation."
-    ],
-    "AS-190": [
-      "opus",
-      "Convert raw model coordinates for Blender",
-      "Prove shared relative offsets, no reflection, exact scale direction, origin translation and invalid shape."
-    ],
-    "AS-191": [
-      "opus",
-      "Check three editable object bindings",
-      "Test Blender-style numeric suffixes, lost object, swapped digest, linked mesh data and hidden objects."
-    ],
-    "AS-192": [
-      "opus",
-      "Measure ruler consistency after reopening",
-      "Tiny mirrored tetrahedron even below tolerance, meters-versus-mm error, threshold equality and asymmetry."
-    ],
-    "AS-193": [
-      "opus",
-      "Compose non-destructive overlay pixels",
-      "Check unaltered source, background pixels, opacity endpoints, foreground boundaries and no wrapping."
-    ],
-    "AS-194": [
-      "opus",
-      "Independent tests · Decode packed signed rows",
-      "Alternate pad bits, byte boundaries and asymmetric ramp to catch transposition."
-    ],
-    "AS-195": [
-      "opus",
-      "Independent tests · Keep rescaling paired with position",
-      "Reverse order, shuffle and change only the middle transform. Detect applying the first slope to all."
-    ],
-    "AS-196": [
-      "opus",
-      "Independent tests · Check source to output sample equality",
-      "Include corners, interior asymmetric impulse, negative indexing and one sample just beyond tolerance."
-    ],
-    "AS-197": [
-      "opus",
-      "Independent tests · Physical preview aspect correction",
-      "Check transposed grids, anisotropic pixels, rational half ties and extreme ratios."
-    ],
-    "AS-198": [
-      "opus",
-      "Independent tests · Map preview selections back to voxels",
-      "Verify half-open border, non-square scaling, downsampling and an even center tie."
-    ],
-    "AS-199": [
-      "opus",
-      "Independent tests · Prepare synchronized crosshairs",
-      "Use noncubic shapes, edge positions and all three inverse reconstructions."
-    ],
-    "AS-200": [
-      "opus",
-      "Independent tests · Create privacy-safe grayscale review frames",
-      "Independently parse lengths, CRCs, decoded samples, odd widths and no ancillary chunks."
-    ],
-    "AS-201": [
-      "opus",
-      "Independent tests · Bind scan spacing to output grid",
-      "Tilted handed basis, unequal scales, nonzero origin, orthonormality within 1e-6 and cell-center convention."
-    ],
-    "AS-202": [
-      "opus",
-      "Independent tests · Audit redundant coordinate metadata",
-      "Allow small roundoff, catch accumulated drift across long extent, near-coincident reflected tiny grid and offsets."
-    ],
-    "AS-203": [
-      "opus",
-      "Independent tests · Protect orientation on lossless grid permutations",
-      "Generate all 48 signed permutations, check inverse and anisotropic examples."
-    ],
-    "AS-204": [
-      "opus",
-      "Independent tests · Match segmentation labels to objects",
-      "Permute numeric IDs, unknown codes, same-count side swaps and empty masks. Count cannot prove side identity."
-    ],
-    "AS-205": [
-      "opus",
-      "Independent tests · Flag masks touching the volume edge",
-      "Singleton dimensions count both opposing faces, asymmetric reversed indices, edge and interior points."
-    ],
-    "AS-206": [
-      "opus",
-      "Independent tests · Track disconnected mask components",
-      "Diagonal contacts, sparse huge shape, thin bridge, permutation, no silent cleanup."
-    ],
-    "AS-207": [
-      "opus",
-      "Independent tests · Quantify per-plane contour overlays",
-      "Diagonal contact, hollow shape, single row, borders and translation inside margin."
-    ],
-    "AS-208": [
-      "opus",
-      "Independent tests · Bind exported voxel faces to the scanner grid",
-      "Opposing face midpoints, neighboring shared faces and anisotropic physical scaling."
-    ],
-    "AS-209": [
-      "opus",
-      "Independent tests · Inspect raw triangle mesh topology",
-      "Tetrahedron, removed face, flipped face and three-way shared edge. No geometry repair."
-    ],
-    "AS-210": [
-      "opus",
-      "Independent tests · Check mesh area and signed orientation",
-      "Translated tetrahedron, winding reversal and independent quadratic/cubic scale laws."
-    ],
-    "AS-211": [
-      "opus",
-      "Independent tests · Verify immutable raw mesh content",
-      "Golden asymmetric coordinates, face order and winding change, negative zero equality and axis mutation."
-    ],
-    "AS-212": [
-      "opus",
-      "Independent tests · Convert raw model coordinates for Blender",
-      "Prove shared relative offsets, no reflection, exact scale direction, origin translation and invalid shape."
-    ],
-    "AS-213": [
-      "opus",
-      "Independent tests · Check three editable object bindings",
-      "Test Blender-style numeric suffixes, lost object, swapped digest, linked mesh data and hidden objects."
-    ],
-    "AS-214": [
-      "opus",
-      "Independent tests · Measure ruler consistency after reopening",
-      "Tiny mirrored tetrahedron even below tolerance, meters-versus-mm error, threshold equality and asymmetry."
-    ],
-    "AS-215": [
-      "opus",
-      "Independent tests · Compose non-destructive overlay pixels",
-      "Check unaltered source, background pixels, opacity endpoints, foreground boundaries and no wrapping."
-    ],
-    "AS-216": [
-      "opus",
-      "Integration · Stored values to scaled stack",
-      "Check stored values to scaled stack with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-217": [
-      "opus",
-      "Integration · Sorted volume sample checks",
-      "Check sorted volume sample checks with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-218": [
-      "opus",
-      "Integration · Display footprint to voxel index",
-      "Check display footprint to voxel index with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-219": [
-      "opus",
-      "Integration · Crosshair selection round trip",
-      "Check crosshair selection round trip with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-220": [
-      "opus",
-      "Integration · Cross-plane sample agreement",
-      "Check cross-plane sample agreement with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-221": [
-      "opus",
-      "Integration · Affine consistency at corners",
-      "Check affine consistency at corners with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-222": [
-      "opus",
-      "Integration · Physical coordinate preservation",
-      "Check physical coordinate preservation with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-223": [
-      "opus",
-      "Integration · Label-specific clipping flags",
-      "Check label-specific clipping flags with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-224": [
-      "opus",
-      "Integration · Disconnected edge fragments",
-      "Check disconnected edge fragments with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-225": [
-      "opus",
-      "Integration · Contour overlay preserves source",
-      "Check contour overlay preserves source with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-226": [
-      "opus",
-      "Integration · Half-voxel physical landmarks",
-      "Check half-voxel physical landmarks with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-227": [
-      "opus",
-      "Integration · Closed mesh before measurement",
-      "Check closed mesh before measurement with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-228": [
-      "opus",
-      "Integration · Physical units across export",
-      "Check physical units across export with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-229": [
-      "opus",
-      "Integration · Digest provenance after reopen",
-      "Check digest provenance after reopen with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "AS-230": [
-      "opus",
-      "Integration · Landmark displacement in Blender",
-      "Check landmark displacement in blender with asymmetric examples, deliberate faults and independent expected values."
-    ],
-    "6329829b4b9e": [
-      "AS-231",
-      "Local three-plane viewer",
-      "Verified all 65,798,144 samples. Three linked local views are ready for coverage review."
-    ],
-    "da1acd0f4f7a": [
-      "AS-232",
-      "Clear the geometry review backlog",
-      "Verify transform, mask and landmark calculations against independent tests before using them in Blender."
-    ],
-    "8b774125dde2": [
-      "AS-233",
-      "From synthetic slices to editable art",
-      "Verify three geometric shapes after a Blender save and reopen."
-    ],
-    "27d2c4fb7048": [
-      "AS-234",
-      "Review the scan handoff",
-      "Verify synthetic case identity, slice order, scaling and memory checks."
-    ],
-    "44ec400be0a0": [
-      "AS-235",
-      "Protect the reserved case",
-      "Separate technical readiness from human review and verify when the third case can be used."
-    ],
-    "f8a75a7a5526": [
-      "AS-236",
-      "Verify setup capacity",
-      "Check software receipts and count remaining setup bytes separately from scan transfers."
-    ],
-    "9b191a409aeb": [
-      "AS-237",
-      "Prepare offline CPU setup",
-      "Review the segmentation package and stage independent software and privacy checks."
-    ],
-    "AS-238": [
-      "opus",
-      "Check pinned release selection",
-      "Select the exact wheel from an already filtered release."
-    ],
-    "AS-239": [
-      "opus",
-      "Verify source and staged wheel agreement",
-      "Compare release information and local artifact evidence."
-    ],
-    "AS-240": [
-      "opus",
-      "Check the dependency graph",
-      "Find missing or unused packages before installing anything."
-    ],
-    "AS-241": [
-      "opus",
-      "Compare a frozen package inventory",
-      "Detect drift from the selected software versions."
-    ],
-    "AS-242": [
-      "opus",
-      "Verify wheel member receipts",
-      "Check all expected member sizes and hashes before use."
-    ],
-    "AS-243": [
-      "opus",
-      "Reconcile setup transfer attempts",
-      "Charge partial and interrupted transfers before estimating remaining capacity."
-    ],
-    "AS-244": [
-      "opus",
-      "Estimate peak installation space",
-      "Account for temporary extraction and retained archives separately."
-    ],
-    "AS-245": [
-      "opus",
-      "Validate a complete model inventory",
-      "Prevent a missing model component from triggering a later download."
-    ],
-    "AS-246": [
-      "opus",
-      "Check local-only configuration evidence",
-      "Refuse settings that would permit telemetry or automatic downloads."
-    ],
-    "AS-247": [
-      "opus",
-      "Evaluate an offline smoke test",
-      "Separate declared settings from observed runtime behavior."
-    ],
-    "AS-248": [
-      "opus",
-      "Bind segmentation outputs to the run",
-      "Ensure all three model outputs use the same input and settings."
-    ],
-    "AS-249": [
-      "opus",
-      "Check reproducibility of setup records",
-      "Detect configuration and weight changes between repeat runs."
-    ],
-    "AS-250": [
-      "opus",
-      "Tests · Check pinned release selection",
-      "Select the exact wheel from an already filtered release."
-    ],
-    "AS-251": [
-      "opus",
-      "Tests · Verify source and staged wheel agreement",
-      "Compare release information and local artifact evidence."
-    ],
-    "AS-252": [
-      "opus",
-      "Tests · Check the dependency graph",
-      "Find missing or unused packages before installing anything."
-    ],
-    "AS-253": [
-      "opus",
-      "Tests · Compare a frozen package inventory",
-      "Detect drift from the selected software versions."
-    ],
-    "AS-254": [
-      "opus",
-      "Tests · Verify wheel member receipts",
-      "Check all expected member sizes and hashes before use."
-    ],
-    "AS-255": [
-      "opus",
-      "Tests · Reconcile setup transfer attempts",
-      "Charge partial and interrupted transfers before estimating remaining capacity."
-    ],
-    "AS-256": [
-      "opus",
-      "Tests · Estimate peak installation space",
-      "Account for temporary extraction and retained archives separately."
-    ],
-    "AS-257": [
-      "opus",
-      "Tests · Validate a complete model inventory",
-      "Prevent a missing model component from triggering a later download."
-    ],
-    "AS-258": [
-      "opus",
-      "Tests · Check local-only configuration evidence",
-      "Refuse settings that would permit telemetry or automatic downloads."
-    ],
-    "AS-259": [
-      "opus",
-      "Tests · Evaluate an offline smoke test",
-      "Separate declared settings from observed runtime behavior."
-    ],
-    "AS-260": [
-      "opus",
-      "Tests · Bind segmentation outputs to the run",
-      "Ensure all three model outputs use the same input and settings."
-    ],
-    "AS-261": [
-      "opus",
-      "Tests · Check reproducibility of setup records",
-      "Detect configuration and weight changes between repeat runs."
-    ],
-    "AS-262": [
-      "opus",
-      "Integration · Release to verified artifact",
-      "Only match the selected candidate to the observed file. A yanked or lower-ranked file must fail."
-    ],
-    "AS-263": [
-      "opus",
-      "Integration · Release pins to dependency closure",
-      "Construct the pins from matched synthetic records, then detect missing transitive packages."
-    ],
-    "AS-264": [
-      "opus",
-      "Integration · Dependency closure to installed inventory",
-      "Keep a shared dependency once and detect installed drift after the graph passes."
-    ],
-    "AS-265": [
-      "opus",
-      "Integration · Installed packages to repeat profile",
-      "Verify the inventory before fingerprinting and exercise two package versions and stale local records."
-    ],
-    "AS-266": [
-      "opus",
-      "Integration · Member receipts to model completeness",
-      "Compare each observed model payload with an expected member record, then demand the full verified component set."
-    ],
-    "AS-267": [
-      "opus",
-      "Integration · Setup capacity and temporary space",
-      "Supply separate network and disk limits. Make each fail alone while the other has spare capacity."
-    ],
-    "AS-268": [
-      "opus",
-      "Integration · Selected size to transfer receipts",
-      "Use the selected artifact size as expected bytes. Preserve previous failures and reject a wrong final count."
-    ],
-    "AS-269": [
-      "opus",
-      "Integration · Model inventory to repeat profile",
-      "After matching components, verify the resulting profile changes if a refreshed component is deliberately repinned."
-    ],
-    "AS-270": [
-      "opus",
-      "Integration · Declared privacy and observed isolation",
-      "Require both checks independently. An apparently clean run cannot repair a permissive setting."
-    ],
-    "AS-271": [
-      "opus",
-      "Integration · Smoke test to output binding",
-      "Require the same three digests across observations and bound outputs even when each component separately passes."
-    ],
-    "AS-272": [
-      "opus",
-      "Integration · Frozen settings to output provenance",
-      "Use the setup profile as config. Detect stale artifacts made with a different thread count."
-    ],
-    "AS-273": [
-      "opus",
-      "Integration · Dependency graph to frozen settings",
-      "Validate reachability before building a profile. Compare reordered roots, dependency changes that change pin membership and an unused pin."
-    ],
-    "b6db422d92ac": [
-      "AS-274",
-      "Check CPU dependencies",
-      "Extend the approved queue and verify CPU package metadata before installation."
-    ],
-    "a54d751c2ad0": [
-      "AS-276",
-      "Resolve CPU package requirements",
-      "Verify compatible releases and prepare software integration checks."
-    ],
-    "AS-277": [
-      "opus",
-      "Check mask array layout",
-      "Verify the intended byte order before mesh extraction."
-    ],
-    "AS-278": [
-      "opus",
-      "Measure mask bounds",
-      "Compare first and last occupied voxel coordinates."
-    ],
-    "AS-279": [
-      "opus",
-      "Preserve crops on restoration",
-      "Restore a cropped label to a full grid without rescaling."
-    ],
-    "AS-280": [
-      "opus",
-      "Check multi-label separation",
-      "Detect overlapping labels without altering either surface."
-    ],
-    "AS-281": [
-      "opus",
-      "Summarize occupied slices",
-      "Verify the planes used for interactive overlay review."
-    ],
-    "AS-282": [
-      "opus",
-      "Check boundary voxel faces",
-      "Measure voxel exposed faces independently of the mesh."
-    ],
-    "AS-283": [
-      "opus",
-      "Calculate physical reference area",
-      "Cross-check anisotropic surface units on calibration blocks."
-    ],
-    "AS-284": [
-      "opus",
-      "Verify volume preservation",
-      "Check voxel occupancy against reference physical volume."
-    ],
-    "AS-285": [
-      "opus",
-      "Compare slice placement",
-      "Detect a translation hidden by aggregate overlap statistics."
-    ],
-    "AS-286": [
-      "opus",
-      "Rehearse reversible axis changes",
-      "Preserve all binary samples through storage axis changes."
-    ],
-    "AS-287": [
-      "opus",
-      "Trace intentional label remapping",
-      "Convert a tiny integer label volume to separate editable structure masks."
-    ],
-    "AS-288": [
-      "opus",
-      "Check crop margins",
-      "Measure retained background around a model before surface extraction."
-    ],
-    "AS-289": [
-      "opus",
-      "Validate surface cell selection",
-      "Identify only cells where interpolation can cross the boundary."
-    ],
-    "AS-290": [
-      "opus",
-      "Cross-check mesh sampling",
-      "Check how cell corners are numbered for surface extraction."
-    ],
-    "AS-291": [
-      "opus",
-      "Create a minimal lossless crop",
-      "Extract a tight crop and record its original lower corner."
-    ],
-    "AS-292": [
-      "opus",
-      "Validate ordered slice transforms",
-      "Ensure per-slice changes survive reconstruction."
-    ],
-    "AS-293": [
-      "opus",
-      "Check threshold convention",
-      "Make the synthetic calibration threshold reproducible."
-    ],
-    "AS-294": [
-      "opus",
-      "Tests · Check mask array layout",
-      "Verify the intended byte order before mesh extraction."
-    ],
-    "AS-295": [
-      "opus",
-      "Tests · Measure mask bounds",
-      "Compare first and last occupied voxel coordinates."
-    ],
-    "AS-296": [
-      "opus",
-      "Tests · Preserve crops on restoration",
-      "Restore a cropped label to a full grid without rescaling."
-    ],
-    "AS-297": [
-      "opus",
-      "Tests · Check multi-label separation",
-      "Detect overlapping labels without altering either surface."
-    ],
-    "AS-298": [
-      "opus",
-      "Tests · Summarize occupied slices",
-      "Verify the planes used for interactive overlay review."
-    ],
-    "AS-299": [
-      "opus",
-      "Tests · Check boundary voxel faces",
-      "Measure voxel exposed faces independently of the mesh."
-    ],
-    "AS-300": [
-      "opus",
-      "Tests · Calculate physical reference area",
-      "Cross-check anisotropic surface units on calibration blocks."
-    ],
-    "AS-301": [
-      "opus",
-      "Tests · Verify volume preservation",
-      "Check voxel occupancy against reference physical volume."
-    ],
-    "AS-302": [
-      "opus",
-      "Tests · Compare slice placement",
-      "Detect a translation hidden by aggregate overlap statistics."
-    ],
-    "AS-303": [
-      "opus",
-      "Tests · Rehearse reversible axis changes",
-      "Preserve all binary samples through storage axis changes."
-    ],
-    "AS-304": [
-      "opus",
-      "Tests · Trace intentional label remapping",
-      "Convert a tiny integer label volume to separate editable structure masks."
-    ],
-    "AS-305": [
-      "opus",
-      "Tests · Check crop margins",
-      "Measure retained background around a model before surface extraction."
-    ],
-    "AS-306": [
-      "opus",
-      "Tests · Validate surface cell selection",
-      "Identify only cells where interpolation can cross the boundary."
-    ],
-    "AS-307": [
-      "opus",
-      "Tests · Cross-check mesh sampling",
-      "Check how cell corners are numbered for surface extraction."
-    ],
-    "AS-308": [
-      "opus",
-      "Tests · Create a minimal lossless crop",
-      "Extract a tight crop and record its original lower corner."
-    ],
-    "AS-309": [
-      "opus",
-      "Tests · Validate ordered slice transforms",
-      "Ensure per-slice changes survive reconstruction."
-    ],
-    "AS-310": [
-      "opus",
-      "Tests · Check threshold convention",
-      "Make the synthetic calibration threshold reproducible."
-    ],
-    "AS-311": [
-      "opus",
-      "Integration · Raw layout to bounds",
-      "Detect wrong stride despite equal voxel counts."
-    ],
-    "AS-312": [
-      "opus",
-      "Integration · Raw layout to occupied planes",
-      "Test asymmetric ramps and truncated input."
-    ],
-    "AS-313": [
-      "opus",
-      "Integration · Bounds to retained margins",
-      "Detect off-by-one upper-bound mistakes."
-    ],
-    "AS-314": [
-      "opus",
-      "Integration · Crop and restore round trip",
-      "Require bitwise equality and independent crop limits."
-    ],
-    "AS-315": [
-      "opus",
-      "Integration · Separation after label splitting",
-      "Verify disjoint labels and a deliberate overlap after corruption."
-    ],
-    "AS-316": [
-      "opus",
-      "Integration · Label to physical centroid",
-      "Detect swapped structure codes with unchanged union."
-    ],
-    "AS-317": [
-      "opus",
-      "Integration · Exposed faces to physical area",
-      "Check a cuboid against a direct formula and add an internal cavity."
-    ],
-    "AS-318": [
-      "opus",
-      "Integration · Volume after axis permutation",
-      "Permute spacing with the mask and verify independent expected volume."
-    ],
-    "AS-319": [
-      "opus",
-      "Integration · Plane counts after transposition",
-      "Verify relabeling each axis and inverse transposition."
-    ],
-    "AS-320": [
-      "opus",
-      "Integration · Interpolation cell patterns",
-      "Verify every mixed cell and its complemented code on tiny grids."
-    ],
-    "AS-321": [
-      "opus",
-      "Integration · Scaled slices to calibration mask",
-      "Show a wrongly global transform changes foreground positions."
-    ],
-    "AS-322": [
-      "opus",
-      "Integration · Threshold to interpolation cells",
-      "Check constant fields, equality and a sloped field."
-    ],
-    "AS-323": [
-      "opus",
-      "Integration · Cropped centroid offset",
-      "Translate the local centroid back by the crop offset times spacing."
-    ],
-    "AS-324": [
-      "opus",
-      "Integration · Exposed faces after restoration",
-      "Zero padding cannot change the number of exposed faces."
-    ],
-    "AS-325": [
-      "opus",
-      "Integration · Independent crops by label",
-      "Check each crop remains associated with its own label when extents overlap."
-    ],
-    "b197d7955e86": [
-      "AS-326",
-      "Verify the CPU segmentation environment",
-      "Check package integrity and test isolated offline installation without scans."
-    ],
-    "146a8d6a33dd": [
-      "AS-327",
-      "Verify model sources",
-      "Check public model files and prepare an isolated synthetic CPU test."
-    ],
-    "AS-328": [
-      "opus",
-      "Check model part routing",
-      "Verify the requested targets resolve to installed parts."
-    ],
-    "AS-329": [
-      "opus",
-      "Validate model folders",
-      "Ensure the expected checkpoint set is present once."
-    ],
-    "AS-330": [
-      "opus",
-      "Check synthetic crop offsets",
-      "Verify spatial placement of an automatically selected crop."
-    ],
-    "AS-331": [
-      "opus",
-      "Map sparse labels back to source",
-      "Verify that automatic cropping preserves voxel identity."
-    ],
-    "AS-332": [
-      "opus",
-      "Check categorical resampling",
-      "Preserve integer labels when changing sampling density."
-    ],
-    "AS-333": [
-      "opus",
-      "Verify center-aligned resampling",
-      "Account for half-voxel shifts in changed spacing."
-    ],
-    "AS-334": [
-      "opus",
-      "Check synthetic inference outputs",
-      "Require actual masks before claiming reconstruction."
-    ],
-    "AS-335": [
-      "opus",
-      "Reconcile emitted label volumes",
-      "Compare model labels and split object counts."
-    ],
-    "AS-336": [
-      "opus",
-      "Check evidence of network isolation",
-      "Test that missing privacy evidence cannot count as success."
-    ],
-    "AS-337": [
-      "opus",
-      "Check run resource samples",
-      "Calculate resource peaks for CPU workflow stages."
-    ],
-    "AS-338": [
-      "opus",
-      "Compare inference repeat manifests",
-      "Separate exact reproducibility from changing timing."
-    ],
-    "AS-339": [
-      "opus",
-      "Check simulated inference timeouts",
-      "Ensure stopped processes cannot yield accepted output."
-    ],
-    "AS-340": [
-      "opus",
-      "Tests · Check model part routing",
-      "Verify the requested targets resolve to installed parts."
-    ],
-    "AS-341": [
-      "opus",
-      "Tests · Validate model folders",
-      "Ensure the expected checkpoint set is present once."
-    ],
-    "AS-342": [
-      "opus",
-      "Tests · Check synthetic crop offsets",
-      "Verify spatial placement of an automatically selected crop."
-    ],
-    "AS-343": [
-      "opus",
-      "Tests · Map sparse labels back to source",
-      "Verify that automatic cropping preserves voxel identity."
-    ],
-    "AS-344": [
-      "opus",
-      "Tests · Check categorical resampling",
-      "Preserve integer labels when changing sampling density."
-    ],
-    "AS-345": [
-      "opus",
-      "Tests · Verify center-aligned resampling",
-      "Account for half-voxel shifts in changed spacing."
-    ],
-    "AS-346": [
-      "opus",
-      "Tests · Check synthetic inference outputs",
-      "Require actual masks before claiming reconstruction."
-    ],
-    "AS-347": [
-      "opus",
-      "Tests · Reconcile emitted label volumes",
-      "Compare model labels and split object counts."
-    ],
-    "AS-348": [
-      "opus",
-      "Tests · Check evidence of network isolation",
-      "Test that missing privacy evidence cannot count as success."
-    ],
-    "AS-349": [
-      "opus",
-      "Tests · Check run resource samples",
-      "Calculate resource peaks for CPU workflow stages."
-    ],
-    "AS-350": [
-      "opus",
-      "Tests · Compare inference repeat manifests",
-      "Separate exact reproducibility from changing timing."
-    ],
-    "AS-351": [
-      "opus",
-      "Tests · Check simulated inference timeouts",
-      "Ensure stopped processes cannot yield accepted output."
-    ],
-    "AS-352": [
-      "opus",
-      "Integration · Active parts and checkpoint set",
-      "Match requested targets to only the necessary synthetic components."
-    ],
-    "AS-353": [
-      "opus",
-      "Integration · Reconstruction after cropping",
-      "Compare local indices mapped through crop affine against original world coordinates."
-    ],
-    "AS-354": [
-      "opus",
-      "Integration · Resampled voxel centers",
-      "Use new grid physical positions to verify nearest source voxels including ties."
-    ],
-    "AS-355": [
-      "opus",
-      "Integration · Crop then change spacing",
-      "Preserve original cropped outer faces using an axis aligned example."
-    ],
-    "AS-356": [
-      "opus",
-      "Integration · Nearest voxel within crop",
-      "Walk from changed grid to crop to original using integer reference values."
-    ],
-    "AS-357": [
-      "opus",
-      "Integration · Empty inference handling",
-      "Ensure a background-only synthetic result cannot proceed to model creation."
-    ],
-    "AS-358": [
-      "opus",
-      "Integration · Successful exit with a privacy fault",
-      "Require both time-bounded completion and independent isolation evidence."
-    ],
-    "AS-359": [
-      "opus",
-      "Integration · Reconcile runtime clocks",
-      "Check that sample span stays within observed process interval even with nonzero starting clock."
-    ],
-    "AS-360": [
-      "opus",
-      "Integration · Repeat execution evidence",
-      "Require both runs to complete before comparing manifests and match durations to histories."
-    ],
-    "AS-361": [
-      "opus",
-      "Integration · Telemetry and resource reporting",
-      "Make incomplete isolation evidence fail even if all resource samples look healthy."
-    ],
-    "AS-362": [
-      "opus",
-      "Integration · Reject identical empty repeats",
-      "Demonstrate why matching digests alone cannot establish three usable masks."
-    ],
-    "AS-363": [
-      "opus",
-      "Integration · Label routing to output census",
-      "Confirm required model parts exist and unknown labels or counts are rejected."
-    ],
-    "23daa4ebf3ac": [
-      "AS-366",
-      "Prepare spleen review",
-      "Verify the original A1 viewer and build an unscored local overlay."
-    ],
-    "AS-367": [
-      "opus",
-      "Index mask slices",
-      "Check count conservation across all three axes."
-    ],
-    "AS-368": [
-      "opus",
-      "Choose a visible focus",
-      "Ensure hollow or split objects never focus on empty space."
-    ],
-    "AS-369": [
-      "opus",
-      "Map overlay pixels",
-      "Verify corners and asymmetric landmarks in all three views."
-    ],
-    "AS-370": [
-      "opus",
-      "Invert a screen selection",
-      "Check exact round trips and reject clicks beyond the frame."
-    ],
-    "AS-371": [
-      "opus",
-      "Jump between occupied planes",
-      "Check separated runs and boundary navigation."
-    ],
-    "AS-372": [
-      "opus",
-      "Mark a thin outline",
-      "Retain holes and isolated pixels without filling a region."
-    ],
-    "AS-373": [
-      "opus",
-      "Check mask edge contact",
-      "Report only geometric contact and never infer completeness."
-    ],
-    "AS-374": [
-      "opus",
-      "Check review provenance",
-      "Detect stale overlays after a single input changes."
-    ],
-    "AS-375": [
-      "opus",
-      "Keep human observations separate",
-      "Ensure machine output cannot supply reviewer state."
-    ],
-    "AS-376": [
-      "opus",
-      "Verify raw overlay bytes",
-      "Check invalid bytes even with a matching digest."
-    ],
-    "AS-377": [
-      "opus",
-      "Verify source to model indexing",
-      "Use unequal dimensions and test the inverse."
-    ],
-    "AS-378": [
-      "opus",
-      "Bind independent review entries",
-      "Preserve observations and expose conflicts explicitly."
-    ],
-    "AS-379": [
-      "opus",
-      "Tests · Index mask slices",
-      "Check count conservation across all three axes."
-    ],
-    "AS-380": [
-      "opus",
-      "Tests · Choose a visible focus",
-      "Ensure hollow or split objects never focus on empty space."
-    ],
-    "AS-381": [
-      "opus",
-      "Tests · Map overlay pixels",
-      "Verify corners and asymmetric landmarks in all three views."
-    ],
-    "AS-382": [
-      "opus",
-      "Tests · Invert a screen selection",
-      "Check exact round trips and reject clicks beyond the frame."
-    ],
-    "AS-383": [
-      "opus",
-      "Tests · Jump between occupied planes",
-      "Check separated runs and boundary navigation."
-    ],
-    "AS-384": [
-      "opus",
-      "Tests · Mark a thin outline",
-      "Retain holes and isolated pixels without filling a region."
-    ],
-    "AS-385": [
-      "opus",
-      "Tests · Check mask edge contact",
-      "Report only geometric contact and never infer completeness."
-    ],
-    "AS-386": [
-      "opus",
-      "Tests · Check review provenance",
-      "Detect stale overlays after a single input changes."
-    ],
-    "AS-387": [
-      "opus",
-      "Tests · Keep human observations separate",
-      "Ensure machine output cannot supply reviewer state."
-    ],
-    "AS-388": [
-      "opus",
-      "Tests · Verify raw overlay bytes",
-      "Check invalid bytes even with a matching digest."
-    ],
-    "AS-389": [
-      "opus",
-      "Tests · Verify source to model indexing",
-      "Use unequal dimensions and test the inverse."
-    ],
-    "AS-390": [
-      "opus",
-      "Tests · Bind independent review entries",
-      "Preserve observations and expose conflicts explicitly."
-    ],
-    "AS-391": [
-      "opus",
-      "Integration · Skip blank planes",
-      "Use asymmetric fixtures. Check separated runs and boundary navigation."
-    ],
-    "AS-392": [
-      "opus",
-      "Integration · Locate focus on every plane",
-      "Use asymmetric fixtures. Verify corners and asymmetric landmarks in all three views."
-    ],
-    "AS-393": [
-      "opus",
-      "Integration · Screen to voxel round trip",
-      "Use asymmetric fixtures. Check exact round trips and reject clicks beyond the frame."
-    ],
-    "AS-394": [
-      "opus",
-      "Integration · Project a hollow outline",
-      "Use asymmetric fixtures. Retain holes and isolated pixels without filling a region."
-    ],
-    "AS-395": [
-      "opus",
-      "Integration · Cross-check boundary counts",
-      "Use asymmetric fixtures. Check count conservation across all three axes."
-    ],
-    "AS-396": [
-      "opus",
-      "Integration · Guard stale observations",
-      "Use asymmetric fixtures. Preserve observations and expose conflicts explicitly."
-    ],
-    "AS-397": [
-      "opus",
-      "Integration · Separate unknowns from conflicts",
-      "Use asymmetric fixtures. Ensure machine output cannot supply reviewer state."
-    ],
-    "AS-398": [
-      "opus",
-      "Integration · Reject corrupt focus inputs",
-      "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."
-    ],
-    "AS-399": [
-      "opus",
-      "Integration · Check edges after decoding",
-      "Use asymmetric fixtures. Report only geometric contact and never infer completeness."
-    ],
-    "AS-400": [
-      "opus",
-      "Integration · Reverse slice count axes",
-      "Use asymmetric fixtures. Check count conservation across all three axes."
-    ],
-    "AS-401": [
-      "opus",
-      "Integration · Track a unique focus across transpose",
-      "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."
-    ],
-    "AS-402": [
-      "opus",
-      "Integration · Recover a focus from display coordinates",
-      "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."
-    ]
+    "dbb356aca239": ["AS-365", "Verify full-resolution prediction", "Exercise the local CPU model and verify alignment on synthetic inputs."],
+    "56d7853e7d70": ["AS-364", "Review the returned engineering backlog", "Verify the returned work against synthetic tests and document each decision."],
+    "2812dd69095e": ["AS-275", "Record the first viewer review", "Verify the original viewer and preserve partial feedback without selecting a case."],
+    "b6d54ce959e5": ["AS-275", "Prepare the first hands-on review", "Check coverage and usability with a private offline checklist."],
+    "128de2aaf15c": ["AS-012", "Hourly recovery and work queue", "Coordinate hourly project callbacks and a finite queue of independently reviewable Opus assignments."],
+    "AS-013": ["opus", "Harden scan geometry checks", "Integrated after new malformed input, privacy and ordering checks passed on synthetic headers."],
+    "b23f9921a35c": ["AS-001", "Project setup and handoff", "Established the local repository and team instructions. Verified both workers with synthetic assignments."],
+    "67766e14927f": ["AS-005", "Public CT catalog review", "Checked two candidate catalogs and inventoried the workstation. No scans were downloaded."],
+    "a72908e3321d": ["AS-008", "CT size check", "Read published sizes for every candidate CT scan. Three scans fit well within the proposed 2 GiB cap. No scans downloaded."],
+    "0410576d84f4": ["AS-010", "Download safety meter", "Built a meter that counts failed attempts and enforces a configurable download limit. Passed nine offline tests."],
+    "ed1eeb221694": ["AS-011", "Scan file checks", "Tested checks for missing slices, spacing and recorded age on synthetic examples. No scans were downloaded."],
+    "0ecc57f6f2da": ["AS-009", "Scan order set in advance", "Fixed the order candidate scans will be tried before any download. The first two cases have 80 candidates and the reserved third has 764. No cases selected yet."],
+    "1617de6c6d00": ["AS-006", "Agent dashboard", "Connected the dashboard to the project ledger and worker receipts. Verified automatic updates during a real Qwen assignment."],
+    "AS-002": ["opus", "Blender geometry test", "Built a three-object calibration scene and verified the OBJ round trip. The independent checks rejected all three deliberate errors."],
+    "AS-003": ["qwen", "Calibration color palette", "Selected aqua, amber and violet. The palette passed validation and was applied to a separate Blender scene."],
+    "AS-004": ["qwen", "Interface messages", "Drafted three short messages for the local guide. Two were kept and one was corrected during review."],
+    "AS-007": ["qwen", "Dashboard wording", "Proposed two lines about the next pilot decision. Each omitted a condition, so the manager combined and edited them."],
+    "AS-006": ["opus", "Agent status logic", "Wrote the dashboard logic for active, returned and interrupted assignments. Passed five independent tests."],
+    "AS-014": ["opus", "Protect partial downloads", "Integrated after synthetic tests for partial files, short streams, interruption and byte accounting passed."],
+    "AS-015": ["opus", "Check transfer records", "Returned for correction. The draft treated the shared AB pool as two pools. AS-026 replaces this draft. No code from AS-015 was used."],
+    "AS-016": ["opus", "Verify candidate selection", "Integrated. Synthetic checks confirm case order, distinct subjects and a separate reserve."],
+    "AS-017": ["opus", "Check a scan against its manifest", "Integrated with strict ASCII checks for scout and localizer labels."],
+    "AS-018": ["opus", "Bound memory before decoding", "Integrated with a blank syntax check. The estimate includes one scratch slice."],
+    "AS-019": ["opus", "Check coordinate conversion", "Superseded by AS-102 after an orientation error."],
+    "AS-020": ["opus", "Validate restart evidence", "Superseded by AS-104 for strict attempt and digest checks."],
+    "AS-021": ["opus", "Check the run manifest", "Verify reproducibility information before a run can count."],
+    "AS-022": ["opus", "Compare repeated masks", "Superseded by AS-103 for exact grid validation."],
+    "AS-023": ["opus", "Check model placement", "Integrated with stricter field and overflow checks."],
+    "AS-024": ["opus", "Track visual inspection", "Keep unreviewed or corrected outputs separate from creative acceptance."],
+    "AS-025": ["opus", "Check the six-run pilot report", "Ensure all six runs and nine structure comparisons use the same frozen setup."],
+    "AS-026": ["opus", "Correct the transfer record check", "Integrated with a manager correction for failed streams and unresolved cancellation. Passed eight independent compatibility tests."],
+    "AS-027": ["opus", "Limit transport reads", "Stop a download at the remaining authorized byte count."],
+    "AS-028": ["opus", "Preflight archive contents", "Reject ambiguous or oversized file lists before opening an archive."],
+    "AS-029": ["opus", "Prepare the offline intake rehearsal", "Integrated tilted synthetic series and nine isolated faults."],
+    "AS-030": ["opus", "Verify setup allowances", "Integrated after checking consistent aliases and strict reuse."],
+    "AS-031": ["opus", "Test the case freeze rules", "Integrated and tested against every ordering of six scored runs."],
+    "878ee0e8fdf9": ["AS-032", "Opus work reserve", "Increase the supply of approved work and route synthetic verification to Opus."],
+    "AS-033": ["opus", "Budget validation tests", "All 25 synthetic budget examples matched. Separate receiver tests exposed a compatibility issue resolved in AS-101."],
+    "AS-034": ["opus", "Candidate selection test cases", "All 22 synthetic selection examples matched."],
+    "AS-035": ["opus", "Series identity test cases", "All 22 synthetic identity examples matched."],
+    "AS-036": ["opus", "Memory limits test cases", "All 22 synthetic memory examples matched, including varying stored precision."],
+    "AS-037": ["opus", "Scene coordinates test cases", "All 22 coordinate examples checked."],
+    "AS-038": ["opus", "Restart decisions test cases", "Verified holds for mismatched hashes and retested all 22 with a consistent base."],
+    "AS-039": ["opus", "Run records test cases", "Independent synthetic test vectors for AS-021."],
+    "AS-040": ["opus", "Mask comparison test cases", "All 20 overlap examples checked."],
+    "AS-041": ["opus", "Landmark transfer test cases", "All 22 geometry examples checked."],
+    "AS-042": ["opus", "Visual review test cases", "Independent synthetic test vectors for AS-024."],
+    "AS-043": ["opus", "Six-run report test cases", "Independent synthetic test vectors for AS-025."],
+    "AS-044": ["opus", "Transport reads test cases", "Independent synthetic test vectors for AS-027."],
+    "AS-045": ["opus", "Archive limits test cases", "Independent synthetic test vectors for AS-028."],
+    "AS-046": ["opus", "Synthetic intake test cases", "All 19 examples tested through the combined checks."],
+    "AS-047": ["opus", "Software allowance test cases", "All 21 setup planning cases verified against the final calculator."],
+    "AS-048": ["opus", "Case freeze test cases", "All 21 freeze examples checked."],
+    "AS-049": ["opus", "Review · Correct the transfer record check", "Check AS-026 against its contract and report minimal counterexamples."],
+    "AS-050": ["opus", "Review · Verify candidate selection", "Reviewed. Independent checks covered skips, rejections and reuse across pools."],
+    "AS-051": ["opus", "Review · Check a scan against its manifest", "Resolved. Allow lists or tuples of ASCII strings and compare trimmed labels without regard to case."],
+    "AS-052": ["opus", "Review · Bound memory before decoding", "Report rejected. Independent arithmetic found a missing scratch slice in the review."],
+    "AS-053": ["opus", "Review · Limit transport reads", "Check AS-027 against its contract and report minimal counterexamples."],
+    "AS-054": ["opus", "Review · Preflight archive contents", "Check AS-028 against its contract and report minimal counterexamples."],
+    "AS-055": ["opus", "Review · Prepare the offline intake rehearsal", "Static review verified independently across eight seeds."],
+    "AS-056": ["opus", "Review · Check coordinate conversion", "Confirmed the orientation issue and verified its correction."],
+    "AS-057": ["opus", "Review · Validate restart evidence", "Resolved attempt order and response digest requirements."],
+    "AS-058": ["opus", "Review · Verify setup allowances", "Review checked. Corrected the original treatment of compatible aliases."],
+    "AS-059": ["opus", "Review · Check the run manifest", "Check AS-021 against its contract and report minimal counterexamples."],
+    "AS-060": ["opus", "Review · Compare repeated masks", "Confirmed the grid issue and verified exact arithmetic."],
+    "AS-061": ["opus", "Review · Check model placement", "Independent checks added schema and overflow controls."],
+    "AS-062": ["opus", "Review · Track visual inspection", "Check AS-024 against its contract and report minimal counterexamples."],
+    "AS-063": ["opus", "Review · Check the six-run pilot report", "Check AS-025 against its contract and report minimal counterexamples."],
+    "AS-064": ["opus", "Review · Test the case freeze rules", "A revision requires a previous freeze."],
+    "AS-065": ["opus", "Regression · Meter compatibility", "Integrated and passed with corrected fixtures."],
+    "AS-066": ["opus", "Regression · Candidate trace replay", "Integrated and passed with corrected fixtures."],
+    "AS-067": ["opus", "Regression · Series mixture properties", "Integrated and passed regression tests."],
+    "AS-068": ["opus", "Regression · Budget scaling properties", "Integrated and passed regression tests."],
+    "AS-069": ["opus", "Regression · Space conversion round trips", "Integrated and passed regression tests."],
+    "AS-070": ["opus", "Regression · Recovery state transitions", "Integrated and passed with corrected fixtures."],
+    "AS-071": ["opus", "Regression · Manifest isolation", "Exercise AS-021 across many synthetic combinations using independent expected outcomes."],
+    "AS-072": ["opus", "Regression · Streaming equivalence", "Integrated and passed with corrected fixtures."],
+    "AS-073": ["opus", "Regression · Chirality invariants", "Integrated and passed regression tests."],
+    "AS-074": ["opus", "Regression · Visual flag truth table", "Exercise AS-024 across many synthetic combinations using independent expected outcomes."],
+    "AS-075": ["opus", "Regression · Frozen run permutations", "Exercise AS-025 across many synthetic combinations using independent expected outcomes."],
+    "AS-076": ["opus", "Regression · Read cancellation accounting", "Exercise AS-027 across many synthetic combinations using independent expected outcomes."],
+    "AS-077": ["opus", "Regression · Archive accounting properties", "Exercise AS-028 across many synthetic combinations using independent expected outcomes."],
+    "AS-078": ["opus", "Regression · Synthetic fault isolation", "Integrated and passed synthetic checks."],
+    "AS-079": ["opus", "Regression · Software cost invariants", "All eight tests passed with one transfer per unique digest."],
+    "AS-080": ["opus", "Regression · Reserve exposure histories", "Integrated and passed regression tests."],
+    "AS-081": ["opus", "Integration · Selection to series identity", "Integrated with corrected handoff expectations and passed."],
+    "AS-082": ["opus", "Integration · Synthetic identity rehearsal", "Integrated with corrected handoff expectations and passed."],
+    "AS-083": ["opus", "Integration · Synthetic decode rehearsal", "Integrated with corrected handoff expectations and passed."],
+    "AS-084": ["opus", "Integration · Orders and software budgets", "Verified separate scan and setup limits and conflicting cache states."],
+    "AS-085": ["opus", "Integration · Header identity and memory", "Integrated and passed synthetic checks."],
+    "AS-086": ["opus", "Integration · Oblique phantom landmarks", "Integrated and passed synthetic checks."],
+    "AS-087": ["opus", "Integration · Affine to scene comparison", "Integrated and passed synthetic checks."],
+    "AS-088": ["opus", "Integration · Mask grid provenance", "Integrated with corrected handoff expectations and passed."],
+    "AS-089": ["opus", "Usage limit · Dec 14, 1:10 pm PT", "Opus reported the five-hour subscription limit. The transfer budget rehearsal produced no draft. Hold this attempt and check access at the next eligible hourly return."],
+    "AS-090": ["opus", "Integration · Source stream to archive limits", "Rehearse the boundary between AS-027 and AS-028 with synthetic examples."],
+    "AS-091": ["opus", "Integration · Archive count to identity", "Rehearse the boundary between AS-028 and AS-017 with synthetic examples."],
+    "AS-092": ["opus", "Integration · Recovery and frozen versions", "Integrated and passed with corrected fixtures."],
+    "AS-093": ["opus", "Integration · Run normalization to scoring", "Rehearse the boundary between AS-021 and AS-025 with synthetic examples."],
+    "AS-094": ["opus", "Integration · Structure comparison to scoring", "Rehearse the boundary between AS-022 and AS-023 and AS-025 with synthetic examples."],
+    "AS-095": ["opus", "Integration · Review versus numerical repeatability", "Rehearse the boundary between AS-024 and AS-025 with synthetic examples."],
+    "AS-096": ["opus", "Integration · Reserve-case audit trail", "Rehearse the boundary between AS-031 and AS-025 with synthetic examples."],
+    "AS-097": ["opus", "Integration · Transfer failure to restart", "Rehearse the boundary between AS-027 and AS-020 with synthetic examples."],
+    "AS-098": ["opus", "Integration · Header geometry rehearsal", "Rehearse the boundary between AS-029 and AS-013 with synthetic examples."],
+    "AS-099": ["opus", "Integration · Software hashes in run records", "Rehearse the boundary between AS-030 and AS-021 with synthetic examples."],
+    "AS-100": ["opus", "Integration · Admission rehearsal decision table", "Integrated with corrected handoff expectations and passed."],
+    "7ba97f6eb252": ["AS-101", "Check interrupted transfer records", "Resolved the saved transfer record mismatch in offline tests. Prepared 33 untouched orders for the next available Opus session."],
+    "AS-102": ["opus", "Correct oblique coordinate conversion", "Verified scan coordinates and inverse mapping."],
+    "AS-103": ["opus", "Correct mask grid arithmetic", "Verified exact grid validation and streamed mask overlap."],
+    "AS-104": ["opus", "Tighten restart evidence", "Verified offline restart decisions and rejection of incomplete evidence."],
+    "AS-105": ["opus", "Combine synthetic intake decisions", "Checked fail-fast intake. A pass allows visual review only."],
+    "AS-106": ["opus", "Project the remaining transfer budget", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-107": ["opus", "Verify a fixed candidate manifest", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-108": ["opus", "Cross-check public catalog metadata", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-109": ["opus", "Gate source evidence before selection", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-110": ["opus", "Verify the local instance digest set", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-111": ["opus", "Validate archive to instance mapping", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-112": ["opus", "Sequence slices for independent review", "Integrated after correcting tolerances, input order dependence and jitter arithmetic."],
+    "AS-113": ["opus", "Check rescale values before display", "Checked signed and unsigned bounds for every stored bit depth from one to sixteen."],
+    "AS-114": ["opus", "Prepare orientation review positions", "Checked navigation axes, endpoints, extents and centers."],
+    "AS-115": ["opus", "Validate visual coverage records", "Incomplete coverage fails and uncertainty stays pending."],
+    "AS-116": ["opus", "Keep the reserve isolated", "Checked that the reserved case cannot be used in development."],
+    "AS-117": ["opus", "Track exclusions and case replacement", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-118": ["opus", "Reconcile final case slots", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-119": ["opus", "Verify local checkpoint lineage", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-120": ["opus", "Validate evidence before resuming", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-121": ["opus", "Summarize run resources without identifiers", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-122": ["opus", "Keep generated status messages private", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "AS-123": ["opus", "Verify the readiness report", "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."],
+    "aae6a4e22e9e": ["AS-124", "Synthetic intake review", "Verify candidate selection, scan identity and memory estimates locally."],
+    "efc096d73f88": ["AS-125", "Project storage and public catalog", "Check the 1 TB ceiling, available space and official public catalog files."],
+    "d090a495ffac": ["AS-126", "Pilot readers and project autonomy", "Keep work moving under standing approval and verify the public catalog in isolation."],
+    "c007b3f25696": ["AS-127", "First public case preflight", "Verify the source, eligibility rules, file count and size before transferring any scans."],
+    "1db28f26cefa": ["AS-128", "Prepare the next Opus work window", "Estimate available work from actual durations and fill gaps in integration coverage."],
+    "AS-129": ["opus", "Rank integrity before selection", "Change an opaque series while retaining rank and key. Show why selection alone misses this and require the seeded key check before choosing. Include a legal subject skip after rejection."],
+    "AS-130": ["opus", "Frozen order and updated catalog", "Compare a valid ranked subset against a second inventory in different order. Change study, release or count without changing the rank hash. Require the independent catalog match."],
+    "AS-131": ["opus", "Catalog disagreement and capacity", "Use an exact capacity boundary including integer reservation. Change reported size only on the second source. A cheaper estimate must never turn disagreement into permission to transfer."],
+    "AS-132": ["opus", "Next rank and remaining allowance", "Compare the planned prefix to the next chosen rank for consistent histories. Include an unfinished attempt, a charged failure and a prior rejection. Explicitly distinguish retry and rejection."],
+    "AS-133": ["opus", "Prior charges and capacity", "Build shared synthetic receipt data. Confirm reservation and spent totals agree for interrupted, failed and received cases. A forged spend or ambiguous state cannot lead to clearance."],
+    "AS-134": ["opus", "Budget before stream consumption", "Prove a no-fit plan makes zero reader calls. For a valid plan separate reserved overhead from actual payload. Instrument read limits and early EOF with a pure memory reader."],
+    "AS-135": ["opus", "Catalog record and header identity", "Pass a matched series and study pair into the identity plan. Vary counts, study and unexpected instances without changing other records. Catalog success cannot replace header verification."],
+    "AS-136": ["opus", "Source eligibility after catalog agreement", "A pair of identical inventories may still be restricted or from the wrong release. Build evidence from explicit flags and require both checks. Test A and the defaced reserve C."],
+    "AS-137": ["opus", "Stream bytes to object digests", "Read several tiny objects in distinct chunk sizes and compute SHA-256 for each receipt. Detect equal-size corruption, missing members, early EOF and a valid permutation."],
+    "AS-138": ["opus", "Inventory to extracted sizes", "Project only names and sizes after a valid archive plan. Distinguish acceptable compression from wrong expanded sizes, collisions and substitutions. No archive or disk access."],
+    "AS-139": ["opus", "Mapping to digest comparison", "Use an exact name-to-instance map and independently pinned expected digests. Show that exchanging same-size contents can pass structural reconciliation but must fail the checksum comparison."],
+    "AS-140": ["opus", "Source fingerprint and event chain", "Bind a canonical matched member digest to the first event input. Alter one object and recompute a self-consistent history. Demonstrate why comparison to the independently recorded root is essential."],
+    "AS-141": ["opus", "Shuffled slices to physical order", "Integrated with corrected handoff expectations and passed."],
+    "AS-142": ["opus", "Physical ordering and navigation", "Integrated with corrected handoff expectations and passed."],
+    "AS-143": ["opus", "Per-slice scale after reordering", "Integrated with corrected handoff expectations and passed."],
+    "AS-144": ["opus", "Byte budget and numeric range", "Integrated and passed after aligning the handoff tests."],
+    "AS-145": ["opus", "Identity gate short circuit", "Integrated and passed the identity handoff checks."],
+    "AS-146": ["opus", "Budget gate and review handoff", "Integrated and passed after aligning the handoff tests."],
+    "AS-147": ["opus", "Review readiness and coverage", "Integrated and passed after aligning the handoff tests."],
+    "AS-148": ["opus", "Navigation never supplies review evidence", "Integrated and passed after aligning the handoff tests."],
+    "AS-149": ["opus", "Release evidence and roster lock", "Map independently validated terms to the corresponding roster slot. Mutate reserve defacing or license while the other two sources remain valid. Demonstrate distinct-case checks remain necessary even with valid terms."],
+    "AS-150": ["opus", "Coverage evidence and case lock", "Vary the reserve chest and abdominal assessments independently. Bind only explicitly reviewed complete observations to the corresponding candidate fields. Unknown and rejected views cannot yield a locked roster."],
+    "AS-151": ["opus", "Exclusions and replacement rank", "Compare rejected pre-freeze events with sequential slot replacement. Exercise two exclusions, duplicate history and a post-freeze failure. Prove selection by itself cannot allow a frozen replacement."],
+    "AS-152": ["opus", "Case roster to readiness", "Use three synthetic slot candidates with explicit unique provenance. Require a complete roster check before marking the case lock flag. Exercise missing cases, duplicated study, optional worker and denied budget."],
+    "AS-153": ["opus", "Freeze history and reserve policy", "Integrated and passed after aligning the handoff tests."],
+    "AS-154": ["opus", "Checkpoint lineage and actual inventory", "Derive matching stage receipts for a chain prefix. Delete a middle output while its receipt and event remain valid. Verify downstream invalidation and distinguish an unstarted suffix from a gap."],
+    "AS-155": ["opus", "Recovery state on the dashboard", "Exercise a missing output, stale downstream artifacts and a partial prefix. Convert only fixed fields to user status. A held stage cannot display complete, expose the observed digest or claim replay."],
+    "AS-156": ["opus", "Resource coverage and progress display", "Simulate partial stage measurements, unknown GPU and very large counters. Keep elapsed time and resource peaks distinct from progress counts. Ensure safe status with no raw measurements leaking."],
+    "AS-157": ["opus", "Setup allowance and readiness", "Use failed prior downloads and hash-verified reuse at the exact software allowance edge. Distinguish an approved limit from a plan that fits. No approval should be inferred from small or zero cost."],
+    "AS-158": ["opus", "Permitted reserve screening", "Integrated and passed after aligning the handoff tests."],
+    "c8d97367a20e": ["AS-159", "Resume technical reviews", "Start one subscription worker and verify the first returned assignment after the reset."],
+    "e615db7c978e": ["AS-160", "Automatic Opus recovery", "Resume untouched orders after verified subscription resets, independently of Codex."],
+    "3da41593ebf4": ["AS-161", "First public series intake", "All 251 files verified locally. Technical checks passed. Visual coverage awaits review."],
+    "AS-162": ["opus", "Verify the first series transfer boundary", "Design an in-memory fault-injection unittest suite for chunks(entries, get, hashes)."],
+    "AS-163": ["opus", "Check byte offsets on local reopen", "Implement offsets(lengths, extent, cap) for an ordered single-series container."],
+    "AS-164": ["opus", "Normalize technical header fields", "Design a plain-dictionary normalizer for raw technical tag values represented by strings, ints and lists."],
+    "AS-165": ["opus", "Check synthetic implicit and explicit encodings", "Design reproducible tiny in-memory DICOM fixtures using pydicom 3."],
+    "AS-166": ["opus", "Rehearse signed stored-value conversion", "Implement a pure reference oracle decode_word(word,stored,signed,slope,intercept)."],
+    "AS-167": ["opus", "Calibrate orthogonal preview orientation", "Implement pure plane_indices(shape,plane,index) returning dimensions and a coordinate mapping function for a z,y,x stack."],
+    "AS-168": ["opus", "Verify preview intensity mapping", "Implement display_copy(samples, low, high) mapping a finite list of already scaled synthetic values to grayscale integers 0."],
+    "AS-169": ["opus", "Audit visual review evidence binding", "Verified that changed sources, configuration and views invalidate prior evidence."],
+    "AS-170": ["opus", "Verify source stack to preview correspondence", "Build a tiny asymmetric synthetic z,y,x volume with per-slice slopes/intercepts and shuffled physical input."],
+    "3463d316307f": ["AS-171", "Refresh engineering assignments", "Prepare bounded synthetic work for the transition from local image review to an editable model."],
+    "AS-172": ["opus", "Decode packed signed rows", "Alternate pad bits, byte boundaries and asymmetric ramp to catch transposition."],
+    "AS-173": ["opus", "Keep rescaling paired with position", "Reverse order, shuffle and change only the middle transform. Detect applying the first slope to all."],
+    "AS-174": ["opus", "Check source to output sample equality", "Include corners, interior asymmetric impulse, negative indexing and one sample just beyond tolerance."],
+    "AS-175": ["opus", "Physical preview aspect correction", "Check transposed grids, anisotropic pixels, rational half ties and extreme ratios."],
+    "AS-176": ["opus", "Map preview selections back to voxels", "Verify half-open border, non-square scaling, downsampling and an even center tie."],
+    "AS-177": ["opus", "Prepare synchronized crosshairs", "Use noncubic shapes, edge positions and all three inverse reconstructions."],
+    "AS-178": ["opus", "Create privacy-safe grayscale review frames", "Independently parse lengths, CRCs, decoded samples, odd widths and no ancillary chunks."],
+    "AS-179": ["opus", "Bind scan spacing to output grid", "Tilted handed basis, unequal scales, nonzero origin, orthonormality within 1e-6 and cell-center convention."],
+    "AS-180": ["opus", "Audit redundant coordinate metadata", "Allow small roundoff, catch accumulated drift across long extent, near-coincident reflected tiny grid and offsets."],
+    "AS-181": ["opus", "Protect orientation on lossless grid permutations", "Generate all 48 signed permutations, check inverse and anisotropic examples."],
+    "AS-182": ["opus", "Match segmentation labels to objects", "Permute numeric IDs, unknown codes, same-count side swaps and empty masks. Count cannot prove side identity."],
+    "AS-183": ["opus", "Flag masks touching the volume edge", "Singleton dimensions count both opposing faces, asymmetric reversed indices, edge and interior points."],
+    "AS-184": ["opus", "Track disconnected mask components", "Diagonal contacts, sparse huge shape, thin bridge, permutation, no silent cleanup."],
+    "AS-185": ["opus", "Quantify per-plane contour overlays", "Diagonal contact, hollow shape, single row, borders and translation inside margin."],
+    "AS-186": ["opus", "Bind exported voxel faces to the scanner grid", "Opposing face midpoints, neighboring shared faces and anisotropic physical scaling."],
+    "AS-187": ["opus", "Inspect raw triangle mesh topology", "Tetrahedron, removed face, flipped face and three-way shared edge. No geometry repair."],
+    "AS-188": ["opus", "Check mesh area and signed orientation", "Translated tetrahedron, winding reversal and independent quadratic/cubic scale laws."],
+    "AS-189": ["opus", "Verify immutable raw mesh content", "Golden asymmetric coordinates, face order and winding change, negative zero equality and axis mutation."],
+    "AS-190": ["opus", "Convert raw model coordinates for Blender", "Prove shared relative offsets, no reflection, exact scale direction, origin translation and invalid shape."],
+    "AS-191": ["opus", "Check three editable object bindings", "Test Blender-style numeric suffixes, lost object, swapped digest, linked mesh data and hidden objects."],
+    "AS-192": ["opus", "Measure ruler consistency after reopening", "Tiny mirrored tetrahedron even below tolerance, meters-versus-mm error, threshold equality and asymmetry."],
+    "AS-193": ["opus", "Compose non-destructive overlay pixels", "Check unaltered source, background pixels, opacity endpoints, foreground boundaries and no wrapping."],
+    "AS-194": ["opus", "Independent tests · Decode packed signed rows", "Alternate pad bits, byte boundaries and asymmetric ramp to catch transposition."],
+    "AS-195": ["opus", "Independent tests · Keep rescaling paired with position", "Reverse order, shuffle and change only the middle transform. Detect applying the first slope to all."],
+    "AS-196": ["opus", "Independent tests · Check source to output sample equality", "Include corners, interior asymmetric impulse, negative indexing and one sample just beyond tolerance."],
+    "AS-197": ["opus", "Independent tests · Physical preview aspect correction", "Check transposed grids, anisotropic pixels, rational half ties and extreme ratios."],
+    "AS-198": ["opus", "Independent tests · Map preview selections back to voxels", "Verify half-open border, non-square scaling, downsampling and an even center tie."],
+    "AS-199": ["opus", "Independent tests · Prepare synchronized crosshairs", "Use noncubic shapes, edge positions and all three inverse reconstructions."],
+    "AS-200": ["opus", "Independent tests · Create privacy-safe grayscale review frames", "Independently parse lengths, CRCs, decoded samples, odd widths and no ancillary chunks."],
+    "AS-201": ["opus", "Independent tests · Bind scan spacing to output grid", "Tilted handed basis, unequal scales, nonzero origin, orthonormality within 1e-6 and cell-center convention."],
+    "AS-202": ["opus", "Independent tests · Audit redundant coordinate metadata", "Allow small roundoff, catch accumulated drift across long extent, near-coincident reflected tiny grid and offsets."],
+    "AS-203": ["opus", "Independent tests · Protect orientation on lossless grid permutations", "Generate all 48 signed permutations, check inverse and anisotropic examples."],
+    "AS-204": ["opus", "Independent tests · Match segmentation labels to objects", "Permute numeric IDs, unknown codes, same-count side swaps and empty masks. Count cannot prove side identity."],
+    "AS-205": ["opus", "Independent tests · Flag masks touching the volume edge", "Singleton dimensions count both opposing faces, asymmetric reversed indices, edge and interior points."],
+    "AS-206": ["opus", "Independent tests · Track disconnected mask components", "Diagonal contacts, sparse huge shape, thin bridge, permutation, no silent cleanup."],
+    "AS-207": ["opus", "Independent tests · Quantify per-plane contour overlays", "Diagonal contact, hollow shape, single row, borders and translation inside margin."],
+    "AS-208": ["opus", "Independent tests · Bind exported voxel faces to the scanner grid", "Opposing face midpoints, neighboring shared faces and anisotropic physical scaling."],
+    "AS-209": ["opus", "Independent tests · Inspect raw triangle mesh topology", "Tetrahedron, removed face, flipped face and three-way shared edge. No geometry repair."],
+    "AS-210": ["opus", "Independent tests · Check mesh area and signed orientation", "Translated tetrahedron, winding reversal and independent quadratic/cubic scale laws."],
+    "AS-211": ["opus", "Independent tests · Verify immutable raw mesh content", "Golden asymmetric coordinates, face order and winding change, negative zero equality and axis mutation."],
+    "AS-212": ["opus", "Independent tests · Convert raw model coordinates for Blender", "Prove shared relative offsets, no reflection, exact scale direction, origin translation and invalid shape."],
+    "AS-213": ["opus", "Independent tests · Check three editable object bindings", "Test Blender-style numeric suffixes, lost object, swapped digest, linked mesh data and hidden objects."],
+    "AS-214": ["opus", "Independent tests · Measure ruler consistency after reopening", "Tiny mirrored tetrahedron even below tolerance, meters-versus-mm error, threshold equality and asymmetry."],
+    "AS-215": ["opus", "Independent tests · Compose non-destructive overlay pixels", "Check unaltered source, background pixels, opacity endpoints, foreground boundaries and no wrapping."],
+    "AS-216": ["opus", "Integration · Stored values to scaled stack", "Check stored values to scaled stack with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-217": ["opus", "Integration · Sorted volume sample checks", "Check sorted volume sample checks with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-218": ["opus", "Integration · Display footprint to voxel index", "Check display footprint to voxel index with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-219": ["opus", "Integration · Crosshair selection round trip", "Check crosshair selection round trip with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-220": ["opus", "Integration · Cross-plane sample agreement", "Check cross-plane sample agreement with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-221": ["opus", "Integration · Affine consistency at corners", "Check affine consistency at corners with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-222": ["opus", "Integration · Physical coordinate preservation", "Check physical coordinate preservation with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-223": ["opus", "Integration · Label-specific clipping flags", "Check label-specific clipping flags with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-224": ["opus", "Integration · Disconnected edge fragments", "Check disconnected edge fragments with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-225": ["opus", "Integration · Contour overlay preserves source", "Check contour overlay preserves source with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-226": ["opus", "Integration · Half-voxel physical landmarks", "Check half-voxel physical landmarks with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-227": ["opus", "Integration · Closed mesh before measurement", "Check closed mesh before measurement with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-228": ["opus", "Integration · Physical units across export", "Check physical units across export with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-229": ["opus", "Integration · Digest provenance after reopen", "Check digest provenance after reopen with asymmetric examples, deliberate faults and independent expected values."],
+    "AS-230": ["opus", "Integration · Landmark displacement in Blender", "Check landmark displacement in blender with asymmetric examples, deliberate faults and independent expected values."],
+    "6329829b4b9e": ["AS-231", "Local three-plane viewer", "Verified all 65,798,144 samples. Three linked local views are ready for coverage review."],
+    "da1acd0f4f7a": ["AS-232", "Clear the geometry review backlog", "Verify transform, mask and landmark calculations against independent tests before using them in Blender."],
+    "8b774125dde2": ["AS-233", "From synthetic slices to editable art", "Verify three geometric shapes after a Blender save and reopen."],
+    "27d2c4fb7048": ["AS-234", "Review the scan handoff", "Verify synthetic case identity, slice order, scaling and memory checks."],
+    "44ec400be0a0": ["AS-235", "Protect the reserved case", "Separate technical readiness from human review and verify when the third case can be used."],
+    "f8a75a7a5526": ["AS-236", "Verify setup capacity", "Check software receipts and count remaining setup bytes separately from scan transfers."],
+    "9b191a409aeb": ["AS-237", "Prepare offline CPU setup", "Review the segmentation package and stage independent software and privacy checks."],
+    "AS-238": ["opus", "Check pinned release selection", "Select the exact wheel from an already filtered release."],
+    "AS-239": ["opus", "Verify source and staged wheel agreement", "Compare release information and local artifact evidence."],
+    "AS-240": ["opus", "Check the dependency graph", "Find missing or unused packages before installing anything."],
+    "AS-241": ["opus", "Compare a frozen package inventory", "Detect drift from the selected software versions."],
+    "AS-242": ["opus", "Verify wheel member receipts", "Check all expected member sizes and hashes before use."],
+    "AS-243": ["opus", "Reconcile setup transfer attempts", "Charge partial and interrupted transfers before estimating remaining capacity."],
+    "AS-244": ["opus", "Estimate peak installation space", "Account for temporary extraction and retained archives separately."],
+    "AS-245": ["opus", "Validate a complete model inventory", "Prevent a missing model component from triggering a later download."],
+    "AS-246": ["opus", "Check local-only configuration evidence", "Refuse settings that would permit telemetry or automatic downloads."],
+    "AS-247": ["opus", "Evaluate an offline smoke test", "Separate declared settings from observed runtime behavior."],
+    "AS-248": ["opus", "Bind segmentation outputs to the run", "Ensure all three model outputs use the same input and settings."],
+    "AS-249": ["opus", "Check reproducibility of setup records", "Detect configuration and weight changes between repeat runs."],
+    "AS-250": ["opus", "Tests · Check pinned release selection", "Select the exact wheel from an already filtered release."],
+    "AS-251": ["opus", "Tests · Verify source and staged wheel agreement", "Compare release information and local artifact evidence."],
+    "AS-252": ["opus", "Tests · Check the dependency graph", "Find missing or unused packages before installing anything."],
+    "AS-253": ["opus", "Tests · Compare a frozen package inventory", "Detect drift from the selected software versions."],
+    "AS-254": ["opus", "Tests · Verify wheel member receipts", "Check all expected member sizes and hashes before use."],
+    "AS-255": ["opus", "Tests · Reconcile setup transfer attempts", "Charge partial and interrupted transfers before estimating remaining capacity."],
+    "AS-256": ["opus", "Tests · Estimate peak installation space", "Account for temporary extraction and retained archives separately."],
+    "AS-257": ["opus", "Tests · Validate a complete model inventory", "Prevent a missing model component from triggering a later download."],
+    "AS-258": ["opus", "Tests · Check local-only configuration evidence", "Refuse settings that would permit telemetry or automatic downloads."],
+    "AS-259": ["opus", "Tests · Evaluate an offline smoke test", "Separate declared settings from observed runtime behavior."],
+    "AS-260": ["opus", "Tests · Bind segmentation outputs to the run", "Ensure all three model outputs use the same input and settings."],
+    "AS-261": ["opus", "Tests · Check reproducibility of setup records", "Detect configuration and weight changes between repeat runs."],
+    "AS-262": ["opus", "Integration · Release to verified artifact", "Only match the selected candidate to the observed file. A yanked or lower-ranked file must fail."],
+    "AS-263": ["opus", "Integration · Release pins to dependency closure", "Construct the pins from matched synthetic records, then detect missing transitive packages."],
+    "AS-264": ["opus", "Integration · Dependency closure to installed inventory", "Keep a shared dependency once and detect installed drift after the graph passes."],
+    "AS-265": ["opus", "Integration · Installed packages to repeat profile", "Verify the inventory before fingerprinting and exercise two package versions and stale local records."],
+    "AS-266": ["opus", "Integration · Member receipts to model completeness", "Compare each observed model payload with an expected member record, then demand the full verified component set."],
+    "AS-267": ["opus", "Integration · Setup capacity and temporary space", "Supply separate network and disk limits. Make each fail alone while the other has spare capacity."],
+    "AS-268": ["opus", "Integration · Selected size to transfer receipts", "Use the selected artifact size as expected bytes. Preserve previous failures and reject a wrong final count."],
+    "AS-269": ["opus", "Integration · Model inventory to repeat profile", "After matching components, verify the resulting profile changes if a refreshed component is deliberately repinned."],
+    "AS-270": ["opus", "Integration · Declared privacy and observed isolation", "Require both checks independently. An apparently clean run cannot repair a permissive setting."],
+    "AS-271": ["opus", "Integration · Smoke test to output binding", "Require the same three digests across observations and bound outputs even when each component separately passes."],
+    "AS-272": ["opus", "Integration · Frozen settings to output provenance", "Use the setup profile as config. Detect stale artifacts made with a different thread count."],
+    "AS-273": ["opus", "Integration · Dependency graph to frozen settings", "Validate reachability before building a profile. Compare reordered roots, dependency changes that change pin membership and an unused pin."],
+    "b6db422d92ac": ["AS-274", "Check CPU dependencies", "Extend the approved queue and verify CPU package metadata before installation."],
+    "a54d751c2ad0": ["AS-276", "Resolve CPU package requirements", "Verify compatible releases and prepare software integration checks."],
+    "AS-277": ["opus", "Check mask array layout", "Verify the intended byte order before mesh extraction."],
+    "AS-278": ["opus", "Measure mask bounds", "Compare first and last occupied voxel coordinates."],
+    "AS-279": ["opus", "Preserve crops on restoration", "Restore a cropped label to a full grid without rescaling."],
+    "AS-280": ["opus", "Check multi-label separation", "Detect overlapping labels without altering either surface."],
+    "AS-281": ["opus", "Summarize occupied slices", "Verify the planes used for interactive overlay review."],
+    "AS-282": ["opus", "Check boundary voxel faces", "Measure voxel exposed faces independently of the mesh."],
+    "AS-283": ["opus", "Calculate physical reference area", "Cross-check anisotropic surface units on calibration blocks."],
+    "AS-284": ["opus", "Verify volume preservation", "Check voxel occupancy against reference physical volume."],
+    "AS-285": ["opus", "Compare slice placement", "Detect a translation hidden by aggregate overlap statistics."],
+    "AS-286": ["opus", "Rehearse reversible axis changes", "Preserve all binary samples through storage axis changes."],
+    "AS-287": ["opus", "Trace intentional label remapping", "Convert a tiny integer label volume to separate editable structure masks."],
+    "AS-288": ["opus", "Check crop margins", "Measure retained background around a model before surface extraction."],
+    "AS-289": ["opus", "Validate surface cell selection", "Identify only cells where interpolation can cross the boundary."],
+    "AS-290": ["opus", "Cross-check mesh sampling", "Check how cell corners are numbered for surface extraction."],
+    "AS-291": ["opus", "Create a minimal lossless crop", "Extract a tight crop and record its original lower corner."],
+    "AS-292": ["opus", "Validate ordered slice transforms", "Ensure per-slice changes survive reconstruction."],
+    "AS-293": ["opus", "Check threshold convention", "Make the synthetic calibration threshold reproducible."],
+    "AS-294": ["opus", "Tests · Check mask array layout", "Verify the intended byte order before mesh extraction."],
+    "AS-295": ["opus", "Tests · Measure mask bounds", "Compare first and last occupied voxel coordinates."],
+    "AS-296": ["opus", "Tests · Preserve crops on restoration", "Restore a cropped label to a full grid without rescaling."],
+    "AS-297": ["opus", "Tests · Check multi-label separation", "Detect overlapping labels without altering either surface."],
+    "AS-298": ["opus", "Tests · Summarize occupied slices", "Verify the planes used for interactive overlay review."],
+    "AS-299": ["opus", "Tests · Check boundary voxel faces", "Measure voxel exposed faces independently of the mesh."],
+    "AS-300": ["opus", "Tests · Calculate physical reference area", "Cross-check anisotropic surface units on calibration blocks."],
+    "AS-301": ["opus", "Tests · Verify volume preservation", "Check voxel occupancy against reference physical volume."],
+    "AS-302": ["opus", "Tests · Compare slice placement", "Detect a translation hidden by aggregate overlap statistics."],
+    "AS-303": ["opus", "Tests · Rehearse reversible axis changes", "Preserve all binary samples through storage axis changes."],
+    "AS-304": ["opus", "Tests · Trace intentional label remapping", "Convert a tiny integer label volume to separate editable structure masks."],
+    "AS-305": ["opus", "Tests · Check crop margins", "Measure retained background around a model before surface extraction."],
+    "AS-306": ["opus", "Tests · Validate surface cell selection", "Identify only cells where interpolation can cross the boundary."],
+    "AS-307": ["opus", "Tests · Cross-check mesh sampling", "Check how cell corners are numbered for surface extraction."],
+    "AS-308": ["opus", "Tests · Create a minimal lossless crop", "Extract a tight crop and record its original lower corner."],
+    "AS-309": ["opus", "Tests · Validate ordered slice transforms", "Ensure per-slice changes survive reconstruction."],
+    "AS-310": ["opus", "Tests · Check threshold convention", "Make the synthetic calibration threshold reproducible."],
+    "AS-311": ["opus", "Integration · Raw layout to bounds", "Detect wrong stride despite equal voxel counts."],
+    "AS-312": ["opus", "Integration · Raw layout to occupied planes", "Test asymmetric ramps and truncated input."],
+    "AS-313": ["opus", "Integration · Bounds to retained margins", "Detect off-by-one upper-bound mistakes."],
+    "AS-314": ["opus", "Integration · Crop and restore round trip", "Require bitwise equality and independent crop limits."],
+    "AS-315": ["opus", "Integration · Separation after label splitting", "Verify disjoint labels and a deliberate overlap after corruption."],
+    "AS-316": ["opus", "Integration · Label to physical centroid", "Detect swapped structure codes with unchanged union."],
+    "AS-317": ["opus", "Integration · Exposed faces to physical area", "Check a cuboid against a direct formula and add an internal cavity."],
+    "AS-318": ["opus", "Integration · Volume after axis permutation", "Permute spacing with the mask and verify independent expected volume."],
+    "AS-319": ["opus", "Integration · Plane counts after transposition", "Verify relabeling each axis and inverse transposition."],
+    "AS-320": ["opus", "Integration · Interpolation cell patterns", "Verify every mixed cell and its complemented code on tiny grids."],
+    "AS-321": ["opus", "Integration · Scaled slices to calibration mask", "Show a wrongly global transform changes foreground positions."],
+    "AS-322": ["opus", "Integration · Threshold to interpolation cells", "Check constant fields, equality and a sloped field."],
+    "AS-323": ["opus", "Integration · Cropped centroid offset", "Translate the local centroid back by the crop offset times spacing."],
+    "AS-324": ["opus", "Integration · Exposed faces after restoration", "Zero padding cannot change the number of exposed faces."],
+    "AS-325": ["opus", "Integration · Independent crops by label", "Check each crop remains associated with its own label when extents overlap."],
+    "b197d7955e86": ["AS-326", "Verify the CPU segmentation environment", "Check package integrity and test isolated offline installation without scans."],
+    "146a8d6a33dd": ["AS-327", "Verify model sources", "Check public model files and prepare an isolated synthetic CPU test."],
+    "AS-328": ["opus", "Check model part routing", "Verify the requested targets resolve to installed parts."],
+    "AS-329": ["opus", "Validate model folders", "Ensure the expected checkpoint set is present once."],
+    "AS-330": ["opus", "Check synthetic crop offsets", "Verify spatial placement of an automatically selected crop."],
+    "AS-331": ["opus", "Map sparse labels back to source", "Verify that automatic cropping preserves voxel identity."],
+    "AS-332": ["opus", "Check categorical resampling", "Preserve integer labels when changing sampling density."],
+    "AS-333": ["opus", "Verify center-aligned resampling", "Account for half-voxel shifts in changed spacing."],
+    "AS-334": ["opus", "Check synthetic inference outputs", "Require actual masks before claiming reconstruction."],
+    "AS-335": ["opus", "Reconcile emitted label volumes", "Compare model labels and split object counts."],
+    "AS-336": ["opus", "Check evidence of network isolation", "Test that missing privacy evidence cannot count as success."],
+    "AS-337": ["opus", "Check run resource samples", "Calculate resource peaks for CPU workflow stages."],
+    "AS-338": ["opus", "Compare inference repeat manifests", "Separate exact reproducibility from changing timing."],
+    "AS-339": ["opus", "Check simulated inference timeouts", "Ensure stopped processes cannot yield accepted output."],
+    "AS-340": ["opus", "Tests · Check model part routing", "Verify the requested targets resolve to installed parts."],
+    "AS-341": ["opus", "Tests · Validate model folders", "Ensure the expected checkpoint set is present once."],
+    "AS-342": ["opus", "Tests · Check synthetic crop offsets", "Verify spatial placement of an automatically selected crop."],
+    "AS-343": ["opus", "Tests · Map sparse labels back to source", "Verify that automatic cropping preserves voxel identity."],
+    "AS-344": ["opus", "Tests · Check categorical resampling", "Preserve integer labels when changing sampling density."],
+    "AS-345": ["opus", "Tests · Verify center-aligned resampling", "Account for half-voxel shifts in changed spacing."],
+    "AS-346": ["opus", "Tests · Check synthetic inference outputs", "Require actual masks before claiming reconstruction."],
+    "AS-347": ["opus", "Tests · Reconcile emitted label volumes", "Compare model labels and split object counts."],
+    "AS-348": ["opus", "Tests · Check evidence of network isolation", "Test that missing privacy evidence cannot count as success."],
+    "AS-349": ["opus", "Tests · Check run resource samples", "Calculate resource peaks for CPU workflow stages."],
+    "AS-350": ["opus", "Tests · Compare inference repeat manifests", "Separate exact reproducibility from changing timing."],
+    "AS-351": ["opus", "Tests · Check simulated inference timeouts", "Ensure stopped processes cannot yield accepted output."],
+    "AS-352": ["opus", "Integration · Active parts and checkpoint set", "Match requested targets to only the necessary synthetic components."],
+    "AS-353": ["opus", "Integration · Reconstruction after cropping", "Compare local indices mapped through crop affine against original world coordinates."],
+    "AS-354": ["opus", "Integration · Resampled voxel centers", "Use new grid physical positions to verify nearest source voxels including ties."],
+    "AS-355": ["opus", "Integration · Crop then change spacing", "Preserve original cropped outer faces using an axis aligned example."],
+    "AS-356": ["opus", "Integration · Nearest voxel within crop", "Walk from changed grid to crop to original using integer reference values."],
+    "AS-357": ["opus", "Integration · Empty inference handling", "Ensure a background-only synthetic result cannot proceed to model creation."],
+    "AS-358": ["opus", "Integration · Successful exit with a privacy fault", "Require both time-bounded completion and independent isolation evidence."],
+    "AS-359": ["opus", "Integration · Reconcile runtime clocks", "Check that sample span stays within observed process interval even with nonzero starting clock."],
+    "AS-360": ["opus", "Integration · Repeat execution evidence", "Require both runs to complete before comparing manifests and match durations to histories."],
+    "AS-361": ["opus", "Integration · Telemetry and resource reporting", "Make incomplete isolation evidence fail even if all resource samples look healthy."],
+    "AS-362": ["opus", "Integration · Reject identical empty repeats", "Demonstrate why matching digests alone cannot establish three usable masks."],
+    "AS-363": ["opus", "Integration · Label routing to output census", "Confirm required model parts exist and unknown labels or counts are rejected."],
+    "23daa4ebf3ac": ["AS-366", "Prepare spleen review", "Verify the original A1 viewer and build an unscored local overlay."],
+    "AS-367": ["opus", "Index mask slices", "Check count conservation across all three axes."],
+    "AS-368": ["opus", "Choose a visible focus", "Ensure hollow or split objects never focus on empty space."],
+    "AS-369": ["opus", "Map overlay pixels", "Verify corners and asymmetric landmarks in all three views."],
+    "AS-370": ["opus", "Invert a screen selection", "Check exact round trips and reject clicks beyond the frame."],
+    "AS-371": ["opus", "Jump between occupied planes", "Check separated runs and boundary navigation."],
+    "AS-372": ["opus", "Mark a thin outline", "Retain holes and isolated pixels without filling a region."],
+    "AS-373": ["opus", "Check mask edge contact", "Report only geometric contact and never infer completeness."],
+    "AS-374": ["opus", "Check review provenance", "Detect stale overlays after a single input changes."],
+    "AS-375": ["opus", "Keep human observations separate", "Ensure machine output cannot supply reviewer state."],
+    "AS-376": ["opus", "Verify raw overlay bytes", "Check invalid bytes even with a matching digest."],
+    "AS-377": ["opus", "Verify source to model indexing", "Use unequal dimensions and test the inverse."],
+    "AS-378": ["opus", "Bind independent review entries", "Preserve observations and expose conflicts explicitly."],
+    "AS-379": ["opus", "Tests · Index mask slices", "Check count conservation across all three axes."],
+    "AS-380": ["opus", "Tests · Choose a visible focus", "Ensure hollow or split objects never focus on empty space."],
+    "AS-381": ["opus", "Tests · Map overlay pixels", "Verify corners and asymmetric landmarks in all three views."],
+    "AS-382": ["opus", "Tests · Invert a screen selection", "Check exact round trips and reject clicks beyond the frame."],
+    "AS-383": ["opus", "Tests · Jump between occupied planes", "Check separated runs and boundary navigation."],
+    "AS-384": ["opus", "Tests · Mark a thin outline", "Retain holes and isolated pixels without filling a region."],
+    "AS-385": ["opus", "Tests · Check mask edge contact", "Report only geometric contact and never infer completeness."],
+    "AS-386": ["opus", "Tests · Check review provenance", "Detect stale overlays after a single input changes."],
+    "AS-387": ["opus", "Tests · Keep human observations separate", "Ensure machine output cannot supply reviewer state."],
+    "AS-388": ["opus", "Tests · Verify raw overlay bytes", "Check invalid bytes even with a matching digest."],
+    "AS-389": ["opus", "Tests · Verify source to model indexing", "Use unequal dimensions and test the inverse."],
+    "AS-390": ["opus", "Tests · Bind independent review entries", "Preserve observations and expose conflicts explicitly."],
+    "AS-391": ["opus", "Integration · Skip blank planes", "Use asymmetric fixtures. Check separated runs and boundary navigation."],
+    "AS-392": ["opus", "Integration · Locate focus on every plane", "Use asymmetric fixtures. Verify corners and asymmetric landmarks in all three views."],
+    "AS-393": ["opus", "Integration · Screen to voxel round trip", "Use asymmetric fixtures. Check exact round trips and reject clicks beyond the frame."],
+    "AS-394": ["opus", "Integration · Project a hollow outline", "Use asymmetric fixtures. Retain holes and isolated pixels without filling a region."],
+    "AS-395": ["opus", "Integration · Cross-check boundary counts", "Use asymmetric fixtures. Check count conservation across all three axes."],
+    "AS-396": ["opus", "Integration · Guard stale observations", "Use asymmetric fixtures. Preserve observations and expose conflicts explicitly."],
+    "AS-397": ["opus", "Integration · Separate unknowns from conflicts", "Use asymmetric fixtures. Ensure machine output cannot supply reviewer state."],
+    "AS-398": ["opus", "Integration · Reject corrupt focus inputs", "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."],
+    "AS-399": ["opus", "Integration · Check edges after decoding", "Use asymmetric fixtures. Report only geometric contact and never infer completeness."],
+    "AS-400": ["opus", "Integration · Reverse slice count axes", "Use asymmetric fixtures. Check count conservation across all three axes."],
+    "AS-401": ["opus", "Integration · Track a unique focus across transpose", "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."],
+    "AS-402": ["opus", "Integration · Recover a focus from display coordinates", "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."]
   }
 }
