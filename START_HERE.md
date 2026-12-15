@@ -8,7 +8,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · AS-515 quota hold. Automatic recovery earliest 09:21 Pacific on 15 December. AS-516 next with 36 untouched orders. Preserve the held 72-entry manifest.
+**Opus availability** · Timer resumed at AS-516 after AS-515. Preserve the blocked receipt. AS-556–627 prepared under AS-555. Check the live manifest and receipts before dispatch.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -37,7 +37,7 @@
 
 **Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
 
-**Editable masks** · [AS-552](evidence/AS-552.md) verified a synthetic edit and overlap through SimpleITK and raw NRRD checks. [AS-554](evidence/AS-554.md) verified scripted edits and native saves in 3D Slicer and reopened both edited and overlapping labels in a fresh process. Interactive review remains untested.
+**Editable masks** · [AS-552](evidence/AS-552.md) verified a synthetic edit and overlap through SimpleITK and raw NRRD checks. [AS-554](evidence/AS-554.md) verified scripted edits and native saves in 3D Slicer and reopened both edited and overlapping labels in a fresh process. Interactive review remains untested. [AS-555](evidence/AS-555.md) verified native export through Blender reopening and rendering. Winding correction is limited to known synthetic solids.
 
 **Synthetic mesh transfer** · [AS-478](evidence/AS-478.md) verified three separate label meshes through OBJ export and a fresh Blender reopen. Synthetic only.
 
@@ -53,7 +53,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. Check AS-515 recovery and preserve the timer. Verify native segmentation export to separate raw meshes and Blender on synthetic labels. Keep the AS-479 scoring limitations in force.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. Preserve the recovery timer. Review AS-516–551 against independent local workflow tests, then check native surface winding on paired axis orientations before generalizing the importer. Keep the AS-479 scoring limitations in force.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
