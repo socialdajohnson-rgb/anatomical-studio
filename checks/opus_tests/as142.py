@@ -9,7 +9,7 @@ import random
 import unittest
 
 # ---------------- ADAPTER (unspecified schema choices; PM review) ----------------
-ORDER_KEYS = ("indices", "median_step", "max_residual")  # ASSUMPTION: dict key names
+ORDER_KEYS = ("order", "median_step", "max_residual")  # ASSUMPTION: dict key names
 PLANE_AXES = {"axial": (0, (1, 2)), "coronal": (1, (0, 2)), "sagittal": (2, (0, 1))}  # navigated axis, in-plane axes
 
 

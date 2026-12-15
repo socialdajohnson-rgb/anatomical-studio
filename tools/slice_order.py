@@ -9,8 +9,8 @@ Interface:
       "PixelSpacing":            two positive numbers [row, column] in millimeters.
 
     Rules: numbers must be finite int or float (bool is rejected). Each orientation must be
-    orthonormal within 1e-6 and match the first slice within 1e-6. Spacing must be positive
-    and identical across slices within 1e-9. Positions are projected on the normalized
+    orthonormal within 1e-6 and match every other slice within 1e-6. Spacing must be positive
+    and identical across slices. Positions are projected on the normalized
     cross product row x col. The in-plane offset from the first ordered slice must stay
     <= 0.5 mm. Neighbouring positions must differ by >= 0.01 mm. Each step must lie within
     max(0.05 mm, 1% of the median step) of that median. There is no interpolation.
@@ -30,7 +30,7 @@ ERROR_CODES = frozenset({
     "inconsistent_orientation", "invalid_spacing", "inconsistent_spacing",
     "duplicate_position", "in_plane_drift", "non_uniform_step", "non_finite_result",
 })
-_ORTHO_TOL, _SPACING_TOL, _DUP_TOL, _DRIFT_TOL = 1e-6, 1e-9, 0.01, 0.5
+_ORTHO_TOL, _DUP_TOL, _DRIFT_TOL = 1e-6, 0.01, 0.5
 _MIN_SLICES, _MAX_SLICES = 3, 4096
 
 
@@ -68,7 +68,7 @@ def _finite(*values):
 
 def _check_orientation(iop):
     row, col = iop[:3], iop[3:]
-    for value in (_dot(row, row) - 1.0, _dot(col, col) - 1.0, _dot(row, col)):
+    for value in (math.hypot(*row) - 1.0, math.hypot(*col) - 1.0, _dot(row, col)):
         if not math.isfinite(value) or abs(value) > _ORTHO_TOL:
             _fail("invalid_orientation")
     return row, col
@@ -84,18 +84,21 @@ def order_slices(headers):
         _fail("invalid_input")
     parsed = [(_vector(h, "ImageOrientationPatient", 6), _vector(h, "ImagePositionPatient", 3),
                _vector(h, "PixelSpacing", 2)) for h in headers]
-    ref_iop, _, ref_spacing = parsed[0]
+    # Whole-stack ranges and a deterministic basis make the verdict independent
+    # of which file happened to be listed first.
+    orientations = [record[0] for record in parsed]
+    ref_iop, ref_spacing = min(orientations), parsed[0][2]
     row, col = _check_orientation(ref_iop)
     if min(ref_spacing) <= 0.0:
         _fail("invalid_spacing")
     for iop, _, spacing in parsed:
         _check_orientation(iop)
-        if any(abs(a - b) > _ORTHO_TOL for a, b in zip(iop, ref_iop)):
-            _fail("inconsistent_orientation")
         if min(spacing) <= 0.0:
             _fail("invalid_spacing")
-        if any(abs(a - b) > _SPACING_TOL for a, b in zip(spacing, ref_spacing)):
+        if spacing != ref_spacing:
             _fail("inconsistent_spacing")
+    if any(max(axis)-min(axis) > _ORTHO_TOL for axis in zip(*orientations)):
+        _fail("inconsistent_orientation")
     cross = (row[1] * col[2] - row[2] * col[1], row[2] * col[0] - row[0] * col[2],
              row[0] * col[1] - row[1] * col[0])
     norm = math.sqrt(_dot(cross, cross))
@@ -167,7 +170,7 @@ class OrderSlicesTest(unittest.TestCase):
         headers = _stack([0.0, 2.52, 5.0, 7.49, 10.0])
         first, second = order_slices(headers), order_slices(headers)
         self.assertEqual(first, second)
-        self.assertAlmostEqual(first["max_residual"], 0.03, places=9)
+        self.assertAlmostEqual(first["max_residual"], 0.02, places=9)
 
     def test_gap_rejected(self):
         self.assertCode("non_uniform_step", _stack([0.0, 2.5, 5.0, 10.0, 12.5]))

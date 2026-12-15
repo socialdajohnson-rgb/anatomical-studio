@@ -4,7 +4,7 @@ review): results are dicts using Adapter field names or same-length positional t
 indices refer to input positions; median step may be signed; each function receives only
 its own keys; only ValueError is asserted, codes unspecified. Unproved: exact error codes,
 float32 boundary rounding, residual definition, and per-position pairing through
-rescale_bounds, whose union output is order-invariant (expectedFailure spec gap)."""
+rescale_bounds, whose union output is order-invariant."""
 import copy
 import math
 import random
@@ -31,8 +31,8 @@ class Adapter:
     """Unspecified schema choices, isolated for PM review. Not an implementation."""
     GEOM_KEYS = ("ImageOrientationPatient", "ImagePositionPatient", "PixelSpacing")
     RESCALE_KEYS = ("BitsStored", "PixelRepresentation", "RescaleSlope", "RescaleIntercept")
-    ORDER_FIELDS = ("indices", "median_step", "max_residual")
-    BOUNDS_FIELDS = ("minimum", "maximum", "distinct_pairs", "fits_float32")
+    ORDER_FIELDS = ("order", "median_step", "max_residual")
+    BOUNDS_FIELDS = ("min", "max", "distinct_transforms", "fits_float32")
 
     @staticmethod
     def _fields(result, names):
@@ -51,7 +51,10 @@ class Adapter:
     @classmethod
     def bounds(cls, records):
         heads = [{k: copy.deepcopy(r[k]) for k in cls.RESCALE_KEYS} for r in records]
-        return cls._fields(subject113.rescale_bounds(heads), cls.BOUNDS_FIELDS)  # noqa: F821
+        result = subject113.rescale_bounds(heads)
+        if not result["ok"]:
+            raise ValueError(result["error"])
+        return cls._fields(result, cls.BOUNDS_FIELDS)
 
 
 def make_stack(plan=PLAN, direction=1, shuffle=True, seed=7):
@@ -132,15 +135,13 @@ class PerSliceScaleAfterReordering(unittest.TestCase):
         self.assertNotEqual([transform_of(r) for r in swapped], list(PLAN))
         self.assertEqual(Adapter.bounds(swapped), Adapter.bounds(ordered))
 
-    @unittest.expectedFailure
-    def test_spec_gap_bounds_contract_exposes_per_position_pairing(self):
-        """Spec gap: rescale_bounds reports only a union and a pair count, so a
-        wrong position pairing cannot change its output under the AS-113 contract."""
+    def test_per_slice_bounds_distinguish_swapped_scaling(self):
         ordered, _, _ = make_stack(shuffle=False)
         swapped = copy.deepcopy(ordered)
         for k in Adapter.RESCALE_KEYS:
             swapped[1][k], swapped[2][k] = swapped[2][k], swapped[1][k]
-        self.assertNotEqual(Adapter.bounds(swapped), Adapter.bounds(ordered))
+        self.assertNotEqual([Adapter.bounds([h]) for h in ordered],
+                            [Adapter.bounds([h]) for h in swapped])
 
     def test_geometry_defects_are_rejected_before_scaling(self):
         def drop_middle(recs, perm):

@@ -150,9 +150,7 @@ class DecodeGateRehearsal(unittest.TestCase):
                 headers = case["headers"]
                 self.assertIs(case["expected_pass"], False)
                 self.assertNotEqual(_digest(headers), _digest(self.headers))
-                if any(_decode_view(h) != base_view for h in headers):
-                    self.skipTest("contract limitation: fault altered decode "
-                                  "fields, so it is not outside the gate")
+                self.assertTrue(all(_decode_view(h)==base_view for h in headers))
                 result = _budget(headers)
                 self.assertShape(result)
                 self.assertIs(result["ok"], True)

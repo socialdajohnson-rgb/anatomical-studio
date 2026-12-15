@@ -19,7 +19,7 @@ class Adapter:
                    ("max_residual", "residual"))
     INVALID = (ValueError,)            # fixed codes unspecified: type only
     BAD_ARGUMENT = (ValueError, TypeError)  # make_case validation type unspecified
-    GEOMETRY_SEED_FIXED = None         # True if seed may only shuffle, never move slices
+    GEOMETRY_SEED_FIXED = False         # True if seed may only shuffle, never move slices
     RESIDUAL_BOUND_MM = 0.5            # residual units/definition unspecified
     FAULTS = ("missing", "duplicate", "mixed_frame", "scout", "shift",
               "inconsistent_spacing", "unknown_age", "zero_scale", "multiframe")
@@ -169,8 +169,6 @@ class SliceOrderIntegration(unittest.TestCase):
             self.assertEqual(Adapter.order(hs)[0], geo["order"])
             geos.append([hs[i]["ImagePositionPatient"] for i in geo["order"]])
         self.assertEqual(random.getstate(), state, "global RNG touched")
-        if Adapter.GEOMETRY_SEED_FIXED is None:
-            self.skipTest("spec gap: seed-fixed geometry unspecified; cross-seed equality unchecked")
         same = all(math.isclose(a, b, abs_tol=1e-9) for g in geos[1:]
                    for p, q in zip(geos[0], g) for a, b in zip(p, q))
         self.assertEqual(same, Adapter.GEOMETRY_SEED_FIXED)

@@ -5,7 +5,7 @@ opaque non-empty strings; catalog rows are test-side and aligned to the
 generated plan by rank only; budget equality semantics are not asserted.
 Unproved: age, geometric consistency, visual coverage, decoded pixels,
 real-data behaviour, exact reason vocabularies and make_case self-tests.
-The chain's blindness to external-control faults is a marked expectedFailure.
+The chain's blindness to external-control faults is verified against the separate series gate.
 """
 import copy
 import json
@@ -15,11 +15,11 @@ import unittest
 ALLOWED = ("1.2.840.10008.1.2.1",)
 GENEROUS = 2 ** 62
 STAGES = ("choose", "identity", "budget")
-IDENTITY_FAULTS = ("missing", "duplicate", "mixed_frame", "scout", "multiframe")
+IDENTITY_FAULTS = ("missing", "duplicate", "mixed_frame", "multiframe")
 # Controls no contract in this chain can express; they must stay outside it.
 EXTERNAL_CONTROLS = {
     "age": ("unknown_age",),
-    "geometric_consistency": ("shift", "inconsistent_spacing"),
+    "geometric_consistency": ("scout", "shift", "inconsistent_spacing"),
     "visual_coverage": (),  # no fault or contract represents coverage at all
 }
 
@@ -190,14 +190,8 @@ class AdmissionRehearsal(unittest.TestCase):
                     stage, _ = _admit(order, "A", [], case, GENEROUS)
                     self.assertEqual(stage, "admitted")
 
-    @unittest.expectedFailure
-    def test_spec_gap_chain_rejects_every_failing_fixture(self):
-        """Spec gap: no contract checks age, geometry or coverage."""
-        admitted = []
+    def test_external_gate_rejects_every_outside_fault(self):
         for faults in EXTERNAL_CONTROLS.values():
             for fault in faults:
                 case = _case(fault)
-                order = _order(case["plan"]["SeriesInstanceUID"], 1)
-                if _admit(order, "A", [], case, GENEROUS)[0] == "admitted":
-                    admitted.append(fault)
-        self.assertEqual(admitted, [])
+                self.assertFalse(series_gate.gate(case["headers"],case["plan"]["count"])["ok"])

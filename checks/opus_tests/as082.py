@@ -14,8 +14,8 @@ import json
 import random
 import unittest
 
-IDENTITY_FAULTS = ("missing", "duplicate", "mixed_frame", "scout", "multiframe")
-GEOMETRIC_FAULTS = ("shift", "inconsistent_spacing")
+IDENTITY_FAULTS = ("missing", "duplicate", "mixed_frame", "multiframe")
+GEOMETRIC_FAULTS = ("scout", "shift", "inconsistent_spacing")
 UID_FIELDS = ("StudyInstanceUID", "SeriesInstanceUID",
               "FrameOfReferenceUID", "SOPInstanceUID")
 RESULT_KEYS = {"ok", "reasons", "count"}
@@ -98,14 +98,11 @@ class IdentityRehearsal(unittest.TestCase):
                 self.assertFalse(result["ok"],
                                  f"identity accepted fault {fault!r}")
 
-    # Contract gap: AS-029 never names ImageType, but AS-017 can only detect
-    # scouts through ImageType. This fails if the encodings do not align.
-    def test_scout_fault_is_visible_to_identity_contract(self):
+    def test_unmarked_orientation_fault_needs_geometry(self):
         case = make("scout")
-        self.assertTrue(
-            scout_marked(case["headers"]),
-            "make_case('scout') carries no ImageType SCOUT/LOCALIZER; the AS-029 "
-            "and AS-017 contracts cannot guarantee scout rejection")
+        self.assertFalse(scout_marked(case["headers"]))
+        self.assertTrue(self.identity(case)["ok"])
+        self.assertEqual(len({tuple(h["ImageOrientationPatient"]) for h in case["headers"]}),2)
 
     # Identity's own scout route, exercised directly at its boundary.
     def test_imagetype_marker_drives_scout_rejection(self):

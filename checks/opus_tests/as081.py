@@ -175,6 +175,10 @@ class SelectionToSeriesIdentity(unittest.TestCase):
 
     # --- contract limitation (not a pass) ------------------------------------
     def test_subject_and_bytes_continuity_limitation(self):
-        self.skipTest("Spec gap: verify_identity has no subject or bytes input, so a "
-                      "substitution preserving series/study/count but changing subject "
-                      "cannot be detected at this boundary.")
+        source = self.resolve("A",1)
+        changed = dict(source,subject="different",bytes=1)
+        self.assertNotEqual(source,changed)
+        self.assertEqual(_plan(source),_plan(changed))
+        self.assertEqual(_headers(source),_headers(changed))
+        # Matching identifiers alone prove neither subject nor byte continuity.
+        self.assertTrue(self.verify(_plan(source),_headers(changed))["ok"])

@@ -154,8 +154,9 @@ class MaskGridProvenanceTest(unittest.TestCase):
         self._assert_rejected(grid_a, grid_b)
 
     def test_provenance_beyond_affine_is_not_expressible(self):
-        self.skipTest(
-            "Contract limitation: compare_masks sees only shape and affine, so "
-            "two acquisitions with coincidentally equal grids cannot be told "
-            "apart, and shape axis order versus make_affine column/row/slice "
-            "is unspecified. Not proved here.")
+        # Same geometry can come from unrelated sources. Identity must be checked separately.
+        a,b = dict(_grid(),source="A"),dict(_grid(),source="B")
+        data = _mask_bytes()
+        result = subject22.compare_masks(_chunks(data,[4]),_chunks(data,[6]),a,b)
+        self.assertTrue(result["passed"])
+        self.assertNotEqual(a["source"],b["source"])
