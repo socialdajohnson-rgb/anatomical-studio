@@ -6,9 +6,9 @@ Drafted by Claude Code on 13 December 2026 for Codex review. Storage approved on
 
 1. **Metadata readers installed** · Python 3.12 with pydicom 3.0.2, DuckDB 2.0.1 and NumPy 2.2.6. See [AS-126](../evidence/AS-126.md) and the offline rebuild instructions below.
 2. **CPU environment installed** · [AS-326](../evidence/AS-326.md) verified all 114 pinned wheels and tested imports in .venv/seg. Use .venv/seg-cpu and plan/seg-cpu.lock for inference after the [AS-327](../evidence/AS-327.md) correction. Use `bash checks/seg_cpu.sh` for network-isolated checks. Keep reporting disabled in every sandbox.
-3. **3D Slicer 5.12.4** · Download the Linux archive (498,717,156 bytes) and check the published SHA-512 before extracting into its own application directory beside Blender. Confirm from Slicer's documentation how to keep its settings and database private before first launch. That option is not verified here.
+3. **3D Slicer 5.12.4 installed** · [AS-554](../evidence/AS-554.md) verified the official Linux archive and tested native synthetic segmentation edits and reopening. Use `bash checks/slicer_masks.sh` for the isolated test. Keep this project-local app and its helpers inside the sandbox. Interactive use and DICOM ingestion are untested.
 
-Use the [AS-327 cumulative charge](../evidence/AS-327.md) of 2,075,392,204 bytes, including the AS-236 baseline. Reuse the verified wheel and metadata in private/as237. Add later setup metadata, downloads and failed attempts to the byte log before estimating new work. Count identical, consistently declared software content once per planned fetch and enforce one fetch per digest. tools/transfer_guard.py holds scan limits only. Keep software counts separately.
+Use the [AS-554 conservative cumulative charge](../evidence/AS-554.md) of 3,073,925,545 bytes, including the AS-236 baseline. Reuse the verified wheel and metadata in private/as237. Add later setup metadata, downloads and failed attempts to the byte log before estimating new work. Count identical, consistently declared software content once per planned fetch and enforce one fetch per digest. tools/transfer_guard.py holds scan limits only. Keep software counts separately.
 
 ## TotalSegmentator, private and offline
 

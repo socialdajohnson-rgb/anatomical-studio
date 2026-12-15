@@ -1,0 +1,14 @@
+{
+  "edited_voxels": 15,
+  "foreground": {
+    "Step": 720,
+    "Tower": 1214,
+    "Wing": 1126
+  },
+  "native_sha256": "02aa69ece83a992feb7ac46d0d9036053af7987fdb90f5989d515a473a207b35",
+  "network_isolated": true,
+  "overlap_sha256": "02d5f267035e4e0445361c58a01596884cd5c741cf5be6df99b01b57605b69cb",
+  "revision": "4e21c19",
+  "settings_isolated": true,
+  "version": "5.12.4"
+}
