@@ -6,7 +6,7 @@
 
 **Phase** · M1 public CT pilot. **0/5 milestones accepted, 0/3 cases selected, 0/6 scored runs.**
 
-**Next action** · Opus owns delivery. Connect segmentation to the mesh builder and reopen the editable result in Blender. See [Opus handoff](CLAUDE.md). A1 spleen review can proceed in parallel.
+**Next action** · Opus owns delivery. The [mask adapter](evidence/AS-629.md) passes its synthetic Blender reopen check. Next: one command per case from import through Slicer masks to a Blender scene, on synthetic inputs. See [Opus handoff](CLAUDE.md). A1 spleen review can proceed in parallel.
 
 ## Case gate
 
@@ -16,4 +16,4 @@ A1 is already [verified locally](evidence/AS-161.md). No repeat download. Both k
 
 ## Reuse
 
-[Interface](tasks/AS-629.txt) · [Blender check](evidence/AS-630.md) · [Setup](plan/setup.md) · [Synthetic inference](evidence/AS-365.md) · [Editable masks](evidence/AS-554.md) · [Blender render](evidence/AS-555.md)
+[Interface](tasks/AS-629.txt) · [Mask adapter](pipeline/mask_adapter.py) · [Blender check](evidence/AS-630.md) · [Setup](plan/setup.md) · [Synthetic inference](evidence/AS-365.md) · [Editable masks](evidence/AS-554.md) · [Blender render](evidence/AS-555.md)
