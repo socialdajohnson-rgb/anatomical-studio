@@ -1846,6 +1846,186 @@
       "AS-366",
       "Prepare spleen review",
       "Verify the original A1 viewer and build an unscored local overlay."
+    ],
+    "AS-367": [
+      "opus",
+      "Index mask slices",
+      "Check count conservation across all three axes."
+    ],
+    "AS-368": [
+      "opus",
+      "Choose a visible focus",
+      "Ensure hollow or split objects never focus on empty space."
+    ],
+    "AS-369": [
+      "opus",
+      "Map overlay pixels",
+      "Verify corners and asymmetric landmarks in all three views."
+    ],
+    "AS-370": [
+      "opus",
+      "Invert a screen selection",
+      "Check exact round trips and reject clicks beyond the frame."
+    ],
+    "AS-371": [
+      "opus",
+      "Jump between occupied planes",
+      "Check separated runs and boundary navigation."
+    ],
+    "AS-372": [
+      "opus",
+      "Mark a thin outline",
+      "Retain holes and isolated pixels without filling a region."
+    ],
+    "AS-373": [
+      "opus",
+      "Check mask edge contact",
+      "Report only geometric contact and never infer completeness."
+    ],
+    "AS-374": [
+      "opus",
+      "Check review provenance",
+      "Detect stale overlays after a single input changes."
+    ],
+    "AS-375": [
+      "opus",
+      "Keep human observations separate",
+      "Ensure machine output cannot supply reviewer state."
+    ],
+    "AS-376": [
+      "opus",
+      "Verify raw overlay bytes",
+      "Check invalid bytes even with a matching digest."
+    ],
+    "AS-377": [
+      "opus",
+      "Verify source to model indexing",
+      "Use unequal dimensions and test the inverse."
+    ],
+    "AS-378": [
+      "opus",
+      "Bind independent review entries",
+      "Preserve observations and expose conflicts explicitly."
+    ],
+    "AS-379": [
+      "opus",
+      "Tests · Index mask slices",
+      "Check count conservation across all three axes."
+    ],
+    "AS-380": [
+      "opus",
+      "Tests · Choose a visible focus",
+      "Ensure hollow or split objects never focus on empty space."
+    ],
+    "AS-381": [
+      "opus",
+      "Tests · Map overlay pixels",
+      "Verify corners and asymmetric landmarks in all three views."
+    ],
+    "AS-382": [
+      "opus",
+      "Tests · Invert a screen selection",
+      "Check exact round trips and reject clicks beyond the frame."
+    ],
+    "AS-383": [
+      "opus",
+      "Tests · Jump between occupied planes",
+      "Check separated runs and boundary navigation."
+    ],
+    "AS-384": [
+      "opus",
+      "Tests · Mark a thin outline",
+      "Retain holes and isolated pixels without filling a region."
+    ],
+    "AS-385": [
+      "opus",
+      "Tests · Check mask edge contact",
+      "Report only geometric contact and never infer completeness."
+    ],
+    "AS-386": [
+      "opus",
+      "Tests · Check review provenance",
+      "Detect stale overlays after a single input changes."
+    ],
+    "AS-387": [
+      "opus",
+      "Tests · Keep human observations separate",
+      "Ensure machine output cannot supply reviewer state."
+    ],
+    "AS-388": [
+      "opus",
+      "Tests · Verify raw overlay bytes",
+      "Check invalid bytes even with a matching digest."
+    ],
+    "AS-389": [
+      "opus",
+      "Tests · Verify source to model indexing",
+      "Use unequal dimensions and test the inverse."
+    ],
+    "AS-390": [
+      "opus",
+      "Tests · Bind independent review entries",
+      "Preserve observations and expose conflicts explicitly."
+    ],
+    "AS-391": [
+      "opus",
+      "Integration · Skip blank planes",
+      "Use asymmetric fixtures. Check separated runs and boundary navigation."
+    ],
+    "AS-392": [
+      "opus",
+      "Integration · Locate focus on every plane",
+      "Use asymmetric fixtures. Verify corners and asymmetric landmarks in all three views."
+    ],
+    "AS-393": [
+      "opus",
+      "Integration · Screen to voxel round trip",
+      "Use asymmetric fixtures. Check exact round trips and reject clicks beyond the frame."
+    ],
+    "AS-394": [
+      "opus",
+      "Integration · Project a hollow outline",
+      "Use asymmetric fixtures. Retain holes and isolated pixels without filling a region."
+    ],
+    "AS-395": [
+      "opus",
+      "Integration · Cross-check boundary counts",
+      "Use asymmetric fixtures. Check count conservation across all three axes."
+    ],
+    "AS-396": [
+      "opus",
+      "Integration · Guard stale observations",
+      "Use asymmetric fixtures. Preserve observations and expose conflicts explicitly."
+    ],
+    "AS-397": [
+      "opus",
+      "Integration · Separate unknowns from conflicts",
+      "Use asymmetric fixtures. Ensure machine output cannot supply reviewer state."
+    ],
+    "AS-398": [
+      "opus",
+      "Integration · Reject corrupt focus inputs",
+      "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."
+    ],
+    "AS-399": [
+      "opus",
+      "Integration · Check edges after decoding",
+      "Use asymmetric fixtures. Report only geometric contact and never infer completeness."
+    ],
+    "AS-400": [
+      "opus",
+      "Integration · Reverse slice count axes",
+      "Use asymmetric fixtures. Check count conservation across all three axes."
+    ],
+    "AS-401": [
+      "opus",
+      "Integration · Track a unique focus across transpose",
+      "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."
+    ],
+    "AS-402": [
+      "opus",
+      "Integration · Recover a focus from display coordinates",
+      "Use asymmetric fixtures. Ensure hollow or split objects never focus on empty space."
     ]
   }
 }
