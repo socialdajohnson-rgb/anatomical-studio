@@ -1191,6 +1191,191 @@
       "AS-236",
       "Verify setup capacity",
       "Check software receipts and count remaining setup bytes separately from scan transfers."
+    ],
+    "9b191a409aeb": [
+      "AS-237",
+      "Prepare offline CPU setup",
+      "Review the segmentation package and stage independent software and privacy checks."
+    ],
+    "AS-238": [
+      "opus",
+      "Check pinned release selection",
+      "Select the exact wheel from an already filtered release."
+    ],
+    "AS-239": [
+      "opus",
+      "Verify source and staged wheel agreement",
+      "Compare release information and local artifact evidence."
+    ],
+    "AS-240": [
+      "opus",
+      "Check the dependency graph",
+      "Find missing or unused packages before installing anything."
+    ],
+    "AS-241": [
+      "opus",
+      "Compare a frozen package inventory",
+      "Detect drift from the selected software versions."
+    ],
+    "AS-242": [
+      "opus",
+      "Verify wheel member receipts",
+      "Check all expected member sizes and hashes before use."
+    ],
+    "AS-243": [
+      "opus",
+      "Reconcile setup transfer attempts",
+      "Charge partial and interrupted transfers before estimating remaining capacity."
+    ],
+    "AS-244": [
+      "opus",
+      "Estimate peak installation space",
+      "Account for temporary extraction and retained archives separately."
+    ],
+    "AS-245": [
+      "opus",
+      "Validate a complete model inventory",
+      "Prevent a missing model component from triggering a later download."
+    ],
+    "AS-246": [
+      "opus",
+      "Check local-only configuration evidence",
+      "Refuse settings that would permit telemetry or automatic downloads."
+    ],
+    "AS-247": [
+      "opus",
+      "Evaluate an offline smoke test",
+      "Separate declared settings from observed runtime behavior."
+    ],
+    "AS-248": [
+      "opus",
+      "Bind segmentation outputs to the run",
+      "Ensure all three model outputs use the same input and settings."
+    ],
+    "AS-249": [
+      "opus",
+      "Check reproducibility of setup records",
+      "Detect configuration and weight changes between repeat runs."
+    ],
+    "AS-250": [
+      "opus",
+      "Tests · Check pinned release selection",
+      "Select the exact wheel from an already filtered release."
+    ],
+    "AS-251": [
+      "opus",
+      "Tests · Verify source and staged wheel agreement",
+      "Compare release information and local artifact evidence."
+    ],
+    "AS-252": [
+      "opus",
+      "Tests · Check the dependency graph",
+      "Find missing or unused packages before installing anything."
+    ],
+    "AS-253": [
+      "opus",
+      "Tests · Compare a frozen package inventory",
+      "Detect drift from the selected software versions."
+    ],
+    "AS-254": [
+      "opus",
+      "Tests · Verify wheel member receipts",
+      "Check all expected member sizes and hashes before use."
+    ],
+    "AS-255": [
+      "opus",
+      "Tests · Reconcile setup transfer attempts",
+      "Charge partial and interrupted transfers before estimating remaining capacity."
+    ],
+    "AS-256": [
+      "opus",
+      "Tests · Estimate peak installation space",
+      "Account for temporary extraction and retained archives separately."
+    ],
+    "AS-257": [
+      "opus",
+      "Tests · Validate a complete model inventory",
+      "Prevent a missing model component from triggering a later download."
+    ],
+    "AS-258": [
+      "opus",
+      "Tests · Check local-only configuration evidence",
+      "Refuse settings that would permit telemetry or automatic downloads."
+    ],
+    "AS-259": [
+      "opus",
+      "Tests · Evaluate an offline smoke test",
+      "Separate declared settings from observed runtime behavior."
+    ],
+    "AS-260": [
+      "opus",
+      "Tests · Bind segmentation outputs to the run",
+      "Ensure all three model outputs use the same input and settings."
+    ],
+    "AS-261": [
+      "opus",
+      "Tests · Check reproducibility of setup records",
+      "Detect configuration and weight changes between repeat runs."
+    ],
+    "AS-262": [
+      "opus",
+      "Integration · Release to verified artifact",
+      "Only match the selected candidate to the observed file. A yanked or lower-ranked file must fail."
+    ],
+    "AS-263": [
+      "opus",
+      "Integration · Release pins to dependency closure",
+      "Construct the pins from matched synthetic records, then detect missing transitive packages."
+    ],
+    "AS-264": [
+      "opus",
+      "Integration · Dependency closure to installed inventory",
+      "Keep a shared dependency once and detect installed drift after the graph passes."
+    ],
+    "AS-265": [
+      "opus",
+      "Integration · Installed packages to repeat profile",
+      "Verify the inventory before fingerprinting and exercise two package versions and stale local records."
+    ],
+    "AS-266": [
+      "opus",
+      "Integration · Member receipts to model completeness",
+      "Compare each observed model payload with an expected member record, then demand the full verified component set."
+    ],
+    "AS-267": [
+      "opus",
+      "Integration · Setup capacity and temporary space",
+      "Supply separate network and disk limits. Make each fail alone while the other has spare capacity."
+    ],
+    "AS-268": [
+      "opus",
+      "Integration · Selected size to transfer receipts",
+      "Use the selected artifact size as expected bytes. Preserve previous failures and reject a wrong final count."
+    ],
+    "AS-269": [
+      "opus",
+      "Integration · Model inventory to repeat profile",
+      "After matching components, verify the resulting profile changes if a refreshed component is deliberately repinned."
+    ],
+    "AS-270": [
+      "opus",
+      "Integration · Declared privacy and observed isolation",
+      "Require both checks independently. An apparently clean run cannot repair a permissive setting."
+    ],
+    "AS-271": [
+      "opus",
+      "Integration · Smoke test to output binding",
+      "Require the same three digests across observations and bound outputs even when each component separately passes."
+    ],
+    "AS-272": [
+      "opus",
+      "Integration · Frozen settings to output provenance",
+      "Use the setup profile as config. Detect stale artifacts made with a different thread count."
+    ],
+    "AS-273": [
+      "opus",
+      "Integration · Dependency graph to frozen settings",
+      "Validate reachability before building a profile. Compare reordered roots, dependency changes that change pin membership and an unused pin."
     ]
   }
 }
