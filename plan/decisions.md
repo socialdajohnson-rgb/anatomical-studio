@@ -15,5 +15,7 @@
 
 9. **Independent Opus recovery, 14 December.** Alex requested recovery without Codex capacity. A user-level timer checks verified subscription holds every two minutes and may continue untouched approved jobs after the stated reset. See [AS-160](../evidence/AS-160.md) for restrictions, tests and stop controls. No general unattended work-order generation or new billing authority.
 
+10. **Pipeline first, 15 December.** [AS-628](../evidence/AS-628.md) supersedes AS-032 reserve targets. Codex reads replies, picks the next useful result, organizes files and verifies integration. Give Opus coherent engineering problems. Leave it idle when no such work exists. Keep the hourly check and verified quota recovery.
+
 ## Later
 Small-model selection for the on-device guide, setup on other hardware, interactive styling, offline usability study and privacy tests. Wider CT coverage, MRI or autonomous development need separate scoping. Medical interpretation is outside this product.

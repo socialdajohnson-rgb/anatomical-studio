@@ -86,6 +86,14 @@ class Queue(unittest.TestCase):
         self.assertEqual(mod.reserve(self.jobs,self.respond,lambda:True,lambda:swapped),'inspect')
         self.assertEqual(len(self.calls),2)
 
+    def test_empty_backlog_has_no_refill_target(self):
+        with patch.object(mod,'schedule_status',return_value='ACTIVE'):
+            for states in ({'AS-101':'reviewed'}, {'AS-101':'queued'}):
+                report=mod.handoff(states)
+                self.assertNotIn('refill_due',report)
+                self.assertEqual(report['waiting'],list(states.values()).count('queued'))
+        self.assertIn('Read relevant Opus replies',mod.PROMPT)
+
     def test_reject_packet_drift(self):
         path=self.home/'tasks'
         path.mkdir()
