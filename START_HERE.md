@@ -8,7 +8,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · AS-404–475 drained after automatic recovery. AS-480–551 is the active finite queue. Reconcile live receipts and worker state first. The dashboard now supports a 256 KiB catalog.
+**Opus availability** · AS-515 quota hold. Automatic recovery earliest 09:21 Pacific on 15 December. AS-516 next with 36 untouched orders. Preserve the held 72-entry manifest.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -37,6 +37,8 @@
 
 **Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
 
+**Editable masks** · [AS-552](evidence/AS-552.md) verified a synthetic edit and overlap through SimpleITK and raw NRRD checks. 3D Slicer editor verification remains pending.
+
 **Synthetic mesh transfer** · [AS-478](evidence/AS-478.md) verified three separate label meshes through OBJ export and a fresh Blender reopen. Synthetic only.
 
 **Full-resolution check** · [AS-365](evidence/AS-365.md) passed CPU prediction and exact grid restoration on synthetic data. Separate label controls passed. AS-366 produced a nonempty unscored A1 spleen estimate. Human coverage remains pending.
@@ -51,7 +53,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. Prioritize the local editable mask round trip using AS-478 synthetic labels and verify reopened content, layers and spatial frame. Review AS-480 onward independently before any integration. Keep the AS-479 scoring limitations in force.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. Review AS-480–514 independently against the AS-552 synthetic results. Preserve the AS-515 hold. Verify actual 3D Slicer compatibility separately under plan/setup.md. Keep the AS-479 scoring limitations in force.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 

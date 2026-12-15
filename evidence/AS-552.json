@@ -1,0 +1,65 @@
+{
+  "files": {
+    "Calibration.seg.nrrd": {
+      "layers": 1,
+      "parts": {
+        "Step": {
+          "extent": "4 18 3 11 2 8",
+          "obj": "741c682994f7bdbc3bad70347dd9679e6ec79ed82ca67cbc0f37bfdf2ba95389",
+          "voxels": 705
+        },
+        "Tower": {
+          "extent": "31 44 14 22 7 19",
+          "obj": "441cf1703fa6b42168d1888baa08ab8d5daee65e4a3dec97bd8abf1c900a06f7",
+          "voxels": 1214
+        },
+        "Wing": {
+          "extent": "9 15 20 37 12 22",
+          "obj": "6e30a7b5e11b49786c1f930e88ede6eb094aaab7db7b71a04ac8d3da0e333352",
+          "voxels": 1126
+        }
+      },
+      "sha256": "a08cf1d4314f5b5674895d3e6bc8802dc0d166285396c5116d429ebcb028e99f"
+    },
+    "Edited.seg.nrrd": {
+      "layers": 1,
+      "parts": {
+        "Step": {
+          "extent": "4 19 3 11 2 8",
+          "obj": "939fca2f9dc4a304127a79dd3f70dc97ffbf6c25067a4cd9515dc9ca649ee6c4",
+          "voxels": 720
+        },
+        "Tower": {
+          "extent": "31 44 14 22 7 19",
+          "obj": "441cf1703fa6b42168d1888baa08ab8d5daee65e4a3dec97bd8abf1c900a06f7",
+          "voxels": 1214
+        },
+        "Wing": {
+          "extent": "9 15 20 37 12 22",
+          "obj": "6e30a7b5e11b49786c1f930e88ede6eb094aaab7db7b71a04ac8d3da0e333352",
+          "voxels": 1126
+        }
+      },
+      "sha256": "3d1f5bf8167bcc1e05fdbcde7bd4f81a260899a053eb22f83558307a4718071e"
+    },
+    "Overlap.seg.nrrd": {
+      "layers": 2,
+      "parts": {
+        "Step": {
+          "extent": "4 19 3 25 2 12",
+          "voxels": 721
+        },
+        "Tower": {
+          "extent": "31 44 14 22 7 19",
+          "voxels": 1214
+        },
+        "Wing": {
+          "extent": "9 15 20 37 12 22",
+          "voxels": 1126
+        }
+      },
+      "sha256": "727e56364d28ecdc223e0dd10414dda809e744bac57a3cc5cec8601c34994522"
+    }
+  },
+  "input": "353e2997071f9037ba61b1ae00c0076eeb6ae8b10232b7a19667222fdb957f82"
+}
