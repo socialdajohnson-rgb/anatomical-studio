@@ -1,14 +1,14 @@
-# Anatomical Studio | 14 December 2026
+# Anatomical Studio | 15 December 2026
 
 [Open the agent dashboard](delivery/dashboard/index.html) · [Activity and verification](evidence/AS-006.md)
 
-**Hands-on review** · [Open the A1 checklist](review/first-look.html) on this workstation. [AS-275 checks](evidence/AS-275.md). [First review recorded](evidence/AS-275-review.md). Viewer easy to use. Both kidneys complete by owner review. Spleen uncertain in all three views.
+**Hands-on review** · [Open the new spleen review](review/spleen-review.html) · [AS-366](evidence/AS-366.md). [Open the A1 checklist](review/first-look.html) on this workstation. [AS-275 checks](evidence/AS-275.md). [First review recorded](evidence/AS-275-review.md). Viewer easy to use. Both kidneys complete by owner review. Spleen uncertain in all three views.
 
 **Hourly return enabled** · [Queue and verification](evidence/AS-012.md). Run `python3 tools/return_to_studio.py status` first. AS-013 and AS-014 are integrated. AS-015 failed review. AS-026 was integrated with corrections in [AS-101](evidence/AS-101.md). Check [AS-032](evidence/AS-032.md) and run `python3 tools/review_queue.py --brief`. Refill useful work before a deep review. Use the reserve procedure in agents/README.md. Do not replay returned work.
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · AS-299 reached a subscription hold. Recovery timer waiting until at least 23:21 Pacific. AS-300 next with 26 untouched orders. Preserve the held manifest. Separate [36-order reserve](tasks/reserve-327.json) ready after drain and worker exit.
+**Opus availability** · Timer recovered AS-300–325 after AS-299. Previous manifest drained. AS-328–363 and AS-367–402 dispatched as a finite 72-order queue. Check live receipts before any action.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -25,7 +25,7 @@
 | Synthetic geometry | Reconstructed three editable figures from 112 synthetic slices. Two builds matched. |
 | CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
 
-**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. Zero awaiting review at this checkpoint. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
+**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. New returns from AS-300 onward await PM review. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
 
 **Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
 
@@ -37,7 +37,7 @@
 
 **Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
 
-**Full-resolution check** · [AS-365](evidence/AS-365.md) passed CPU prediction and exact grid restoration on synthetic data. Separate label controls passed. Actual organ detection on A1 remains untested.
+**Full-resolution check** · [AS-365](evidence/AS-365.md) passed CPU prediction and exact grid restoration on synthetic data. Separate label controls passed. AS-366 produced a nonempty unscored A1 spleen estimate. Human coverage remains pending.
 
 **Setup capacity** · [AS-326](evidence/AS-326.md) installed 114 verified packages. [AS-327](evidence/AS-327.md) corrected torchvision, staged six model archives and passed isolated synthetic empty-crop inference. Use .venv/seg-cpu. Setup allowance remaining 4,367,058,740 bytes.
 
@@ -49,7 +49,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck the viewer receipt and prepare a private unscored A1 spleen overlay for human review.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. While awaiting feedback, review AS-300–325 against independent checks and prepare the next eligible B preflight under plan/cases.md.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
