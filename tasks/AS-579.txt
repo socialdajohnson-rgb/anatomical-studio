@@ -1,0 +1,6 @@
+Worker: opus
+AS-579 | Tests · Compare exports.
+Recreational 3D art pilot. Synthetic data only. No tools, real inputs, paths, I/O, network, execution, commands or clinical content. Return only compact Python 3.12 source, standard library, no main block or execution claims. Plain built-in types, no mutation. Reject invalid input with ValueError and fixed short code. Strict finite int or float excluding bool, coordinates magnitude <=1000000. Point = list of three coordinates. Points = list of 1..30000 points. Faces = list of 1..10000 lists each three distinct integer indices in range zero-based. Box = [low,high] points ordered componentwise. Aspect in [1/8192,8192], pad in [1,3]. Digest = 64 lowercase hex ASCII characters. Only apply definitions used by contract. Keep under 180 lines. Include concise limitations as comments.
+Write unittest.TestCase methods using injected module(s) as specified without importing targets. Include independent analytic expected values, metamorphic checks, boundary cases and focused invalid mutations. Explain likely implementation errors in comments. Avoid overconstraints on rounding or unspecified behavior.
+subject.compare(old,new) takes two exact dicts Step Wing Tower to distinct digests within each. Return list of changed labels in that order.
+Separate intentional Step edits from unrelated changes.
