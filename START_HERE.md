@@ -8,7 +8,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · Timer recovered AS-300–325 after AS-299. Previous manifest drained. AS-328–363 and AS-367–402 dispatched as a finite 72-order queue. Check live receipts before any action.
+**Opus availability** · AS-328–363 and AS-367–402 drained. AS-404–475 form the active 72-order queue. Check live receipts before rotation and keep dashboard labels within the reader limit.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -25,7 +25,7 @@
 | Synthetic geometry | Reconstructed three editable figures from 112 synthetic slices. Two builds matched. |
 | CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
 
-**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. New returns from AS-300 onward await PM review. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
+**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. [AS-403](evidence/AS-403.md) closed 26 more synthetic suites including one correction. Review resumes with AS-328. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
 
 **Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
 
@@ -49,7 +49,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. While awaiting feedback, review AS-300–325 against independent checks and prepare the next eligible B preflight under plan/cases.md.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. While waiting, independently review AS-328–363 and AS-367–402.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 

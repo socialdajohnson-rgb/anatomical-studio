@@ -1,0 +1,433 @@
+{
+  "300": {
+    "job": "AS-300",
+    "title": "Tests \u00b7 Calculate physical reference area.",
+    "packet": "0c396561b7b067fcc91a0b7fcb66b961a5f042cb803fbad65b814964556055d8",
+    "response": "830ccb6af09ec5abba9c525332f6573f5ab10ffda4a1caf8de588e7bd9f82dab",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "oracle_area"
+    ],
+    "bindings": [],
+    "normalized": "fae5fefa6b2ec556deb1e201cf018191057c6bddcd058bd722774f204c1fe0ba",
+    "reviewed": "fae5fefa6b2ec556deb1e201cf018191057c6bddcd058bd722774f204c1fe0ba",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "301": {
+    "job": "AS-301",
+    "title": "Tests \u00b7 Verify volume preservation.",
+    "packet": "0e376eb87c8e26eaf9184fc1a4ae92e043091df7ae0dc6f16f3ec3252e67058f",
+    "response": "f01b76d69c765743cb638d3de38e1fb455f2fbe4696e3b19a43d20c1a076a7b8",
+    "unwrapped": true,
+    "tests": 16,
+    "functions": [
+      "oracle_volume",
+      "grid",
+      "pattern",
+      "base_mask",
+      "base_spacing"
+    ],
+    "bindings": [],
+    "normalized": "41e2d33549a6b31d19f20a6a0afce71f018f32acabcd393c5397b3026d5890c4",
+    "reviewed": "41e2d33549a6b31d19f20a6a0afce71f018f32acabcd393c5397b3026d5890c4",
+    "checks": 16,
+    "decision": "synthetic reference"
+  },
+  "302": {
+    "job": "AS-302",
+    "title": "Tests \u00b7 Compare slice placement.",
+    "packet": "27bcfd6f363b52bd81b60efcf036f4352059689ece10623c6848db1fa43178ab",
+    "response": "412b8ddcc0af5994472e8b213e14e1f7eb7e9afeef69e3ea89037775fdb2cd37",
+    "unwrapped": true,
+    "tests": 16,
+    "functions": [],
+    "bindings": [],
+    "normalized": "12963d2545577f7b39d110b1e215643b120f48be75c7daa26ae7a10d7d828101",
+    "reviewed": "12963d2545577f7b39d110b1e215643b120f48be75c7daa26ae7a10d7d828101",
+    "checks": 16,
+    "decision": "synthetic reference"
+  },
+  "303": {
+    "job": "AS-303",
+    "title": "Tests \u00b7 Rehearse reversible axis changes.",
+    "packet": "d9fd9815310a524b977ae2e4a98bbed3c4b6b4885a6e44a5eacefc926953b939",
+    "response": "4d8cc4a1c873308eb29646264346791a04ab9869b6278bcdc310ae2c3a35840d",
+    "unwrapped": true,
+    "tests": 14,
+    "functions": [
+      "oracle_shape",
+      "oracle_transpose",
+      "computed_inverse",
+      "make_mask",
+      "call"
+    ],
+    "bindings": [],
+    "normalized": "c3dad5054d39a9a402b30cd09badc635de3aa185865e701be6d8777e6a8bd764",
+    "reviewed": "c3dad5054d39a9a402b30cd09badc635de3aa185865e701be6d8777e6a8bd764",
+    "checks": 14,
+    "decision": "synthetic reference"
+  },
+  "304": {
+    "job": "AS-304",
+    "title": "Tests \u00b7 Trace intentional label remapping.",
+    "packet": "291715e0519659098f40654287161b39ea8fef28027f746a9ebeb1fa395b003d",
+    "response": "f54ef7efa5eeac876c128950e0f72b6f12464bd0608e13b411b2dcec975230df",
+    "unwrapped": true,
+    "tests": 21,
+    "functions": [
+      "oracle",
+      "base_values",
+      "base_codes",
+      "with_sample",
+      "with_code"
+    ],
+    "bindings": [],
+    "normalized": "88c3d1d51a6e852a4be76a7b80289e68595c77eed9745c527becbcecae4fcb4b",
+    "reviewed": "88c3d1d51a6e852a4be76a7b80289e68595c77eed9745c527becbcecae4fcb4b",
+    "checks": 21,
+    "decision": "synthetic reference"
+  },
+  "305": {
+    "job": "AS-305",
+    "title": "Tests \u00b7 Check crop margins.",
+    "packet": "50b6de574d318573ff6e45035c9226d7eb78276919ee8eb020de12d90efb3c2a",
+    "response": "591f16f6005c6739a74b3e564843564d73e750248f6070130eed8e84f3c6a213",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "e0981188e78d3c6f00a029bac7047d049210f49830e4ef524729c7deeef35c3c",
+    "reviewed": "e0981188e78d3c6f00a029bac7047d049210f49830e4ef524729c7deeef35c3c",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "306": {
+    "job": "AS-306",
+    "title": "Tests \u00b7 Validate surface cell selection.",
+    "packet": "1937c1d3cb88f97db2a2b77d69580c815ba0a64677de8b3740362f361189282a",
+    "response": "93f93e7e8f49ad33246fd32fb78dba04fe86673c29cf768a0d695c8cdb2e9c50",
+    "unwrapped": true,
+    "tests": 18,
+    "functions": [
+      "oracle_cells",
+      "grid",
+      "zeros",
+      "complement"
+    ],
+    "bindings": [],
+    "normalized": "be241689b9f0cd2e4f6d1eb92fdac91d367cf70cce93b17b927446843b8bba45",
+    "reviewed": "be241689b9f0cd2e4f6d1eb92fdac91d367cf70cce93b17b927446843b8bba45",
+    "checks": 18,
+    "decision": "synthetic reference"
+  },
+  "307": {
+    "job": "AS-307",
+    "title": "Tests \u00b7 Cross-check mesh sampling.",
+    "packet": "5bfcb4c7dd275c85370aacd0032910f68f030d3191b888c5537b6185fdee5e57",
+    "response": "409534e3aac18e826688f4b17b5ab23cc6ea57521d102123bc91042802944cd0",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "oracle",
+      "pattern_cube",
+      "synthetic_mask",
+      "all_cells",
+      "edit"
+    ],
+    "bindings": [],
+    "normalized": "ea971d0a9f5f260e0dd1769e1ec77453cb28c8f9b3b438364ebe27ef635b64f9",
+    "reviewed": "ea971d0a9f5f260e0dd1769e1ec77453cb28c8f9b3b438364ebe27ef635b64f9",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "308": {
+    "job": "AS-308",
+    "title": "Tests \u00b7 Create a minimal lossless crop.",
+    "packet": "5a1884d6b120392d6fd7b98cf8cc8fe4376b54840387ea8902ab4089fc82159c",
+    "response": "336114de62a275e6d20ffb6698a3656cd808b60b64c2b8bf94fd80c067054b94",
+    "unwrapped": true,
+    "tests": 14,
+    "functions": [
+      "oracle_crop",
+      "zeros",
+      "with_bits",
+      "strict_int"
+    ],
+    "bindings": [],
+    "normalized": "e6f0c473198ce4261c3aeebf0ac9fca4e7de8e1a075c43c45836afa59ae6956a",
+    "reviewed": "e6f0c473198ce4261c3aeebf0ac9fca4e7de8e1a075c43c45836afa59ae6956a",
+    "checks": 14,
+    "decision": "synthetic reference"
+  },
+  "309": {
+    "job": "AS-309",
+    "title": "Tests \u00b7 Validate ordered slice transforms.",
+    "packet": "369d61b70c5bf45b151ad529f759c6df5564545536e56f620ea5d03ccf45d604",
+    "response": "4bad2f1535e1e3f4646d0717f1047c0ee9b9f0251eee21a810d31455b345a994",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "oracle",
+      "base",
+      "extrema"
+    ],
+    "bindings": [],
+    "normalized": "a03a9fac85ccc891fdf543745888546b9d91688b989708576b5e0248be1325c8",
+    "reviewed": "a03a9fac85ccc891fdf543745888546b9d91688b989708576b5e0248be1325c8",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "310": {
+    "job": "AS-310",
+    "title": "Tests \u00b7 Check threshold convention.",
+    "packet": "155e50aa5c6eb2ce1e61e27d3739e84e2930922be3440a08f2381cdecfd99f11",
+    "response": "f6f3b8f2f6bc080d555cd20864cbcedf7f9fe1810430afcc4a735cf9a2fb67fb",
+    "unwrapped": true,
+    "tests": 15,
+    "functions": [
+      "oracle",
+      "base_grid"
+    ],
+    "bindings": [],
+    "normalized": "b52d2585fa3386aa5a73577bca7c9e02d2f3ee0aa050581d744f4ed679d6c8a4",
+    "reviewed": "b52d2585fa3386aa5a73577bca7c9e02d2f3ee0aa050581d744f4ed679d6c8a4",
+    "checks": 15,
+    "decision": "synthetic reference"
+  },
+  "311": {
+    "job": "AS-311",
+    "title": "Integration \u00b7 Raw layout to bounds.",
+    "packet": "18897712e58a3892ee10cb37cdca7f8563b1c7175bae6a667aa006b23da1e64a",
+    "response": "3560a28ceb2d3c4d84d40f00cff1086f046324b540376dd3976ec2eff70bc128",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [],
+    "bindings": [],
+    "normalized": "31e78c8773f701e9cf8e78ffd3eb141285fe57f8b4e672094e6014d27b7c0ade",
+    "reviewed": "31e78c8773f701e9cf8e78ffd3eb141285fe57f8b4e672094e6014d27b7c0ade",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "312": {
+    "job": "AS-312",
+    "title": "Integration \u00b7 Raw layout to occupied planes.",
+    "packet": "1b8280ae47fd33e62093ba20ed42c803bfc94c1efffbf91c4d48e22884ff835b",
+    "response": "b8af090b4b2c52fd495f3891d1e338bebf4d518d69fed4c61068b0a9a74af0af",
+    "unwrapped": true,
+    "tests": 16,
+    "functions": [],
+    "bindings": [],
+    "normalized": "d5436bd17cf2cea7cf1bc70bd77893ce45a0800a1bcb3e0083a03e47cf0945fd",
+    "reviewed": "d5436bd17cf2cea7cf1bc70bd77893ce45a0800a1bcb3e0083a03e47cf0945fd",
+    "checks": 16,
+    "decision": "synthetic reference"
+  },
+  "313": {
+    "job": "AS-313",
+    "title": "Integration \u00b7 Bounds to retained margins.",
+    "packet": "8f4090cb1ef3f1c91fb7ba9db85cbbd8f2a33ffc4d9880a58b232097aa88159e",
+    "response": "e7207451526065c79434d9ca40321a557ef9fdc8e64d2213e54dde343c82219c",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "make_mask",
+      "expected_margins"
+    ],
+    "bindings": [],
+    "normalized": "c1bb39d7159d08e755cd24eb10300c47ebf6c77f715ecf8b8766e4dfc3593fc8",
+    "reviewed": "c1bb39d7159d08e755cd24eb10300c47ebf6c77f715ecf8b8766e4dfc3593fc8",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "314": {
+    "job": "AS-314",
+    "title": "Integration \u00b7 Crop and restore round trip.",
+    "packet": "8ba1d3456db1a613fab5782e3e09f185c00cc7f7d030b962cd48120b4717e431",
+    "response": "c32b951eb291baefc6993c982e4b908008056adecab8b521c2d3ac5c92afc371",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "620f52081e722dd3133c068937d7c5ef4f52a4c98096966fd19181feba77a561",
+    "reviewed": "620f52081e722dd3133c068937d7c5ef4f52a4c98096966fd19181feba77a561",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "315": {
+    "job": "AS-315",
+    "title": "Integration \u00b7 Separation after label splitting.",
+    "packet": "15df1b721c0893d5b9300d09d1f18119d2838f3f753fc0c4f3ed6c2834fe96af",
+    "response": "b531699a86e0cc8bc3fe11eabc5a16f7c8261dde9296af3d6770f5ba4a58af36",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [],
+    "bindings": [],
+    "normalized": "6d0c46303601a85bef0dfa90cd499ac3c0c707607e28f0a827c68ac611a421c5",
+    "reviewed": "6d0c46303601a85bef0dfa90cd499ac3c0c707607e28f0a827c68ac611a421c5",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "316": {
+    "job": "AS-316",
+    "title": "Integration \u00b7 Label to physical centroid.",
+    "packet": "3e80c434a5d6c03de070867004affab6a014b72aaf3f74e94a0623f994fc156e",
+    "response": "53d472690650c74b22bf8a6a6968ec05ec5542601eaff4cea9d2df5bfa56b31d",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [],
+    "bindings": [],
+    "normalized": "746e592a32e47439f2c832604d01477d784e689ba4bbed39a23ec9aa834ebbf2",
+    "reviewed": "746e592a32e47439f2c832604d01477d784e689ba4bbed39a23ec9aa834ebbf2",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "317": {
+    "job": "AS-317",
+    "title": "Integration \u00b7 Exposed faces to physical area.",
+    "packet": "ef96adaf47980087a3fbc9f9422418be6de926c10642eaac00682936e4407959",
+    "response": "38305731394e3c90ae394143fe2aa2b45b044d72056d22f2af019355982cc512",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "grid",
+      "paint",
+      "box_faces",
+      "face_area"
+    ],
+    "bindings": [],
+    "normalized": "246dff9f110deb2f83f80e214bc345910d3b7083643b6699b15afe586a595fa3",
+    "reviewed": "246dff9f110deb2f83f80e214bc345910d3b7083643b6699b15afe586a595fa3",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "318": {
+    "job": "AS-318",
+    "title": "Integration \u00b7 Volume after axis permutation.",
+    "packet": "fa2efcbebab9753101909f0cca6258c5c2f2be09ff76f891c069a5cccd8d4ddf",
+    "response": "b11289f5463702b097d7c68ad46bf694aa7580b1261db874494b642faf5b0984",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "make_mask",
+      "shape_of",
+      "count_ones",
+      "expected_transpose",
+      "expected_volume",
+      "handoff"
+    ],
+    "bindings": [],
+    "normalized": "7c704023c398a0962c0d78e7d3261453e5c3816dc4604b77dd07da91390a5311",
+    "reviewed": "7c704023c398a0962c0d78e7d3261453e5c3816dc4604b77dd07da91390a5311",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "319": {
+    "job": "AS-319",
+    "title": "Integration \u00b7 Plane counts after transposition.",
+    "packet": "8ffcc070db5e6d25a8123280d3fc9388d243195af83483f23d4266064cea8668",
+    "response": "089113d803018b5d1ece7ebacf5112217b9ffba1b94a29926d2cb8f71f4af74a",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "build",
+      "shape_of",
+      "inverse"
+    ],
+    "bindings": [],
+    "normalized": "0d1e9d0b5f6ec04609858244915c2066527bfe9c6e16fe728aa129dc23956244",
+    "reviewed": "fb9d0afb7eede54e369ac99d20b90fb7d64a1f47c35d3bacaad93e4ebd9ea2dc",
+    "checks": 11,
+    "decision": "corrected reference"
+  },
+  "320": {
+    "job": "AS-320",
+    "title": "Integration \u00b7 Interpolation cell patterns.",
+    "packet": "1aaaeea5dd2dfe1fd0f6a8a9141ddf3a31f148f31a8e0c2040a2a850a428e0bd",
+    "response": "b355be575d7ce502f449f8c8452187d04c6519edef4572861b4e1fcd1956b198",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [],
+    "bindings": [],
+    "normalized": "1416a230d8aeb3d191740bba80258ca75a842ee6325eb17c2f5c1e2c2f21aadd",
+    "reviewed": "1416a230d8aeb3d191740bba80258ca75a842ee6325eb17c2f5c1e2c2f21aadd",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "321": {
+    "job": "AS-321",
+    "title": "Integration \u00b7 Scaled slices to calibration mask.",
+    "packet": "910c634e9eb955a628a20b00b00b674e2def3db26e48fabeafd39f6b14f9a4ee",
+    "response": "bf69362fa098f164b763eb1abf2212e5f2dd9e6033ee0516a49d017b2fa86697",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [],
+    "bindings": [],
+    "normalized": "2f6534af8315fb8d698984425756302b6e9dc7e50026b97a30611558890687ea",
+    "reviewed": "2f6534af8315fb8d698984425756302b6e9dc7e50026b97a30611558890687ea",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "322": {
+    "job": "AS-322",
+    "title": "Integration \u00b7 Threshold to interpolation cells.",
+    "packet": "2a3d744a1796fdffc19521cbc7384af50dcd3586bc9a1499dbc7f9d5cc4bf492",
+    "response": "dbe8025fa04c65efeb6ac0e2f1142548134c95e2df3968644bd8e1e93e72bc0a",
+    "unwrapped": true,
+    "tests": 14,
+    "functions": [],
+    "bindings": [],
+    "normalized": "1793e489b2aa85287846ce95137bcdd4889dfe0f1d2357558abb44960332086b",
+    "reviewed": "1793e489b2aa85287846ce95137bcdd4889dfe0f1d2357558abb44960332086b",
+    "checks": 14,
+    "decision": "synthetic reference"
+  },
+  "323": {
+    "job": "AS-323",
+    "title": "Integration \u00b7 Cropped centroid offset.",
+    "packet": "4df4d930eb02559d958a79ff60d7e59777e9ddd6cf08adda4e3cf8f6dabea853",
+    "response": "862647beaaec6afa1ebb898d669cfff8daea8d45d2c3a92cef3df80002d2dbec",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [],
+    "bindings": [],
+    "normalized": "c4982de1ca0f68547966346412bea2a793a6af150fc76f3ac4b70a78bf6cdf57",
+    "reviewed": "c4982de1ca0f68547966346412bea2a793a6af150fc76f3ac4b70a78bf6cdf57",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "324": {
+    "job": "AS-324",
+    "title": "Integration \u00b7 Exposed faces after restoration.",
+    "packet": "81707940d34f5a75cd9d231ea9475e03009ab8098e9d4570044368126f513120",
+    "response": "7018360120af388cf5c3266e672b795efc2be2eb240443373fd15069c38801fc",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "zeros",
+      "cavity_cube"
+    ],
+    "bindings": [],
+    "normalized": "4d6bc9c2a372a258190afa0203c5b2fe4d6ade58ee8cabc66a898568cd29b4d9",
+    "reviewed": "4d6bc9c2a372a258190afa0203c5b2fe4d6ade58ee8cabc66a898568cd29b4d9",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "325": {
+    "job": "AS-325",
+    "title": "Integration \u00b7 Independent crops by label.",
+    "packet": "c755120037c5abf69108a5fe7fce3a281bbf7b97cf738d6a3752baa04fcfd74e",
+    "response": "5f9ad9816570ca2ed2e39d338e1e9c8e85d799a62f4ccfaa2982945bc43cc57c",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "2cab97c734d1481fb9f75fc5911f4904ad187eda9612fe9852ec82aa5842f00c",
+    "reviewed": "2cab97c734d1481fb9f75fc5911f4904ad187eda9612fe9852ec82aa5842f00c",
+    "checks": 8,
+    "decision": "synthetic reference"
+  }
+}
