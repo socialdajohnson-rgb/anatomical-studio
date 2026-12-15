@@ -8,7 +8,7 @@
 
 **Automatic Opus recovery enabled** · [AS-160](evidence/AS-160.md) checks every two minutes without Codex tokens. Run `python3 -I tools/opus_recovery.py status` before queue rotation or manual launch. Preserve a waiting quota receipt and let the timer resume untouched work. Shared STOP takes precedence.
 
-**Opus availability** · AS-429 quota hold. Recovery timer active, earliest 04:21 Pacific on 15 December, AS-430 next with 46 untouched. Preserve the full manifest. Address dashboard label capacity before the next rotation.
+**Opus availability** · Timer resumed AS-430 after AS-429. The 72-order manifest is active. Reconcile actual receipts before further action. Address dashboard label capacity before rotation.
 
 **Standing approval** · Alex delegated project decisions to the PM. Apply the safeguards in AGENTS.md, record decisions and continue on the next independent pilot task when blocked. No repeat approval for isolated setup or checked public pilot transfers.
 
@@ -25,7 +25,7 @@
 | Synthetic geometry | Reconstructed three editable figures from 112 synthetic slices. Two builds matched. |
 | CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
 
-**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. [AS-403](evidence/AS-403.md) closed 26 more synthetic suites including one correction. [AS-476](evidence/AS-476.md) closed 72 more including two fixture corrections. [AS-477](evidence/AS-477.md) closed 25 mesh references including eight corrections. AS-429 held. Review resumes with AS-430 after recovery. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
+**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. [AS-403](evidence/AS-403.md) closed 26 more synthetic suites including one correction. [AS-476](evidence/AS-476.md) closed 72 more including two fixture corrections. [AS-477](evidence/AS-477.md) closed 25 mesh references including eight corrections. Review resumes with AS-430. AS-429 is a historical quota receipt. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
 
 **Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
 
@@ -36,6 +36,8 @@
 **AS-008 initial size check** · [CT sizes and budget proposal](evidence/AS-008.md). Three scans need at most 1.7 GiB, or 1 GiB with per-scan limits. Software and model weights are estimated at about 5 GiB.
 
 **Offline preparation** · [Scan order set in advance](evidence/AS-009.md), with 80 candidates for A and B and 764 for C. [Download safety meter](evidence/AS-010.md) and [scan file checks](evidence/AS-011.md) tested offline. [Local readers](plan/setup.md) installed and checked. [All 844 candidates matched](evidence/AS-126.md) across the two catalogs.
+
+**Synthetic mesh transfer** · [AS-478](evidence/AS-478.md) verified three separate label meshes through OBJ export and a fresh Blender reopen. Synthetic only.
 
 **Full-resolution check** · [AS-365](evidence/AS-365.md) passed CPU prediction and exact grid restoration on synthetic data. Separate label controls passed. AS-366 produced a nonempty unscored A1 spleen estimate. Human coverage remains pending.
 
@@ -49,7 +51,7 @@
 
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. While waiting, verify an asymmetric synthetic mask-to-triangle export and Blender bounds using the isolated project tools. Preserve the AS-429 hold until automatic recovery. Check label capacity before rotation.
+**Next action** · Resolve spleen coverage in all three views before accepting A1. Preserve prior kidney observations while the viewer is unchanged. Keep C reserved. Recheck receipts before recording new observations. B preflight correctly refuses an empty selection history. Keep B on hold until A is accepted. Review AS-430 onward against independent synthetic checks. Preserve the active manifest and plan label capacity before rotation. Prepare the editable mask round trip on synthetic data before development use.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
