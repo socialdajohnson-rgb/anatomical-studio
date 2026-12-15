@@ -1,0 +1,29 @@
+{
+  "Orbit": {
+    "vertices": 36366,
+    "triangles": 72732,
+    "max_vertex_mm": 2.983035269093118e-06,
+    "euler": 0,
+    "volume_mm3": 29331.97146228851
+  },
+  "Helix": {
+    "vertices": 74064,
+    "triangles": 148124,
+    "max_vertex_mm": 2.623724880376102e-06,
+    "euler": 2,
+    "volume_mm3": 98799.780530193
+  },
+  "Bloom": {
+    "vertices": 56106,
+    "triangles": 112208,
+    "max_vertex_mm": 4.478564280476576e-06,
+    "euler": 2,
+    "volume_mm3": 75903.07261841244
+  },
+  "comparison": {
+    "passed": true,
+    "max_landmark_mm": 2.774281829882087e-06,
+    "max_face_mm": 4.017305748504896e-06,
+    "reason": "ok"
+  }
+}

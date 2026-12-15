@@ -1171,6 +1171,11 @@
       "AS-232",
       "Clear the geometry review backlog",
       "Verify transform, mask and landmark calculations against independent tests before using them in Blender."
+    ],
+    "8b774125dde2": [
+      "AS-233",
+      "From synthetic slices to editable art",
+      "Verify three geometric shapes after a Blender save and reopen."
     ]
   }
 }

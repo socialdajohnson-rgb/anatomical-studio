@@ -1,0 +1,30 @@
+{
+  "slices": 112,
+  "samples": 2759680,
+  "shapes": {
+    "Orbit": {
+      "vertices": 36366,
+      "triangles": 72732,
+      "foreground": 40856,
+      "dice": 1.0,
+      "max_abs_field": 0.048007344663375306,
+      "sha256": "6050681dfb6552b2bdd3427724ec21bd6e9d816cdeec284b944b72e2d06b0f8a"
+    },
+    "Helix": {
+      "vertices": 74064,
+      "triangles": 148124,
+      "foreground": 137219,
+      "dice": 1.0,
+      "max_abs_field": 0.22100281935882204,
+      "sha256": "ee979905406f940430be5fa88ffb754a61e9ef1ceee7f3e966325053ce024399"
+    },
+    "Bloom": {
+      "vertices": 56106,
+      "triangles": 112208,
+      "foreground": 105483,
+      "dice": 1.0,
+      "max_abs_field": 0.13703151537850955,
+      "sha256": "db773ba7684df96ebaacd9cfbbbf312b8ea8e6b9036f7afad00fcda9443e6447"
+    }
+  }
+}

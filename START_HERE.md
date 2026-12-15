@@ -20,7 +20,7 @@
 | Opus 5.5 | Thirteen technical modules or assignments integrated. Ten additional regression suites checked. AS-015 returned for correction. Check the dashboard for drafts. |
 | Qwen 35B A3B | Three local CPU assignments reviewed |
 | Claude Code session | Helped verify the dashboard. AS-008 and AS-009 catalog work checked. AS-010 and AS-011 verified with the first public series. |
-| Synthetic geometry | Reopened twice, three deliberate faults rejected |
+| Synthetic geometry | Reconstructed three editable figures from 112 synthetic slices. Two builds matched. |
 | CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
 
 **Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
@@ -37,9 +37,11 @@
 
 **First public series received** · [AS-161](evidence/AS-161.md) verified 251 objects totaling 131,902,788 bytes. Integrity, identity and geometry checks passed. Visual coverage pending. Use the existing local bytes only. Do not repeat the acquisition.
 
+**Synthetic scan to editable model** · [Preview](delivery/synthetic-study/Synthetic-Study.png) · [Blender file](delivery/synthetic-study/Synthetic-Study.blend) · [Rebuild and checks](evidence/AS-233.md). No patient data or scored results.
+
 **Three-plane viewer ready** · [Verification](evidence/AS-231.md) · Open [A1 local review](private/pilot/A1-review.html) only on this workstation. The private HTML contains scan data. Keep it out of chat, agents and Git. Do not upload or redistribute.
 
-**Next action** · Confirm visual coverage of both kidneys and spleen before accepting A. Keep C reserved. While human review is pending, test the synthetic scan-to-model handoff and verify the isolated segmentation setup.
+**Next action** · Confirm visual coverage of both kidneys and spleen before accepting A. Keep C reserved. While human review is pending, verify the isolated segmentation setup and case handoff.
 
 Follow [case gates](plan/cases.md). Keep C reserved and calibration outside the score.
 
