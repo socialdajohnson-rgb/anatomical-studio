@@ -535,7 +535,7 @@
     "AS-105": [
       "opus",
       "Combine synthetic intake decisions",
-      "Stop at the first failed synthetic intake gate and keep human review separate."
+      "Checked fail-fast intake. A pass allows visual review only."
     ],
     "AS-106": [
       "opus",
@@ -585,12 +585,12 @@
     "AS-115": [
       "opus",
       "Validate visual coverage records",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+      "Incomplete coverage fails and uncertainty stays pending."
     ],
     "AS-116": [
       "opus",
       "Keep the reserve isolated",
-      "Develop a synthetic pilot readiness check with positive and negative examples. Manager verification required."
+      "Checked that the reserved case cannot be used in development."
     ],
     "AS-117": [
       "opus",
@@ -730,27 +730,27 @@
     "AS-144": [
       "opus",
       "Byte budget and numeric range",
-      "Test a finite double transform whose endpoints exceed float32 despite a fitting byte budget. Include signed and unsigned, low stored precision and per-slice intercepts. Require both checks."
+      "Integrated and passed after aligning the handoff tests."
     ],
     "AS-145": [
       "opus",
       "Identity gate short circuit",
-      "Inject real identity and recording geometry and pixel dependencies. Vary series, frame, instance uniqueness and plan count. Show that rejected identity never permits geometry or budget calls."
+      "Integrated and passed the identity handoff checks."
     ],
     "AS-146": [
       "opus",
       "Budget gate and review handoff",
-      "Inject real memory checks after recording identity and geometry stubs. Exercise scratch-space thresholds, invalid storage, syntax and malformed dimensions. Only a bounded success may reach visual review."
+      "Integrated and passed after aligning the handoff tests."
     ],
     "AS-147": [
       "opus",
       "Review readiness and coverage",
-      "Demonstrate that a technical review-ready result does not supply a single human observation. Exercise incomplete and missing views, uncertain reserve and positive explicit observation controls."
+      "Integrated and passed after aligning the handoff tests."
     ],
     "AS-148": [
       "opus",
       "Navigation never supplies review evidence",
-      "Build plane samples and separate complete, partial and unknown human review records. Prove changing sample density never converts an unknown organ flag or incomplete chest into a pass."
+      "Integrated and passed after aligning the handoff tests."
     ],
     "AS-149": [
       "opus",
@@ -775,7 +775,7 @@
     "AS-153": [
       "opus",
       "Freeze history and reserve policy",
-      "Check intake versus development operations on C. Show why valid-looking matching digests alone cannot authorize scoring after revision or reuse of an exposed reserve. Revision before any freeze is invalid."
+      "Integrated and passed after aligning the handoff tests."
     ],
     "AS-154": [
       "opus",
@@ -800,7 +800,7 @@
     "AS-158": [
       "opus",
       "Permitted reserve screening",
-      "Confirm visual coverage review during intake is allowed without authorizing reserve rendering or segmentation. Vary incomplete and unknown observations, missing freeze and wrong phase."
+      "Integrated and passed after aligning the handoff tests."
     ],
     "c8d97367a20e": [
       "AS-159",
@@ -855,7 +855,7 @@
     "AS-169": [
       "opus",
       "Audit visual review evidence binding",
-      "Implement bind_review(digest,view_records,config_hash) for an exact set of three named synthetic axial/coronal/sagittal previews."
+      "Verified that changed sources, configuration and views invalidate prior evidence."
     ],
     "AS-170": [
       "opus",
@@ -1181,6 +1181,11 @@
       "AS-234",
       "Review the scan handoff",
       "Verify synthetic case identity, slice order, scaling and memory checks."
+    ],
+    "44ec400be0a0": [
+      "AS-235",
+      "Protect the reserved case",
+      "Separate technical readiness from human review and verify when the third case can be used."
     ]
   }
 }

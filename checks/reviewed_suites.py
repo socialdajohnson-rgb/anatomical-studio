@@ -18,11 +18,18 @@ SUBJECTS = {
     86: {19:'voxel_frame',29:'synthetic_case'},
     87: {19:'voxel_frame',23:'geometry_compare'},
     88: {19:'voxel_frame',22:'mask_overlap'},
+    92: {20: 'restart_evidence', 31: 'freeze_state'},
     100: {16:'case_selection',17:'series_identity',18:'pixel_budget',29:'synthetic_case'},
     141: {29:'synthetic_case',112:'slice_order'},
     142: {112:'slice_order',114:'plane_samples'},
     143: {112:'slice_order',113:'rescale_bounds'},
-    92: {20: 'restart_evidence', 31: 'freeze_state'},
+    144: {18:'pixel_budget',113:'rescale_bounds'},
+    145: {17:'series_identity',105:'review_eligibility'},
+    146: {18:'pixel_budget',105:'review_eligibility'},
+    147: {105:'review_eligibility',115:'coverage_flags'},
+    148: {114:'plane_samples',115:'coverage_flags'},
+    153: {31:'freeze_state',116:'case_stage'},
+    158: {115:'coverage_flags',116:'case_stage'},
 }
 
 
