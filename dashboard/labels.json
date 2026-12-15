@@ -1641,6 +1641,191 @@
       "AS-326",
       "Verify the CPU segmentation environment",
       "Check package integrity and test isolated offline installation without scans."
+    ],
+    "146a8d6a33dd": [
+      "AS-327",
+      "Verify model sources",
+      "Check public model files and prepare an isolated synthetic CPU test."
+    ],
+    "AS-328": [
+      "opus",
+      "Check model part routing",
+      "Verify the requested targets resolve to installed parts."
+    ],
+    "AS-329": [
+      "opus",
+      "Validate model folders",
+      "Ensure the expected checkpoint set is present once."
+    ],
+    "AS-330": [
+      "opus",
+      "Check synthetic crop offsets",
+      "Verify spatial placement of an automatically selected crop."
+    ],
+    "AS-331": [
+      "opus",
+      "Map sparse labels back to source",
+      "Verify that automatic cropping preserves voxel identity."
+    ],
+    "AS-332": [
+      "opus",
+      "Check categorical resampling",
+      "Preserve integer labels when changing sampling density."
+    ],
+    "AS-333": [
+      "opus",
+      "Verify center-aligned resampling",
+      "Account for half-voxel shifts in changed spacing."
+    ],
+    "AS-334": [
+      "opus",
+      "Check synthetic inference outputs",
+      "Require actual masks before claiming reconstruction."
+    ],
+    "AS-335": [
+      "opus",
+      "Reconcile emitted label volumes",
+      "Compare model labels and split object counts."
+    ],
+    "AS-336": [
+      "opus",
+      "Check evidence of network isolation",
+      "Test that missing privacy evidence cannot count as success."
+    ],
+    "AS-337": [
+      "opus",
+      "Check run resource samples",
+      "Calculate resource peaks for CPU workflow stages."
+    ],
+    "AS-338": [
+      "opus",
+      "Compare inference repeat manifests",
+      "Separate exact reproducibility from changing timing."
+    ],
+    "AS-339": [
+      "opus",
+      "Check simulated inference timeouts",
+      "Ensure stopped processes cannot yield accepted output."
+    ],
+    "AS-340": [
+      "opus",
+      "Tests · Check model part routing",
+      "Verify the requested targets resolve to installed parts."
+    ],
+    "AS-341": [
+      "opus",
+      "Tests · Validate model folders",
+      "Ensure the expected checkpoint set is present once."
+    ],
+    "AS-342": [
+      "opus",
+      "Tests · Check synthetic crop offsets",
+      "Verify spatial placement of an automatically selected crop."
+    ],
+    "AS-343": [
+      "opus",
+      "Tests · Map sparse labels back to source",
+      "Verify that automatic cropping preserves voxel identity."
+    ],
+    "AS-344": [
+      "opus",
+      "Tests · Check categorical resampling",
+      "Preserve integer labels when changing sampling density."
+    ],
+    "AS-345": [
+      "opus",
+      "Tests · Verify center-aligned resampling",
+      "Account for half-voxel shifts in changed spacing."
+    ],
+    "AS-346": [
+      "opus",
+      "Tests · Check synthetic inference outputs",
+      "Require actual masks before claiming reconstruction."
+    ],
+    "AS-347": [
+      "opus",
+      "Tests · Reconcile emitted label volumes",
+      "Compare model labels and split object counts."
+    ],
+    "AS-348": [
+      "opus",
+      "Tests · Check evidence of network isolation",
+      "Test that missing privacy evidence cannot count as success."
+    ],
+    "AS-349": [
+      "opus",
+      "Tests · Check run resource samples",
+      "Calculate resource peaks for CPU workflow stages."
+    ],
+    "AS-350": [
+      "opus",
+      "Tests · Compare inference repeat manifests",
+      "Separate exact reproducibility from changing timing."
+    ],
+    "AS-351": [
+      "opus",
+      "Tests · Check simulated inference timeouts",
+      "Ensure stopped processes cannot yield accepted output."
+    ],
+    "AS-352": [
+      "opus",
+      "Integration · Active parts and checkpoint set",
+      "Match requested targets to only the necessary synthetic components."
+    ],
+    "AS-353": [
+      "opus",
+      "Integration · Reconstruction after cropping",
+      "Compare local indices mapped through crop affine against original world coordinates."
+    ],
+    "AS-354": [
+      "opus",
+      "Integration · Resampled voxel centers",
+      "Use new grid physical positions to verify nearest source voxels including ties."
+    ],
+    "AS-355": [
+      "opus",
+      "Integration · Crop then change spacing",
+      "Preserve original cropped outer faces using an axis aligned example."
+    ],
+    "AS-356": [
+      "opus",
+      "Integration · Nearest voxel within crop",
+      "Walk from changed grid to crop to original using integer reference values."
+    ],
+    "AS-357": [
+      "opus",
+      "Integration · Empty inference handling",
+      "Ensure a background-only synthetic result cannot proceed to model creation."
+    ],
+    "AS-358": [
+      "opus",
+      "Integration · Successful exit with a privacy fault",
+      "Require both time-bounded completion and independent isolation evidence."
+    ],
+    "AS-359": [
+      "opus",
+      "Integration · Reconcile runtime clocks",
+      "Check that sample span stays within observed process interval even with nonzero starting clock."
+    ],
+    "AS-360": [
+      "opus",
+      "Integration · Repeat execution evidence",
+      "Require both runs to complete before comparing manifests and match durations to histories."
+    ],
+    "AS-361": [
+      "opus",
+      "Integration · Telemetry and resource reporting",
+      "Make incomplete isolation evidence fail even if all resource samples look healthy."
+    ],
+    "AS-362": [
+      "opus",
+      "Integration · Reject identical empty repeats",
+      "Demonstrate why matching digests alone cannot establish three usable masks."
+    ],
+    "AS-363": [
+      "opus",
+      "Integration · Label routing to output census",
+      "Confirm required model parts exist and unknown labels or counts are rejected."
     ]
   }
 }
