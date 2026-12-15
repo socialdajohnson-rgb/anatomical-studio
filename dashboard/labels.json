@@ -1386,6 +1386,256 @@
       "AS-274",
       "Check CPU dependencies",
       "Extend the approved queue and verify CPU package metadata before installation."
+    ],
+    "a54d751c2ad0": [
+      "AS-276",
+      "Resolve CPU package requirements",
+      "Verify compatible releases and prepare software integration checks."
+    ],
+    "AS-277": [
+      "opus",
+      "Check mask array layout",
+      "Verify the intended byte order before mesh extraction."
+    ],
+    "AS-278": [
+      "opus",
+      "Measure mask bounds",
+      "Compare first and last occupied voxel coordinates."
+    ],
+    "AS-279": [
+      "opus",
+      "Preserve crops on restoration",
+      "Restore a cropped label to a full grid without rescaling."
+    ],
+    "AS-280": [
+      "opus",
+      "Check multi-label separation",
+      "Detect overlapping labels without altering either surface."
+    ],
+    "AS-281": [
+      "opus",
+      "Summarize occupied slices",
+      "Verify the planes used for interactive overlay review."
+    ],
+    "AS-282": [
+      "opus",
+      "Check boundary voxel faces",
+      "Measure voxel exposed faces independently of the mesh."
+    ],
+    "AS-283": [
+      "opus",
+      "Calculate physical reference area",
+      "Cross-check anisotropic surface units on calibration blocks."
+    ],
+    "AS-284": [
+      "opus",
+      "Verify volume preservation",
+      "Check voxel occupancy against reference physical volume."
+    ],
+    "AS-285": [
+      "opus",
+      "Compare slice placement",
+      "Detect a translation hidden by aggregate overlap statistics."
+    ],
+    "AS-286": [
+      "opus",
+      "Rehearse reversible axis changes",
+      "Preserve all binary samples through storage axis changes."
+    ],
+    "AS-287": [
+      "opus",
+      "Trace intentional label remapping",
+      "Convert a tiny integer label volume to separate editable structure masks."
+    ],
+    "AS-288": [
+      "opus",
+      "Check crop margins",
+      "Measure retained background around a model before surface extraction."
+    ],
+    "AS-289": [
+      "opus",
+      "Validate surface cell selection",
+      "Identify only cells where interpolation can cross the boundary."
+    ],
+    "AS-290": [
+      "opus",
+      "Cross-check mesh sampling",
+      "Check how cell corners are numbered for surface extraction."
+    ],
+    "AS-291": [
+      "opus",
+      "Create a minimal lossless crop",
+      "Extract a tight crop and record its original lower corner."
+    ],
+    "AS-292": [
+      "opus",
+      "Validate ordered slice transforms",
+      "Ensure per-slice changes survive reconstruction."
+    ],
+    "AS-293": [
+      "opus",
+      "Check threshold convention",
+      "Make the synthetic calibration threshold reproducible."
+    ],
+    "AS-294": [
+      "opus",
+      "Tests · Check mask array layout",
+      "Verify the intended byte order before mesh extraction."
+    ],
+    "AS-295": [
+      "opus",
+      "Tests · Measure mask bounds",
+      "Compare first and last occupied voxel coordinates."
+    ],
+    "AS-296": [
+      "opus",
+      "Tests · Preserve crops on restoration",
+      "Restore a cropped label to a full grid without rescaling."
+    ],
+    "AS-297": [
+      "opus",
+      "Tests · Check multi-label separation",
+      "Detect overlapping labels without altering either surface."
+    ],
+    "AS-298": [
+      "opus",
+      "Tests · Summarize occupied slices",
+      "Verify the planes used for interactive overlay review."
+    ],
+    "AS-299": [
+      "opus",
+      "Tests · Check boundary voxel faces",
+      "Measure voxel exposed faces independently of the mesh."
+    ],
+    "AS-300": [
+      "opus",
+      "Tests · Calculate physical reference area",
+      "Cross-check anisotropic surface units on calibration blocks."
+    ],
+    "AS-301": [
+      "opus",
+      "Tests · Verify volume preservation",
+      "Check voxel occupancy against reference physical volume."
+    ],
+    "AS-302": [
+      "opus",
+      "Tests · Compare slice placement",
+      "Detect a translation hidden by aggregate overlap statistics."
+    ],
+    "AS-303": [
+      "opus",
+      "Tests · Rehearse reversible axis changes",
+      "Preserve all binary samples through storage axis changes."
+    ],
+    "AS-304": [
+      "opus",
+      "Tests · Trace intentional label remapping",
+      "Convert a tiny integer label volume to separate editable structure masks."
+    ],
+    "AS-305": [
+      "opus",
+      "Tests · Check crop margins",
+      "Measure retained background around a model before surface extraction."
+    ],
+    "AS-306": [
+      "opus",
+      "Tests · Validate surface cell selection",
+      "Identify only cells where interpolation can cross the boundary."
+    ],
+    "AS-307": [
+      "opus",
+      "Tests · Cross-check mesh sampling",
+      "Check how cell corners are numbered for surface extraction."
+    ],
+    "AS-308": [
+      "opus",
+      "Tests · Create a minimal lossless crop",
+      "Extract a tight crop and record its original lower corner."
+    ],
+    "AS-309": [
+      "opus",
+      "Tests · Validate ordered slice transforms",
+      "Ensure per-slice changes survive reconstruction."
+    ],
+    "AS-310": [
+      "opus",
+      "Tests · Check threshold convention",
+      "Make the synthetic calibration threshold reproducible."
+    ],
+    "AS-311": [
+      "opus",
+      "Integration · Raw layout to bounds",
+      "Detect wrong stride despite equal voxel counts."
+    ],
+    "AS-312": [
+      "opus",
+      "Integration · Raw layout to occupied planes",
+      "Test asymmetric ramps and truncated input."
+    ],
+    "AS-313": [
+      "opus",
+      "Integration · Bounds to retained margins",
+      "Detect off-by-one upper-bound mistakes."
+    ],
+    "AS-314": [
+      "opus",
+      "Integration · Crop and restore round trip",
+      "Require bitwise equality and independent crop limits."
+    ],
+    "AS-315": [
+      "opus",
+      "Integration · Separation after label splitting",
+      "Verify disjoint labels and a deliberate overlap after corruption."
+    ],
+    "AS-316": [
+      "opus",
+      "Integration · Label to physical centroid",
+      "Detect swapped structure codes with unchanged union."
+    ],
+    "AS-317": [
+      "opus",
+      "Integration · Exposed faces to physical area",
+      "Check a cuboid against a direct formula and add an internal cavity."
+    ],
+    "AS-318": [
+      "opus",
+      "Integration · Volume after axis permutation",
+      "Permute spacing with the mask and verify independent expected volume."
+    ],
+    "AS-319": [
+      "opus",
+      "Integration · Plane counts after transposition",
+      "Verify relabeling each axis and inverse transposition."
+    ],
+    "AS-320": [
+      "opus",
+      "Integration · Interpolation cell patterns",
+      "Verify every mixed cell and its complemented code on tiny grids."
+    ],
+    "AS-321": [
+      "opus",
+      "Integration · Scaled slices to calibration mask",
+      "Show a wrongly global transform changes foreground positions."
+    ],
+    "AS-322": [
+      "opus",
+      "Integration · Threshold to interpolation cells",
+      "Check constant fields, equality and a sloped field."
+    ],
+    "AS-323": [
+      "opus",
+      "Integration · Cropped centroid offset",
+      "Translate the local centroid back by the crop offset times spacing."
+    ],
+    "AS-324": [
+      "opus",
+      "Integration · Exposed faces after restoration",
+      "Zero padding cannot change the number of exposed faces."
+    ],
+    "AS-325": [
+      "opus",
+      "Integration · Independent crops by label",
+      "Check each crop remains associated with its own label when extents overlap."
     ]
   }
 }
