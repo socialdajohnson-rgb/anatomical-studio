@@ -16,7 +16,7 @@ import unittest
 ADAPTER = {
     "planes": {"axial": 0, "coronal": 1, "sagittal": 2},  # plane -> z,y,x axis
     "indices_key": "indices",          # used only if a plane maps to a dict
-    "extents_key": "extents_mm",       # assumed top-level mapping plane -> mm
+    "extents_key": "extent_mm",
     "slot_c": "C",
     "slot_other": "A",                 # assumed non-C slot name (unverified)
     "organs": ("kidney_left", "kidney_right", "spleen"),
@@ -25,7 +25,7 @@ ADAPTER = {
     "chest_flag": "defacing_preserved_chest",
     "states": ("pending", "reject", "ready_for_manager"),
 }
-SAFE_CODE_CHARS = frozenset("abcdefghijklmnopqrstuvwxyz0123456789_.:-")
+SAFE_CODE_CHARS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")
 MARKER = "Injected Free Text <b>!"
 SHAPES = ((2, 2, 2), (3, 5, 4), (7, 2, 9), (8192, 3, 2), (64, 65, 10))
 SPACINGS = ((1.0, 1.0, 1.0), (2.5, 0.7, 0.7), (0.3, 4.0, 1.25),
@@ -143,10 +143,10 @@ class NavigationNeverSuppliesEvidence(unittest.TestCase):
 
     def test_extents_are_finite_and_density_invariant(self):
         for shape, spacing in zip(SHAPES, SPACINGS):
-            sparse = nav(shape, spacing, 3).get(ADAPTER["extents_key"])
+            sparse = {p:entry["extent_mm"] for p,entry in nav(shape,spacing,3).items() if p in ADAPTER["planes"]}
             self.assertIsNotNone(sparse, "adapter extents_key assumption")
             for limit in LIMITS:
-                dense = nav(shape, spacing, limit)[ADAPTER["extents_key"]]
+                dense = {p:entry["extent_mm"] for p,entry in nav(shape,spacing,limit).items() if p in ADAPTER["planes"]}
                 self.assertEqual(dense, sparse)
             for plane in ADAPTER["planes"]:
                 values = sparse[plane]
@@ -197,6 +197,6 @@ class NavigationNeverSuppliesEvidence(unittest.TestCase):
                 self.assertNotReady(ADAPTER["slot_c"], flags)
 
     def test_direct_density_to_coverage_link_is_not_expressible(self):
-        self.skipTest("Contract gap: coverage(slot, flags) takes no samples, "
-                      "so density can only be checked by smuggling extra "
-                      "fields; a native link remains unproved.")
+        for limit in LIMITS:
+            samples = nav((7,8,9),(1,1,1),limit)
+            self.assertEqual(verdict("C",samples)[0],"reject")

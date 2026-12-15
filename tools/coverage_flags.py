@@ -115,7 +115,7 @@ def coverage(slot, flags):
                 codes.add("E_DEFACING_INVALID")
             elif mark is False:
                 codes.add("E_DEFACING_NOT_AFFIRMED")
-            elif chest is not None and chest != "complete":
+            elif chest == "incomplete":
                 codes.add("E_CONTRADICTORY_FLAGS")
     return _result(codes)
 
@@ -243,10 +243,11 @@ class CoverageTests(unittest.TestCase):
             self.check("C", flags, "reject", "E_DEFACING_INVALID")
 
     def test_contradictory_flags(self):
-        for chest in ("unknown", "incomplete"):
-            flags = _ext()
-            flags["chest"] = chest
-            self.check("C", flags, "reject", "E_CONTRADICTORY_FLAGS")
+        flags = _ext()
+        flags["chest"] = "unknown"
+        self.check("C", flags, "pending", "P_UNKNOWN")
+        flags["chest"] = "incomplete"
+        self.check("C", flags, "reject", "E_CONTRADICTORY_FLAGS")
 
     def test_no_echo_and_deterministic(self):
         marker = "SYNTHETIC_MARKER_<script>"

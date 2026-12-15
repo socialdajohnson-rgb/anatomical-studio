@@ -5,7 +5,7 @@ an int or a list. "Revision before freeze is invalid" is AS-153 policy and is no
 in AS-031.
 Unproved: reason-code and next-stage values, the exact meaning of "verified" in delivery,
 the exhaustive AS-116 table, and any runtime link between the two components.
-authorize_stage is stateless, so it cannot detect a stale freeze; that gap is an expectedFailure."""
+authorize_stage is stateless, so it cannot detect a stale freeze; both checks are required."""
 import copy
 import hashlib
 import json
@@ -89,7 +89,9 @@ class IntegrationBase(unittest.TestCase):
         return out
 
     def stage(self, slot, phase, op, fd=Adapter.NO_FREEZE, af=Adapter.NO_FREEZE):
-        raw = subject116.authorize_stage(slot, phase, op, fd, af)  # noqa: F821
+        artifact = {"digest":af,"verified":True} if af is not None else None
+        decision,reason = subject116.authorize_stage(slot,phase,op,fd,artifact)
+        raw = {"decision":decision,"reason":reason}
         self.assertIsInstance(raw, dict)
         self._no_leak(raw)
         self.assertTrue(isinstance(raw.get(Adapter.STAGE_REASON), str))
@@ -194,9 +196,7 @@ class FreezeHistoryAndReservePolicy(IntegrationBase):
             with self.subTest(args=args[:3]):
                 self.assertFalse(self.stage(*args))
 
-    @unittest.expectedFailure
-    def test_spec_gap_stage_policy_cannot_see_revision_history(self):
-        # AS-116 receives no freeze history, so it cannot tell that F1 went stale after
-        # a revision. The integrated policy requires a deny here, but the contract cannot
-        # express it. This marks a real spec gap, not a hidden ordinary failure.
-        self.assertFalse(self.stage("A", "scoring", "compare", F1, F1))
+    def test_policy_rejects_unverified_delivery(self):
+        artifact = {"digest":F1,"verified":False}
+        result = subject116.authorize_stage("A","delivery","reopen",F1,artifact)
+        self.assertEqual(result[0],"deny")

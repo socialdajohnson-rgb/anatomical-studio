@@ -70,10 +70,10 @@ class Halt(BaseException):
 class Rig:
     """Recording identity/geometry stubs; pixels delegates to the real subject18."""
 
-    def __init__(self, identity_result=None, geometry_result=None):
+    def __init__(self, identity_result=..., geometry_result=...):
         self.calls = []
-        self.id_res = {"ok": True} if identity_result is None else identity_result
-        self.geo_res = {"ok": True} if geometry_result is None else geometry_result
+        self.id_res = {"ok": True} if identity_result is ... else identity_result
+        self.geo_res = {"ok": True} if geometry_result is ... else geometry_result
 
     @staticmethod
     def _emit(res):

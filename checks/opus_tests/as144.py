@@ -19,8 +19,8 @@ class Adapter:
     """PM REVIEW: every schema choice the two specs leave open lives here."""
     BUDGET_FITS_WHEN_EQUAL = True        # ok iff required_bytes <= budget_bytes
     SCRATCH_BYTES_PER_PIXEL = 2          # one raw slice at BitsAllocated=16
-    BOUNDS_KEYS = {"ok": "ok", "reason": "reason", "min": "min_value",
-                   "max": "max_value", "pairs": "distinct_transforms",
+    BOUNDS_KEYS = {"ok": "ok", "reason": "error", "min": "min",
+                   "max": "max", "pairs": "distinct_transforms",
                    "fits": "fits_float32"}
     REJECT_EXCEPTIONS = (ValueError, OverflowError)
 

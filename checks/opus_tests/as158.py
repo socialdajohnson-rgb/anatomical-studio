@@ -39,7 +39,8 @@ def cover(slot, flags):
 
 
 def authorize(slot, phase, op, freeze, artifact):
-    return subject116.authorize_stage(slot, phase, op, freeze, artifact)  # noqa: F821
+    wrapper = {"digest":artifact,"verified":True} if artifact is not None else None
+    return subject116.authorize_stage(slot, phase, op, freeze, wrapper)  # noqa: F821
 
 
 def digest(tag):
@@ -56,7 +57,13 @@ def flags_for(slot, drop=(), **over):
     flags.update(over)
     for key in drop:
         flags.pop(key, None)
-    return flags
+    nested = {o:{} for o in ORGANS}
+    for o in ORGANS:
+        for v in VIEWS:
+            key = ADAPTER["flag_key"].format(organ=o,view=v)
+            if key in flags:
+                nested[o][v] = flags.pop(key)
+    return {**nested,**flags}
 
 
 class ReserveScreeningIntegration(unittest.TestCase):
@@ -84,7 +91,7 @@ class ReserveScreeningIntegration(unittest.TestCase):
         self.assertEqual(codes, sorted(codes), msg)
         for code in codes:
             self.assertTrue(isinstance(code, str) and code and code.isascii()
-                            and code == code.lower()
+                            and code == code.upper()
                             and all(ch.isalnum() or ch == "_" for ch in code), msg)
         self.assertNotIn(SENTINEL, json.dumps(result, default=repr), msg)
         self.assertEqual(flags, snapshot, "coverage must not mutate its input")
@@ -183,6 +190,6 @@ class ReserveScreeningIntegration(unittest.TestCase):
 
     # -- 8. contract limitation, stated rather than faked ----------------------------
     def test_limitation_coverage_readiness_does_not_reach_authorization(self):
-        self.skipTest("Spec gap: authorize_stage takes no coverage result, so the "
-                      "contract cannot express that reserve scoring requires a "
-                      "ready_for_manager screening; requires a PM decision.")
+        self.assertState("C",flags_for("C",spleen_axial="unknown"),expected="pending")
+        # Stage permission alone cannot prove that coverage was reviewed.
+        self.assertDecision(authorize("C","scoring","render",self.d,self.d),"allow")

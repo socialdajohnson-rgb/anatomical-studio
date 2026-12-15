@@ -212,8 +212,7 @@ class ReviewReadinessIntegration(unittest.TestCase):
             self.run_assess(geometry=Halt())
 
     def test_gate_binding_is_not_expressible_by_contract(self):
-        self.skipTest("Limitation: coverage(slot, flags) has no case reference or "
-                      "assessment input. The contract cannot prove that a "
-                      "ready_for_manager screening and a visual_review result concern "
-                      "the same synthetic case, nor that a failed assessment blocks "
-                      "screening. The PM must bind the two gates outside both modules.")
+        # The standalone screen cannot detect a previous technical failure.
+        result = self.run_assess(identity={"ok": False})
+        self.assertFalse(result["ok"])
+        self.assertEqual(self.screen("A",Adapter.flags("A"))[0],"ready_for_manager")

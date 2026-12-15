@@ -92,12 +92,12 @@ class AssessRegressionTest(unittest.TestCase):
         self.headers = [{"id": "h0", "buf": bytearray(4)}, {"id": "h1", "buf": bytearray(4)}]
         self.syntaxes = ("syn-a",)
 
-    def gate(self, name, result=None, exc=None):
+    def gate(self, name, result=..., exc=None):
         def stub(*args):
             self.calls.append((name, args))
             if exc is not None:
                 raise exc
-            return {"ok": True} if result is None else result
+            return {"ok": True} if result is ... else result
         return stub
 
     def run_assess(self, plan=None, headers=None, budget=100, **over):
