@@ -65,7 +65,10 @@ def _sub(a, b):
 
 
 def _dot(a, b):
-    return _finite(math.fsum(_finite(x * y) for x, y in zip(a, b)))
+    try:
+        return _finite(math.fsum(_finite(x * y) for x, y in zip(a, b)))
+    except OverflowError:
+        raise ValueError("numeric_overflow") from None
 
 
 def _signed_volume(points):
@@ -89,7 +92,7 @@ def _signed_volume(points):
 
 
 def _parse(model):
-    if not isinstance(model, dict):
+    if not isinstance(model, dict) or set(model) != {"points","bounds"}:
         raise ValueError("invalid_input")
     points, bounds = model.get("points"), model.get("bounds")
     if not isinstance(points, dict) or not isinstance(bounds, dict):
