@@ -21,8 +21,8 @@ MAX_ORDERS = 72
 WAVE = 12
 PINNED = ("agents/opus.py", "agents/control.py", "evidence/agent-pins.sha256",
           "dashboard/publish.py", "dashboard/activity.py", "tools/return_to_studio.py")
-PROMPT = """Return to Anatomical Studio in /home/alex/Projects/anatomical-studio every hour until Alex tells you to stop. Run python3 tools/return_to_studio.py tick from there first. If Alex has stopped this callback or the script reports stopped, remove this hourly automation using automation_update and end the turn. Preserve the separate daily progress check unless Alex asks otherwise.
-Resume from START_HERE.md, AGENTS.md, the project ledger, current Git status, queue and receipts. After any interruption or usage limit, reconcile the last completed step and actual running processes before acting. Never replay a dispatched job. Continue the highest priority authorized work this hour, with tests and a checkpoint. Keep one primary task, avoid conflicting edits and preserve the project dashboard. Review Opus drafts against independent checks before integration. Check the reserve first. Keep enough approved work queued for the next hour plus a buffer whenever scope permits. Refill in advance, before reading long results. Prefer Opus test design, focused technical reviews and integration work. Use the local review summary, inspect exceptions first, and retain independent PM acceptance. Follow the AS-032 queue procedure in agents/README.md. Use only reviewed synthetic or public text packets and the pinned subscription launcher. Keep the queue finite and prevent duplicate workers. Alex delegated routine project decisions to the PM. Decide, document and continue without waiting for approval within the public pilot. The PM may make bounded public data transfers and isolated, verified project-local software installs under the storage and acquisition checks in AGENTS.md and plan/cases.md. Keep raw data out of worker packets. Preserve the 1 TB ceiling, zero new spend, privacy and system boundaries. Leave personal data, external sharing and final creative acceptance to Alex. If blocked, continue the next independent pilot task. If none remains, preserve the blocker and next step without inventing work. Never change accounts, providers or payment settings to evade limits. Follow the agreed daily, milestone and blocker reporting cadence. Keep the hourly callback enabled until Alex explicitly stops it."""
+PROMPT = """Return to Anatomical Studio in /home/alex/Projects/anatomical-studio every hour until Alex tells you to stop. Run python3 tools/return_to_studio.py tick there first. If stopped, remove this hourly automation using automation_update and end the turn. Preserve the separate daily check.
+Read AGENTS.md and START_HERE.md. Reconcile actual processes, ledger, Git and receipts before acting. Read relevant Opus replies before choosing the next step toward a working public scan-to-model pipeline. Follow agents/README.md for delegation and recovery. Assign only substantial work with a clear use and acceptance check. No queue targets, busywork, replay or duplicate workers. Keep making independent progress within the public pilot. Verify the result and checkpoint material changes. If nothing useful can advance, preserve the blocker and stay quiet."""
 
 def digest(path):
     if path.resolve() != path or not path.is_file():
@@ -198,7 +198,7 @@ def handoff(states):
             if status in ('inspect','review','working'):
                 pending.append([job,status])
     queued=sum(v=="queued" for v in states.values())
-    return dict(hourly=schedule_status(),opus_hold_until=hold_until(),waiting=queued,refill_due=queued<=24,
+    return dict(hourly=schedule_status(),opus_hold_until=hold_until(),waiting=queued,
                 working=[job for job,status in pending if status=="working"],
                 returned=sum(v=="review" for _,v in pending),
                 jobs=states, outstanding=pending)
