@@ -113,6 +113,10 @@ def load(job):
 DECISIONS = {
     ('AS-051', 'AS-017'): ('7e3f208a1ad0796541b083569c93a32b4d873b933642c438695b1bc81fed397b', 'resolved ASCII policy'),
     ('AS-052', 'AS-018'): ('9547fd970a29f92561daab9c2c17b2fb49c426258ba0c41acc8c2c864f32fd86', 'report rejected'),
+    ('AS-056', 'AS-019'): ('2a7a2bb2bd09e296a38e83b9861220eee778f66c544a1ed6055a10b8c4e6e6f5', 'replaced by AS-102'),
+    ('AS-057', 'AS-020'): ('14d25de7c02b52425f0bcd07bf12385fd57b2164dc84e65a586a85d82084d053', 'replaced by AS-104'),
+    ('AS-060', 'AS-022'): ('271505b311ef27394ecc734576740347e4549ce4c6b77b1d1fa1371fcf632364', 'replaced by AS-103'),
+    ('AS-064', 'AS-031'): ('8792f9bc6bfc87fa20a4e9201d70d4dff4f4b2ddaff8c17f4bc53b95c5eddbb3', 'prior freeze required'),
 }
 
 def advisory(job, target, state, raw):
@@ -120,6 +124,10 @@ def advisory(job, target, state, raw):
     if state == 'reviewed' and decision and hashlib.sha256(raw).hexdigest() == decision[0]:
         return decision[1]
     return review(parse(raw), target)
+
+def suite_state(state, raw, integration=False):
+    result = test_source(raw, integration)
+    return result.replace('(unrun)', '(reviewed)') if state == 'reviewed' else result
 
 def summary():
     rows=[]
@@ -137,7 +145,7 @@ def summary():
                     elif 49<=jobno<=64:
                         outcome=advisory(job,target,state,raw)
                     elif 65<=jobno<=80:
-                        outcome=test_source(raw)
+                        outcome=suite_state(state,raw)
             except (KeyError,TypeError,ValueError,AttributeError,SyntaxError,RecursionError,OSError,IndexError):
                 outcome='inspect'
             cols.append(f'{jobno:03} {outcome}')
@@ -149,7 +157,7 @@ def integrations():
     for i in (*range(81,101), *range(129,159)):
         try:
             state,raw=load(f'AS-{i:03}')
-            result[i]=test_source(raw,True) if raw is not None else state
+            result[i]=suite_state(state,raw,True) if raw is not None else state
         except (KeyError,TypeError,ValueError,AttributeError,SyntaxError,RecursionError,OSError,IndexError):
             result[i]='inspect'
     return result
@@ -161,8 +169,9 @@ def brief():
     bad.extend(f'AS-{n:03}' for n,v in integrated.items() if v=='inspect')
     vectors=sum(int(row[2].split()[1]) for row in rows if row[2].endswith('examples'))
     live=relay.report(relay.manifest())
+    bad.extend(k for k,v in live.items() if v=='inspect' and k not in bad)
     print('Waiting',list(live.values()).count('queued'),'| Working',','.join(k for k,v in live.items() if v=='working') or 'none')
-    print('Draft groups',len(rows),'| Parsed examples',vectors,'| Integration suites delivered',sum('unrun' in v for v in integrated.values()))
+    print('Draft groups',len(rows),'| Parsed examples',vectors,'| Integration suites delivered',sum(' tests (' in v for v in integrated.values()))
     print('Review flags',', '.join(bad) or 'none reported so far')
     print('Meter compatibility checked in AS-101 and AS-127. Apply the acquisition checks in plan/cases.md.')
     if '--brief' not in sys.argv:

@@ -105,12 +105,12 @@
     "AS-019": [
       "opus",
       "Check coordinate conversion",
-      "Verify scan and scene coordinates using asymmetric test points."
+      "Superseded by AS-102 after an orientation error."
     ],
     "AS-020": [
       "opus",
       "Validate restart evidence",
-      "Prevent a missing or mismatched result from advancing a job twice."
+      "Superseded by AS-104 for strict attempt and digest checks."
     ],
     "AS-021": [
       "opus",
@@ -120,12 +120,12 @@
     "AS-022": [
       "opus",
       "Compare repeated masks",
-      "Measure agreement between paired synthetic masks without loading a full volume."
+      "Superseded by AS-103 for exact grid validation."
     ],
     "AS-023": [
       "opus",
       "Check model placement",
-      "Detect scale errors, reflections and left or right swaps."
+      "Integrated with stricter field and overflow checks."
     ],
     "AS-024": [
       "opus",
@@ -165,7 +165,7 @@
     "AS-031": [
       "opus",
       "Test the case freeze rules",
-      "Keep the reserved case out of development and flag changes to a frozen run."
+      "Integrated and tested against every ordering of six scored runs."
     ],
     "878ee0e8fdf9": [
       "AS-032",
@@ -195,12 +195,12 @@
     "AS-037": [
       "opus",
       "Scene coordinates test cases",
-      "Independent synthetic test vectors for AS-019."
+      "All 22 coordinate examples checked."
     ],
     "AS-038": [
       "opus",
       "Restart decisions test cases",
-      "Independent synthetic test vectors for AS-020."
+      "Verified holds for mismatched hashes and retested all 22 with a consistent base."
     ],
     "AS-039": [
       "opus",
@@ -210,12 +210,12 @@
     "AS-040": [
       "opus",
       "Mask comparison test cases",
-      "Independent synthetic test vectors for AS-022."
+      "All 20 overlap examples checked."
     ],
     "AS-041": [
       "opus",
       "Landmark transfer test cases",
-      "Independent synthetic test vectors for AS-023."
+      "All 22 geometry examples checked."
     ],
     "AS-042": [
       "opus",
@@ -250,7 +250,7 @@
     "AS-048": [
       "opus",
       "Case freeze test cases",
-      "Independent synthetic test vectors for AS-031."
+      "All 21 freeze examples checked."
     ],
     "AS-049": [
       "opus",
@@ -290,12 +290,12 @@
     "AS-056": [
       "opus",
       "Review · Check coordinate conversion",
-      "Check AS-019 against its contract and report minimal counterexamples."
+      "Confirmed the orientation issue and verified its correction."
     ],
     "AS-057": [
       "opus",
       "Review · Validate restart evidence",
-      "Check AS-020 against its contract and report minimal counterexamples."
+      "Resolved attempt order and response digest requirements."
     ],
     "AS-058": [
       "opus",
@@ -310,12 +310,12 @@
     "AS-060": [
       "opus",
       "Review · Compare repeated masks",
-      "Check AS-022 against its contract and report minimal counterexamples."
+      "Confirmed the grid issue and verified exact arithmetic."
     ],
     "AS-061": [
       "opus",
       "Review · Check model placement",
-      "Check AS-023 against its contract and report minimal counterexamples."
+      "Independent checks added schema and overflow controls."
     ],
     "AS-062": [
       "opus",
@@ -330,37 +330,37 @@
     "AS-064": [
       "opus",
       "Review · Test the case freeze rules",
-      "Check AS-031 against its contract and report minimal counterexamples."
+      "A revision requires a previous freeze."
     ],
     "AS-065": [
       "opus",
       "Regression · Meter compatibility",
-      "Exercise AS-026 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed with corrected fixtures."
     ],
     "AS-066": [
       "opus",
       "Regression · Candidate trace replay",
-      "Exercise AS-016 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed with corrected fixtures."
     ],
     "AS-067": [
       "opus",
       "Regression · Series mixture properties",
-      "Exercise AS-017 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed regression tests."
     ],
     "AS-068": [
       "opus",
       "Regression · Budget scaling properties",
-      "Exercise AS-018 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed regression tests."
     ],
     "AS-069": [
       "opus",
       "Regression · Space conversion round trips",
-      "Exercise AS-019 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed regression tests."
     ],
     "AS-070": [
       "opus",
       "Regression · Recovery state transitions",
-      "Exercise AS-020 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed with corrected fixtures."
     ],
     "AS-071": [
       "opus",
@@ -370,12 +370,12 @@
     "AS-072": [
       "opus",
       "Regression · Streaming equivalence",
-      "Exercise AS-022 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed with corrected fixtures."
     ],
     "AS-073": [
       "opus",
       "Regression · Chirality invariants",
-      "Exercise AS-023 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed regression tests."
     ],
     "AS-074": [
       "opus",
@@ -410,7 +410,7 @@
     "AS-080": [
       "opus",
       "Regression · Reserve exposure histories",
-      "Exercise AS-031 across many synthetic combinations using independent expected outcomes."
+      "Integrated and passed regression tests."
     ],
     "AS-081": [
       "opus",
@@ -470,7 +470,7 @@
     "AS-092": [
       "opus",
       "Integration · Recovery and frozen versions",
-      "Rehearse the boundary between AS-020 and AS-031 with synthetic examples."
+      "Integrated and passed with corrected fixtures."
     ],
     "AS-093": [
       "opus",
@@ -520,17 +520,17 @@
     "AS-102": [
       "opus",
       "Correct oblique coordinate conversion",
-      "Final correction of AS-019 with synthetic regression tests."
+      "Verified scan coordinates and inverse mapping."
     ],
     "AS-103": [
       "opus",
       "Correct mask grid arithmetic",
-      "Final correction of AS-022 with synthetic regression tests."
+      "Verified exact grid validation and streamed mask overlap."
     ],
     "AS-104": [
       "opus",
       "Tighten restart evidence",
-      "Final correction of AS-020 with synthetic regression tests."
+      "Verified offline restart decisions and rejection of incomplete evidence."
     ],
     "AS-105": [
       "opus",
@@ -1166,6 +1166,11 @@
       "AS-231",
       "Local three-plane viewer",
       "Verified all 65,798,144 samples. Three linked local views are ready for coverage review."
+    ],
+    "da1acd0f4f7a": [
+      "AS-232",
+      "Clear the geometry review backlog",
+      "Verify transform, mask and landmark calculations against independent tests before using them in Blender."
     ]
   }
 }

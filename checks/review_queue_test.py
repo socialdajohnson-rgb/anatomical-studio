@@ -35,7 +35,7 @@ class Reports(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         q.advisory(job,target,status,data)
                 else:
-                    self.assertEqual(q.advisory(job,target,status,data),'clarify')
+                    self.assertEqual(q.advisory(job,target,status,data),q.review(q.parse(raw),target))
 
     def test_reserved_integrations_stay_in_triage(self):
         def response(job):
@@ -51,6 +51,13 @@ class Reports(unittest.TestCase):
         self.assertEqual(states[158],'inspect')
         self.assertNotIn(127,states)
         self.assertNotIn(159,states)
+
+    def test_reviewed_suites_are_separate(self):
+        raw=b'def test_example():pass'
+        self.assertEqual(q.suite_state('review',raw),'1 tests (unrun)')
+        self.assertEqual(q.suite_state('reviewed',raw),'1 tests (reviewed)')
+        with self.assertRaises(ValueError):
+            q.suite_state('reviewed',b'import os')
 
     def test_parse_only(self):
         self.assertIn('unrun',q.test_source(b'raise Exception("never run")\ndef test_x():pass'))

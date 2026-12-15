@@ -17,11 +17,13 @@
 | Work | Status |
 |---|---|
 | Project home and decision record | Recorded in local Git and workstation conductor |
-| Opus 5.5 | Eight technical assignments integrated. AS-015 returned for correction. Check the dashboard for drafts. |
+| Opus 5.5 | Thirteen technical modules or assignments integrated. Ten additional regression suites checked. AS-015 returned for correction. Check the dashboard for drafts. |
 | Qwen 35B A3B | Three local CPU assignments reviewed |
 | Claude Code session | Helped verify the dashboard. AS-008 and AS-009 catalog work checked. AS-010 and AS-011 verified with the first public series. |
 | Synthetic geometry | Reopened twice, three deliberate faults rejected |
 | CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
+
+**Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
 
 **Synthetic intake** · [AS-124 checks](evidence/AS-124.md) cover selection, series identity and a lower-bound memory estimate. All 66 examples matched after review. Next inspect AS-029 and rehearse selection and identity with AS-081 and AS-082 offline. Review AS-083 and AS-084 as their dependencies become available. AS-089 stays blocked.
 
