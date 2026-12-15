@@ -8,7 +8,7 @@ Drafted by Claude Code on 13 December 2026 for Codex review. Storage approved on
 2. **Segmentation venv** · `.venv/seg`. Start with CPU dependency resolution. The original estimates were about 2.6 GiB for CPU or 5.2 GiB for GPU. Verify sizes before transfer. Resolve once, save the full requirements with hashes, then install only with `--require-hashes`. Install no source distributions without review, because building them runs their code.
 3. **3D Slicer 5.12.4** · Download the Linux archive (498,717,156 bytes) and check the published SHA-512 before extracting into its own application directory beside Blender. Confirm from Slicer's documentation how to keep its settings and database private before first launch. That option is not verified here.
 
-Use the [AS-237 cumulative charge](../evidence/AS-237.md) of 129,739,296 bytes, including the AS-236 baseline. Reuse the verified wheel and metadata in private/as237. Add later setup metadata, downloads and failed attempts to the byte log before estimating new work. Count identical, consistently declared software content once per planned fetch and enforce one fetch per digest. tools/transfer_guard.py holds scan limits only. Keep software counts separately.
+Use the [AS-274 cumulative charge](../evidence/AS-274.md) of 130,226,830 bytes, including the AS-236 baseline. Reuse the verified wheel and metadata in private/as237. Add later setup metadata, downloads and failed attempts to the byte log before estimating new work. Count identical, consistently declared software content once per planned fetch and enforce one fetch per digest. tools/transfer_guard.py holds scan limits only. Keep software counts separately.
 
 ## TotalSegmentator, private and offline
 

@@ -1376,6 +1376,11 @@
       "opus",
       "Integration · Dependency graph to frozen settings",
       "Validate reachability before building a profile. Compare reordered roots, dependency changes that change pin membership and an unused pin."
+    ],
+    "b6db422d92ac": [
+      "AS-274",
+      "Check CPU dependencies",
+      "Extend the approved queue and verify CPU package metadata before installation."
     ]
   }
 }

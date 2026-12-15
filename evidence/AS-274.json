@@ -1,0 +1,154 @@
+{
+  "new_root_wheel_bytes": 209821586,
+  "remaining_bytes": 6312224114,
+  "selected": {
+    "nnunetv2": {
+      "filename": "nnunetv2-2.8.1-py3-none-any.whl",
+      "python": ">=3.10",
+      "sha256": "58aeb5719c9ee7bdac4b420106940cf3b21ea08a28a494802b0921ca14fde63f",
+      "size": 291096,
+      "source": "https://files.pythonhosted.org/packages/b3/0a/1102f1362b290d06aaf3a92163fb424e7499dbde407230d61d2617b355f2/nnunetv2-2.8.1-py3-none-any.whl",
+      "verified_local": false,
+      "version": "2.8.1"
+    },
+    "torch": {
+      "filename": "torch-2.15.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "python": ">=3.11",
+      "sha256": "0955c7e3446326293f48af18fad67872fa31dee5a36a87690eb9e5be8b465be3",
+      "size": 209530490,
+      "source": "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "verified_local": false,
+      "version": "2.15.0+cpu"
+    },
+    "totalsegmentator": {
+      "filename": "totalsegmentator-2.18.0-py3-none-any.whl",
+      "python": ">=3.9",
+      "sha256": "6bc8721786925bfd972bc772a530ff651a1254e0737be47d15cb938ac2dd339a",
+      "size": 1902134,
+      "source": "https://files.pythonhosted.org/packages/4f/00/b857b604cdebab9172a0b2bc2041740dd6a9db8469824c1eca6416408453/totalsegmentator-2.18.0-py3-none-any.whl",
+      "verified_local": true,
+      "version": "2.18.0"
+    }
+  },
+  "setup_bytes_through_274": 130226830,
+  "stage": "partial",
+  "unresolved": {
+    "acvl-utils": [
+      "<0.3,>=0.2.6"
+    ],
+    "batchgenerators": [
+      ">=0.25.1"
+    ],
+    "batchgeneratorsv2": [
+      ">=0.3.2"
+    ],
+    "blosc": [
+      ""
+    ],
+    "blosc2": [
+      ">=3.3.2"
+    ],
+    "dicom2nifti": [
+      ""
+    ],
+    "dipy": [
+      ""
+    ],
+    "dynamic-network-architectures": [
+      "<0.5,>=0.4.4"
+    ],
+    "einops": [
+      ""
+    ],
+    "filelock": [
+      ""
+    ],
+    "fsspec": [
+      ">=0.8.5"
+    ],
+    "fury": [
+      "<2"
+    ],
+    "graphviz": [
+      ""
+    ],
+    "imagecodecs": [
+      ""
+    ],
+    "imgkit": [
+      ""
+    ],
+    "jinja2": [
+      ""
+    ],
+    "matplotlib": [
+      ""
+    ],
+    "networkx": [
+      "",
+      ">=2.5.1"
+    ],
+    "nibabel": [
+      "",
+      ">=2.3.0"
+    ],
+    "numpy": [
+      "",
+      ">=1.24"
+    ],
+    "pandas": [
+      ""
+    ],
+    "pillow": [
+      ""
+    ],
+    "pyarrow": [
+      ""
+    ],
+    "requests": [
+      ""
+    ],
+    "scikit-image": [
+      "",
+      ">=0.19.3"
+    ],
+    "scikit-learn": [
+      ""
+    ],
+    "scipy": [
+      ""
+    ],
+    "seaborn": [
+      ""
+    ],
+    "setuptools": [
+      ">=77.0.3"
+    ],
+    "simpleitk": [
+      "",
+      ">=2.2.1"
+    ],
+    "sympy": [
+      ">=1.13.3"
+    ],
+    "tifffile": [
+      ""
+    ],
+    "tqdm": [
+      "",
+      ">=4.45.0"
+    ],
+    "typing-extensions": [
+      ">=4.13.0"
+    ],
+    "xmltodict": [
+      ""
+    ],
+    "xvfbwrapper": [
+      ""
+    ],
+    "yacs": [
+      ""
+    ]
+  }
+}
