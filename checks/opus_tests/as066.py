@@ -71,7 +71,7 @@ def trace(h):
     return ','.join('%s%s%s' % (e.get('slot'), e.get('rank'), str(e.get('outcome'))[:1]) for e in h)
 
 def tokens(order):
-    return {r[f] for p in order['pools'].values() for r in p for f in ('series', 'subject')}
+    return {r[f] for p in order['pools'].values() for r in p for f in ('series', 'subject') if r.get(f)}
 
 H = lambda *s: [{'slot': x[0], 'rank': int(x[1]), 'outcome': 'accepted' if x[2] == 'a' else 'rejected'} for x in s]
 

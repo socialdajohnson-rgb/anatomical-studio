@@ -38,9 +38,9 @@ def base():
             att('started', MARK + 'b', 7, None, 3, 'C', 3.0)]
 
 
-def call(atts, cap=BIG, state_cap=None, limits=None):
+def call(atts, cap=BIG, state_cap=None, limits=LIM):
     state = {'cap': cap if state_cap is None else state_cap, 'attempts': atts}
-    return subject.validate_meter(state, cap, copy.deepcopy(LIM) if limits is None else limits)
+    return subject.validate_meter(state, cap, copy.deepcopy(limits))
 
 
 def stream(rng):
@@ -215,16 +215,14 @@ class ExplicitSpec(unittest.TestCase):
 
 
 class RecommendedCompatibility(unittest.TestCase):
-    """Real meter shapes outside the explicit spec, so marked expectedFailure."""
+    """AS-101 explicitly requires compatibility with both record shapes."""
 
-    @unittest.expectedFailure
     def test_failed_record_with_exception_type_reason(self):
         # The spec neither permits nor forbids a 'reason' key on failed attempts.
         a = att('failed', rec=250)
         a['reason'] = 'TimeoutError'
         self.assertEqual(call([a]), 250, 'compat-fail-reason')
 
-    @unittest.expectedFailure
     def test_interrupted_receipt_left_started_with_ended(self):
         # The spec does not say whether an unfinished 'started' record may carry 'ended'.
         a = att('started', e=100)

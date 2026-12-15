@@ -205,10 +205,14 @@ class RejectionTest(_Base):
         # (mutation, applied to both grids?) both=True isolates validity from disagreement.
         muts = [(shp([1, 6, 1]), False), (aff(0, 3, 1.5), False), (aff(1, 1, 3.0000001), False),
                 (aff(3, 3, 2), True), (aff(3, 0, 1), True), (aff(0, 0, 0), True),
-                (aff(1, 0, 4.0), True), (aff(2, 2, math.nan), True), (aff(0, 3, math.inf), True),
+                (aff(1, 1, 0), True), (aff(2, 2, math.nan), True), (aff(0, 3, math.inf), True),
                 (shp([1, 0, 6]), True), (shp([1, -1, 6]), True), (shp([6, 1]), True),
                 (shp([1, 1, 6.0]), True), (drop_row, True)]
-        # aff(1,0,4.0) makes rows 0 and 1 linearly dependent -> singular 3x3 part.
+        # A shear alone preserves the determinant. Check that case separately.
+        shear = grid([1, 2, 3])
+        shear["affine"][1][0] = 4.0
+        ok = subject.compare_masks(stream(self.A, [6]), stream(self.A, [6]), shear, copy.deepcopy(shear))
+        self.assertTrue(ok["passed"])
         for k, (m, both) in enumerate(muts):
             ga, gb = grid(self.G), grid(self.G)
             m(gb)

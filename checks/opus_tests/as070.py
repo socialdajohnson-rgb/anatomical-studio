@@ -33,7 +33,7 @@ def rec(e, attempt, status, alive=False, tag="x", tests=True, ok=True):
     r = {k: e[k] for k in PROV}
     r.update(attempt=attempt, status=status, alive=alive)
     if status == "returned":
-        r.update(response_sha256=h64("resp-" + tag), file_sha256=h64("file-" + tag),
+        r.update(response_sha256=h64("resp-" + tag), file_sha256=h64("resp-" + tag),
                  tests_passed=tests, manager_approved=ok)
     return r
 

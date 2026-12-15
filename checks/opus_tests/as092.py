@@ -1,6 +1,6 @@
 """AS-092 rehearsal: subject31.assess_freeze output feeds subject20.decide, all in memory.
 Assumptions: the PM injects subject20 and subject31 before tests run, and result keys follow AS-020/AS-031.
-The response hash is the SHA-256 of the sorted-JSON freeze result. A naive in-test ledger advances only on "ready".
+The response hash is the SHA-256 of the sorted-JSON event history and freeze result. A naive in-test ledger advances only on "ready".
 Unproved: decide cannot see freeze versions, so freeze binding rests on the response hash alone.
 Reason codes, stage names and the completed_runs shape are unspecified.
 Holding a new candidate against a different accepted hash is an interpretation.
@@ -30,7 +30,7 @@ def receipt(attempt, status, response=None, **over):
     returned = status == "returned"
     r = dict(expected(), attempt=attempt, status=status, alive=False,
              response_sha256=response if returned else None,
-             file_sha256=FILE if returned else None,
+             file_sha256=response if returned else None,
              tests_passed=returned, manager_approved=returned)
     r.update(over)
     return r
@@ -85,7 +85,7 @@ class RecoveryFrozenVersionIntegration(unittest.TestCase):
         result = self.freeze(events)
         self.assertIs(result["ok"], True)
         self.assertEqual(runs(result), 6)
-        return h(json.dumps(result, sort_keys=True))
+        return h(json.dumps([events, result], sort_keys=True))
 
     def decide(self, receipts, accepted=None):
         exp = expected()
@@ -163,8 +163,8 @@ class RecoveryFrozenVersionIntegration(unittest.TestCase):
             "active_attempt": [receipt(1, "running", alive=True), ok],
             "duplicate_ids": [receipt(2, "failed"), ok],
             "three_attempts": [receipt(1, "failed"), ok, receipt(3, "failed")],
-            "string_boolean": [receipt(2, "returned", sha, tests_passed="true")],
-            "provenance_mismatch": [receipt(2, "returned", sha, model="other-model")],
+            "string_boolean": [receipt(1, "returned", sha, tests_passed="true")],
+            "provenance_mismatch": [receipt(1, "returned", sha, model="other-model")],
             "two_candidates": [receipt(1, "returned", h("other")), ok],
         }
         for name, recs in holds.items():
@@ -172,7 +172,7 @@ class RecoveryFrozenVersionIntegration(unittest.TestCase):
                 self.assertEqual(self.decide(recs)["action"], "hold")
         for field in ("tests_passed", "manager_approved"):
             with self.subTest(review=field):
-                out = self.decide([receipt(2, "returned", sha, **{field: False})])
+                out = self.decide([receipt(1, "returned", sha, **{field: False})])
                 self.assertEqual(out["action"], "review")
                 self.apply(out, sha)
         self.assertEqual(self.ledger["score"], 0)
