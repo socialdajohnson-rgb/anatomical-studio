@@ -1,0 +1,12 @@
+{
+  "through": "AS-231",
+  "setup_limit_bytes": 6442450944,
+  "batch_bytes": {
+    "125": 81701192,
+    "126": 29494359,
+    "231": 16638255
+  },
+  "setup_payload_bytes": 127833806,
+  "verified_wheels": 4,
+  "remaining_at_baseline_bytes": 6314617138
+}

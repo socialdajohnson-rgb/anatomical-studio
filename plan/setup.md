@@ -5,10 +5,10 @@ Drafted by Claude Code on 13 December 2026 for Codex review. Storage approved on
 ## Order of work
 
 1. **Metadata readers installed** · Python 3.12 with pydicom 3.0.2, DuckDB 2.0.1 and NumPy 2.2.6. See [AS-126](../evidence/AS-126.md) and the offline rebuild instructions below.
-2. **Segmentation venv** · `.venv/seg`. Choose the CPU route (about 2.6 GiB) or the GPU route (about 5.2 GiB) first. Resolve once, save the full requirements with hashes, then install only with `--require-hashes`. Install no source distributions without review, because building them runs their code.
+2. **Segmentation venv** · `.venv/seg`. Start with CPU dependency resolution. The original estimates were about 2.6 GiB for CPU or 5.2 GiB for GPU. Verify sizes before transfer. Resolve once, save the full requirements with hashes, then install only with `--require-hashes`. Install no source distributions without review, because building them runs their code.
 3. **3D Slicer 5.12.4** · Download the Linux archive (498,717,156 bytes) and check the published SHA-512 before extracting into its own application directory beside Blender. Confirm from Slicer's documentation how to keep its settings and database private before first launch. That option is not verified here.
 
-Meter every download against the software allowance and keep a byte log. tools/transfer_guard.py holds scan limits only. Keep software counts separately.
+Start from the [verified AS-236 baseline](../evidence/AS-236.md). Add later setup metadata, downloads and failed attempts to the byte log before estimating new work. Count identical, consistently declared software content once per planned fetch and enforce one fetch per digest. tools/transfer_guard.py holds scan limits only. Keep software counts separately.
 
 ## TotalSegmentator, private and offline
 

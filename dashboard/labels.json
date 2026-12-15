@@ -160,7 +160,7 @@
     "AS-030": [
       "opus",
       "Verify setup allowances",
-      "Check proposed package sizes against a separate software allowance."
+      "Integrated after checking consistent aliases and strict reuse."
     ],
     "AS-031": [
       "opus",
@@ -245,7 +245,7 @@
     "AS-047": [
       "opus",
       "Software allowance test cases",
-      "Independent synthetic test vectors for AS-030."
+      "All 21 setup planning cases verified against the final calculator."
     ],
     "AS-048": [
       "opus",
@@ -300,7 +300,7 @@
     "AS-058": [
       "opus",
       "Review · Verify setup allowances",
-      "Check AS-030 against its contract and report minimal counterexamples."
+      "Review checked. Corrected the original treatment of compatible aliases."
     ],
     "AS-059": [
       "opus",
@@ -405,7 +405,7 @@
     "AS-079": [
       "opus",
       "Regression · Software cost invariants",
-      "Exercise AS-030 across many synthetic combinations using independent expected outcomes."
+      "All eight tests passed with one transfer per unique digest."
     ],
     "AS-080": [
       "opus",
@@ -430,7 +430,7 @@
     "AS-084": [
       "opus",
       "Integration · Orders and software budgets",
-      "Rehearse the boundary between AS-030 and AS-026 with synthetic examples."
+      "Verified separate scan and setup limits and conflicting cache states."
     ],
     "AS-085": [
       "opus",
@@ -1186,6 +1186,11 @@
       "AS-235",
       "Protect the reserved case",
       "Separate technical readiness from human review and verify when the third case can be used."
+    ],
+    "f8a75a7a5526": [
+      "AS-236",
+      "Verify setup capacity",
+      "Check software receipts and count remaining setup bytes separately from scan transfers."
     ]
   }
 }
