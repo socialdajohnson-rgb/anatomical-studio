@@ -25,7 +25,7 @@
 | Synthetic geometry | Reconstructed three editable figures from 112 synthetic slices. Two builds matched. |
 | CT workflow and local patient guide | A1 decoded. Local interactive review ready. Coverage, modeling and guide pending. |
 
-**Review progress** · [AS-235](evidence/AS-235.md) verified the synthetic review handoff. Changed evidence invalidates earlier observations. A technical pass still requires human review. Across four batches, 62 drafts closed and 75 remained before automatic recovery.
+**Review progress** · [AS-364](evidence/AS-364.md) closed 187 drafts. 151 synthetic references including 23 corrections, 30 exclusions and 6 advisory reviews. Zero awaiting review at this checkpoint. AS-025 cannot sign off scored runs. Preserve build, comparison and reserve history.
 
 **Geometry and restart checks** · [AS-232](evidence/AS-232.md) closed 28 drafts. Verified coordinate conversion, grid overlap, scene comparison, restart evidence and scoring order.
 

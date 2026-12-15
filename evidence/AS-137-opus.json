@@ -1,0 +1,22 @@
+{
+  "task": "AS-137",
+  "attempt": 1,
+  "input_sha256": "30e2792a5b26eb5fcaf16b6a927cf73881343902cacf1d7ecde3cda09a1e6f07",
+  "requested_model": "claude-opus-5-5",
+  "start": 1797286284.203201,
+  "tool_access": false,
+  "status": "review",
+  "billing": "subscription reported by /usage",
+  "elapsed": 68.73,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1952,
+    "cache_read_input_tokens": 1526,
+    "output_tokens": 8090
+  },
+  "estimate_usd_not_a_bill": 0.1777292,
+  "response_sha256": "3df9adbfe76490b1ce10bbdeed299e552dc212ec074a52ac7c269dbf493e61eb"
+}

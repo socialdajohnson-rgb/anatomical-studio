@@ -7,6 +7,11 @@
     "Delivery review"
   ],
   "work": {
+    "56d7853e7d70": [
+      "AS-364",
+      "Review the returned engineering backlog",
+      "Verify the returned work against synthetic tests and document each decision."
+    ],
     "2812dd69095e": [
       "AS-275",
       "Record the first viewer review",
