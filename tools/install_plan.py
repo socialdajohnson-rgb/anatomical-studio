@@ -34,9 +34,9 @@ Semantics
   rejected (``artifact_conflict``).
 * The same digest declared with different sizes is rejected
   (``size_conflict``).
-* The same digest under two different names is rejected (``digest_alias``).
-  This fail-closed choice guarantees that identical content is never
-  counted twice.
+* Distinct names for identical content share a single transfer when kind,
+  size, presence and verification match. Conflicting declarations fail
+  with ``digest_conflict`` or ``size_conflict`` even if both appear reusable.
 * ``remaining_bytes`` is ``budget_bytes - prior_bytes``, measured before any
   new work. It is clamped at 0 when prior usage already exceeds the budget
   or when the budget inputs are invalid.
@@ -47,7 +47,7 @@ Output
 ------
 A dict with the keys ``fits`` (bool), ``needed_bytes`` (int),
 ``remaining_bytes`` (int), ``count`` (int) and ``reason`` (a safe code).
-``count`` is the number of distinct accepted artifacts. When any item is
+``count`` is the number of distinct accepted digests. When any item is
 invalid, ``needed_bytes`` and ``count`` are 0 and ``fits`` is False. The
 output never echoes artifact names, digests or individual row values.
 
@@ -55,7 +55,7 @@ Reason codes, in order of precedence
 ------------------------------------
 ``invalid_budget``, ``invalid_items``, ``invalid_field``, ``unknown_size``,
 ``inconsistent_state``, ``duplicate_row``, ``artifact_conflict``,
-``size_conflict``, ``digest_alias``, ``prior_exceeds_budget``,
+``size_conflict``, ``digest_conflict``, ``prior_exceeds_budget``,
 ``over_budget``, ``ok``.
 
 Validation stops at the first invalid row, in input order. For that row,
@@ -67,8 +67,8 @@ Limitations
   and ``verified`` are trusted as declared.
 * There is no accounting for filesystem block overhead, temporary
   extraction space or decompression growth.
-* Aliases are rejected rather than merged, so a legitimate plan that lists
-  one blob under two names must be deduplicated before review.
+* A consumer must fetch each accepted digest at most once and meter actual
+  payloads including failures. This estimate never discounts past transfers.
 * All examples and tests use synthetic, fabricated values only. The code is
   not intended for, and provides no, clinical use.
 """
@@ -154,7 +154,7 @@ def check_install_plan(items, budget_bytes, prior_bytes) -> dict:
         return _result(False, 0, remaining_clamped, 0, "invalid_items")
 
     by_name: dict[str, tuple] = {}
-    by_digest: dict[str, tuple[str, int]] = {}
+    by_digest: dict[str, tuple] = {}
     needed = 0
 
     for row in items:
@@ -171,18 +171,19 @@ def check_install_plan(items, budget_bytes, prior_bytes) -> dict:
             code = "duplicate_row" if by_name[name] == signature else "artifact_conflict"
             return _result(False, 0, remaining_clamped, 0, code)
 
-        if digest in by_digest:
-            _, known_size = by_digest[digest]
-            code = "size_conflict" if known_size != size else "digest_alias"
-            return _result(False, 0, remaining_clamped, 0, code)
-
         by_name[name] = signature
-        by_digest[digest] = (name, size)
+        if digest in by_digest:
+            known = by_digest[digest]
+            if known != signature:
+                code = "size_conflict" if known[2] != size else "digest_conflict"
+                return _result(False, 0, remaining_clamped, 0, code)
+            continue
+        by_digest[digest] = signature
 
         if not (row["present"] and row["verified"]):
             needed += size
 
-    count = len(by_name)
+    count = len(by_digest)
     if remaining < 0:
         return _result(False, needed, 0, count, "prior_exceeds_budget")
     if needed > remaining:
@@ -289,9 +290,10 @@ class CheckInstallPlanTests(unittest.TestCase):
     def test_same_digest_two_names_not_double_counted(self):
         plan = [self._row("syn-a", n=7, size=100), self._row("syn-b", n=7, size=100)]
         out = check_install_plan(plan, 10_000, 0)
-        self.assertFalse(out["fits"])
-        self.assertEqual(out["reason"], "digest_alias")
-        self.assertEqual(out["needed_bytes"], 0)
+        self.assertTrue(out["fits"])
+        self.assertEqual(out["reason"], "ok")
+        self.assertEqual(out["needed_bytes"], 100)
+        self.assertEqual(out["count"], 1)
 
     def test_same_digest_different_sizes_rejected(self):
         plan = [self._row("syn-a", n=7, size=100), self._row("syn-b", n=7, size=101)]

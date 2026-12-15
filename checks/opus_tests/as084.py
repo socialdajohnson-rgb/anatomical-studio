@@ -140,8 +140,10 @@ class SeparateLedgersTest(unittest.TestCase):
             self.assertNotIn(row['sha256'], text)
         self.assertIsInstance(soft['reason'], str)
         self.assertIsInstance(soft['count'], int)
-        # Same content under two names must not be accepted or double counted.
+        # Consistent aliases use one download, conflicting aliases are refused.
         twin = base_items() + [item('w2', 'wheel', 150, tag=b'w1')]
+        self.assertEqual(plan(twin), plan(base_items()))
+        twin[-1]['present'] = True
         self.assertIs(plan(twin)['fits'], False)
         # Booleans are not ints on either side.
         bool_row = base_items()
