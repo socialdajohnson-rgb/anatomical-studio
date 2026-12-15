@@ -1,5 +1,7 @@
 # Anatomical Studio · working rules
 
+**15 December 2026 · Opus is project lead.** Alex transferred planning, implementation, verification, integration and reporting to Opus. [CLAUDE.md](CLAUDE.md) supersedes the previous role assignments, dispatch rules and Codex cadence below. Keep safety limits and acceptance criteria. Leave the former queue and Codex schedules stopped.
+
 Read START_HERE.md for the current milestone. Codex owns planning, file layout, engineering decisions, verification and integration. Alex owns scope, spend, personal data, external sharing and final creative acceptance. The aim is a working local scan-to-interactive-art pipeline. No diagnosis or invented anatomy.
 
 ## Work cycle

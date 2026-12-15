@@ -1,5 +1,7 @@
 # Opus and Qwen · AS-628
 
+**Retired 15 December 2026.** Alex assigned the project directly to Opus. See [the lead brief](../CLAUDE.md). The queue procedure below is historical. Do not dispatch or restore it.
+
 ## Decide first
 
 Use skills/studio-delegate/SKILL.md. Check the ledger, Git branches, live processes, python3 tools/review_queue.py --brief and python3 tools/return_to_studio.py status. Inspect exceptions first. Verify the packet, model and response hashes against runs/AS-NNN/dispatch.json and attempt-1/receipt.json. Read the relevant response.txt including limitations. Record a brief PM decision and the consequence for the current build. Never accept a summary as proof. Park unrelated drafts without marking them reviewed.
