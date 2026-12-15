@@ -1,0 +1,1157 @@
+{
+  "328": {
+    "job": "AS-328",
+    "title": "Check model part routing.",
+    "packet": "8ccb518e3c304b4c57f59a6bc3a7ecfc67c9badcdb7479155ba24ea0cec812a7",
+    "response": "ea1f9cccf4b0275ff062fdbc1e0c9ecd71a024dfe18467ae4c1906861279aed9",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "route"
+    ],
+    "bindings": [],
+    "normalized": "6bfde39211cc915c8b17e91029bda2bdf4ae67e4bd99449129d344550d73b094",
+    "reviewed": "6bfde39211cc915c8b17e91029bda2bdf4ae67e4bd99449129d344550d73b094",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "329": {
+    "job": "AS-329",
+    "title": "Validate model folders.",
+    "packet": "987676b60f5eba58ae159382c0516e3bbde29df193cb320f3fc070e62304f6ef",
+    "response": "6fdb0bfe4421aa2cfa2254ab397cf8c1a212303c9534210e7fb3fb2673b75881",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "inventory"
+    ],
+    "bindings": [],
+    "normalized": "e455c2d98bb5ae8492920f628861d8725f79d46e24cd270847b5fc074a8ffccb",
+    "reviewed": "e455c2d98bb5ae8492920f628861d8725f79d46e24cd270847b5fc074a8ffccb",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "330": {
+    "job": "AS-330",
+    "title": "Check synthetic crop offsets.",
+    "packet": "59311f0c960848204ebd4b211746578ec7884c3fdfe828940ccb4d114a1da119",
+    "response": "1fa712e9dfc83de150e2809c243f7867da10da0ddc29bd1189056ac2ea74299b",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "crop_grid"
+    ],
+    "bindings": [],
+    "normalized": "f4a5ba6c219beb390cbce95d2e60e1ec66f1bd8a8ebe6c0be8cb2cd615e5dc71",
+    "reviewed": "f4a5ba6c219beb390cbce95d2e60e1ec66f1bd8a8ebe6c0be8cb2cd615e5dc71",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "331": {
+    "job": "AS-331",
+    "title": "Map sparse labels back to source.",
+    "packet": "679a1114d4fc33f9472b80e0c3cd5a26244d4aab14e8ced18edb1acdb1ca2007",
+    "response": "0f29b238a2c678975afe82a642377cfdee531bbccf59c45deb58e6e187c1e50b",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "uncrop"
+    ],
+    "bindings": [],
+    "normalized": "f6686b65e35352229bf6be425d681eca8b13eede3d5823e6a5f732fc27f52e43",
+    "reviewed": "f6686b65e35352229bf6be425d681eca8b13eede3d5823e6a5f732fc27f52e43",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "332": {
+    "job": "AS-332",
+    "title": "Check categorical resampling.",
+    "packet": "8f1d88ffeb904368dfab508743a0a50a693d9d1b53b85c6523235144abf87b99",
+    "response": "70353bc920ecf9cf9a76f20c398051e852981f0a30544b1fbb4b5ee9dda41203",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "nearest"
+    ],
+    "bindings": [],
+    "normalized": "8bd231d4f06ec1815485d8571da78c00ed13da9f4e2f809e97d9655a96b06a52",
+    "reviewed": "8bd231d4f06ec1815485d8571da78c00ed13da9f4e2f809e97d9655a96b06a52",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "333": {
+    "job": "AS-333",
+    "title": "Verify center-aligned resampling.",
+    "packet": "7e3aec99842c6dada9f17f7ae17a207dbd8ed2d22db53cd127617fbc035bcf0d",
+    "response": "45a3e8cc6d4eb041403274bc8cbde55aa315064bab409e971850e80df6544ae9",
+    "tests": 9,
+    "functions": [
+      "scaled_grid"
+    ],
+    "bindings": [],
+    "normalized": "736c7c0824cbbf5c89da0872f14043076af583d8f309801de4dbe0e844060455",
+    "reviewed": "736c7c0824cbbf5c89da0872f14043076af583d8f309801de4dbe0e844060455",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "334": {
+    "job": "AS-334",
+    "title": "Check synthetic inference outputs.",
+    "packet": "d29fa78721eacface1a48cd162b7a71fba68f02c1fe7b8bbacbc6f09f74df105",
+    "response": "b73db08cb8b8c383040941f1c9dcf1562eb800c6afaf169c16fada128cf3f827",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "classify"
+    ],
+    "bindings": [],
+    "normalized": "e46b8a58a502b0c917e703e3c4238533d11b9ad6cf43c765b8491dafad0db28c",
+    "reviewed": "e46b8a58a502b0c917e703e3c4238533d11b9ad6cf43c765b8491dafad0db28c",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "335": {
+    "job": "AS-335",
+    "title": "Reconcile emitted label volumes.",
+    "packet": "01bc854e71df6e56ed9f6cdac973112e4e054dbdee340d0e5efb9639fee69e48",
+    "response": "e0014dc03f87b9f1c165c79b661c002485d3401948d779e81bf9a3bfe250d5f7",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "count_labels"
+    ],
+    "bindings": [],
+    "normalized": "85051de69c8c7aff6670c4a1ce43211ac9fbfae5f8d59d2c7746ed7d28caed16",
+    "reviewed": "85051de69c8c7aff6670c4a1ce43211ac9fbfae5f8d59d2c7746ed7d28caed16",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "336": {
+    "job": "AS-336",
+    "title": "Check evidence of network isolation.",
+    "packet": "9b136943c1ea458a04f980894a16602b4eb8f4f05a2c0e77e7d7c7d232b625b5",
+    "response": "27d6f62e188aee216085baea098fd674d959726833cd4f7f8712dc39b424dc8f",
+    "unwrapped": true,
+    "tests": 18,
+    "functions": [
+      "isolation"
+    ],
+    "bindings": [],
+    "normalized": "ed6fe0b875cd0c73edf2ad4dbc43188fdd9487d9299ed8e09387ce212553cc55",
+    "reviewed": "ed6fe0b875cd0c73edf2ad4dbc43188fdd9487d9299ed8e09387ce212553cc55",
+    "checks": 18,
+    "decision": "synthetic reference"
+  },
+  "337": {
+    "job": "AS-337",
+    "title": "Check run resource samples.",
+    "packet": "9372f37d8c3861bfe337982ebfc38acfd63ccbdec2bfe2a4d0165425262a1045",
+    "response": "f9b6fc634823917764a81e60eb23132c9f63353706d226a7f404b83acbd97ae5",
+    "unwrapped": true,
+    "tests": 6,
+    "functions": [
+      "peaks"
+    ],
+    "bindings": [],
+    "normalized": "9c177de1c9ef8691acb2a82580b4cb5391c444124b6dddc9263b62727fe2a747",
+    "reviewed": "9c177de1c9ef8691acb2a82580b4cb5391c444124b6dddc9263b62727fe2a747",
+    "checks": 6,
+    "decision": "synthetic reference"
+  },
+  "338": {
+    "job": "AS-338",
+    "title": "Compare inference repeat manifests.",
+    "packet": "9bda08141e6e594f59ca8df7bf21dd015d4c0df5323f103dfce1f3a504205455",
+    "response": "584eabc3c05591661d1763a194af395d921d455cd91740f01fd88e12b2528f84",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "same_run"
+    ],
+    "bindings": [],
+    "normalized": "f585cd1ba3e9a9076ac5a5e469aab4120186cf54368e845834760529865cecc2",
+    "reviewed": "f585cd1ba3e9a9076ac5a5e469aab4120186cf54368e845834760529865cecc2",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "339": {
+    "job": "AS-339",
+    "title": "Check simulated inference timeouts.",
+    "packet": "57a410cca6eb7e4f85cf66606db87bac19ae4fce47230a1450e9a7e895ee7603",
+    "response": "1303325f656d509360afaf0b31ac71cb611fbb49ef74ed192caedccf0095e912",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "terminal"
+    ],
+    "bindings": [],
+    "normalized": "7207644197bc17851a079fcc52a0e8f37b4608643399696a48e880254093f27d",
+    "reviewed": "7207644197bc17851a079fcc52a0e8f37b4608643399696a48e880254093f27d",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "340": {
+    "job": "AS-340",
+    "title": "Tests \u00b7 Check model part routing.",
+    "packet": "5f358f3f18e38cc1ba12428fbc1be3b5232073dab6f68f111ca4e3c2b8611731",
+    "response": "134ffc5614c4f70dd13c2710d8fdcbd2484eee6e707395803d13df6487b1ea36",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "oracle_route"
+    ],
+    "bindings": [],
+    "normalized": "e4979c1907b952b56bc93ce9166ae38a8f9180d01c756e3d0496db2d1186214c",
+    "reviewed": "e4979c1907b952b56bc93ce9166ae38a8f9180d01c756e3d0496db2d1186214c",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "341": {
+    "job": "AS-341",
+    "title": "Tests \u00b7 Validate model folders.",
+    "packet": "fbf0230b012816eea96237d0ea1e90b626aa96cd96360485c1badd7c1890e888",
+    "response": "ad5704f17f3eae3ed8c7da26e3e3dab28735792d2eb64a8577b63433c873fba9",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "h",
+      "build",
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "94466e050b61599227f47e7f7a7c4453d084e0de78f443e78f380af9e4f1c6c9",
+    "reviewed": "94466e050b61599227f47e7f7a7c4453d084e0de78f443e78f380af9e4f1c6c9",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "342": {
+    "job": "AS-342",
+    "title": "Tests \u00b7 Check synthetic crop offsets.",
+    "packet": "961c8bd74e46b7ddc4026b51a729edeaef8c212831adc2973a5707dd6a204cac",
+    "response": "38e02dac448bb4fbc64c08c293d02179928dba26d6fd2137795b1307e0771aa6",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [],
+    "bindings": [],
+    "normalized": "891688cd8ce2cd17cda35b661992bc299f453ee192cb55d3e6f33463f1e8c563",
+    "reviewed": "891688cd8ce2cd17cda35b661992bc299f453ee192cb55d3e6f33463f1e8c563",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "343": {
+    "job": "AS-343",
+    "title": "Tests \u00b7 Map sparse labels back to source.",
+    "packet": "ee5d101a61a1d77a2ed1afb37f5beaca3fcfde276073bfb313243f5e893e08ee",
+    "response": "35d6250dc2deee7ac83b126220049e57fcf7f3e154004805a42878a14c92b310",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "oracle",
+      "touches",
+      "corners",
+      "base"
+    ],
+    "bindings": [],
+    "normalized": "eb1b2904305a2f988114691cdc9a52f1b26854e4b18188a5d97b1a3c65819c4b",
+    "reviewed": "eb1b2904305a2f988114691cdc9a52f1b26854e4b18188a5d97b1a3c65819c4b",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "344": {
+    "job": "AS-344",
+    "title": "Tests \u00b7 Check categorical resampling.",
+    "packet": "fae81caf4aac1aa8fc154ee8cc2b2f57cc59316854e38c10bb1c75228678d867",
+    "response": "e47740994ce27dd3f8c5b5920bb90b1359eda250471391329d73f4e8272d6b8b",
+    "unwrapped": true,
+    "tests": 16,
+    "functions": [
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "5be603cf3d5375d31240ca79d28143b994721125e649930c7330337067bc65c7",
+    "reviewed": "5be603cf3d5375d31240ca79d28143b994721125e649930c7330337067bc65c7",
+    "checks": 16,
+    "decision": "synthetic reference"
+  },
+  "345": {
+    "job": "AS-345",
+    "title": "Tests \u00b7 Verify center-aligned resampling.",
+    "packet": "8f795cf36baab68b0c2d453305395c7e8d4a063680f9b226ed63960d00a96fba",
+    "response": "7772ca88e1a2bb3aa27bfc47ba123c26889dfe0a70ebc6ddadec1efaa66deac9",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "oracle",
+      "faces",
+      "call",
+      "is_num"
+    ],
+    "bindings": [],
+    "normalized": "6c09b20b6c5317f498c96ff345627815638372648ba5e51ca6a62ca2bbb1fae0",
+    "reviewed": "6c09b20b6c5317f498c96ff345627815638372648ba5e51ca6a62ca2bbb1fae0",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "346": {
+    "job": "AS-346",
+    "title": "Tests \u00b7 Check synthetic inference outputs.",
+    "packet": "92b98bc2aa8e4d003c5c547a87278a0e15d7c6ab8fd92e80aa88cfa79c9d2705",
+    "response": "2996c289d3828e47626977e5709d1d7052d9bc686243bc06cf9df305726c3980",
+    "unwrapped": true,
+    "tests": 18,
+    "functions": [
+      "oracle",
+      "base"
+    ],
+    "bindings": [],
+    "normalized": "01ab2e11fdf7ed4da85bbbfb9a2caf476ad921fd14324e363c6d27a12a6aa972",
+    "reviewed": "01ab2e11fdf7ed4da85bbbfb9a2caf476ad921fd14324e363c6d27a12a6aa972",
+    "checks": 18,
+    "decision": "synthetic reference"
+  },
+  "347": {
+    "job": "AS-347",
+    "title": "Tests \u00b7 Reconcile emitted label volumes.",
+    "packet": "211dd991be385f403de63e9019441fbd0ef25d841d5d20ca773f57d3ea6af7a5",
+    "response": "a04c9c7a5e0238c6cda2b550345a7e61ff966813d630ed31738390a6b8808a72",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "b3fa2b5dd8c4e1b96c02c65b59c05b92baed767eaac42e8fa1b2844908df43b4",
+    "reviewed": "b3fa2b5dd8c4e1b96c02c65b59c05b92baed767eaac42e8fa1b2844908df43b4",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "348": {
+    "job": "AS-348",
+    "title": "Tests \u00b7 Check evidence of network isolation.",
+    "packet": "5b2301c3fc4288be8c2301c8c6a54963a3814d6634c840a91dae24a8b4083382",
+    "response": "575ae39cc054c4245be764e0affb94449e59c668f95835f5e2c6ceed32163545",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "oracle",
+      "event",
+      "valid",
+      "with_field",
+      "invalid_cases"
+    ],
+    "bindings": [],
+    "normalized": "5904aab15549fd38cfdaf8b97ec10e63e8e75605b37670ba5d2f6a99d27b377d",
+    "reviewed": "5904aab15549fd38cfdaf8b97ec10e63e8e75605b37670ba5d2f6a99d27b377d",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "349": {
+    "job": "AS-349",
+    "title": "Tests \u00b7 Check run resource samples.",
+    "packet": "e8ca790b8e3c1be1ef4d9ea7ae27cb87412d6b606fd2f851dcf3aacdf315e7be",
+    "response": "dceebb1c61903618b3e194bd58a146f164dbdfa881bae43f0c6297ccf70a6664",
+    "unwrapped": true,
+    "tests": 15,
+    "functions": [
+      "oracle",
+      "base"
+    ],
+    "bindings": [],
+    "normalized": "2abc6df2f674faf43dc5a670e76ecbf9c2135a98f523a015228b533adf949216",
+    "reviewed": "2abc6df2f674faf43dc5a670e76ecbf9c2135a98f523a015228b533adf949216",
+    "checks": 15,
+    "decision": "synthetic reference"
+  },
+  "350": {
+    "job": "AS-350",
+    "title": "Tests \u00b7 Compare inference repeat manifests.",
+    "packet": "4d5f7d8914cb21c92251953f78eccf7f97fa40b2cb55290ca89738b7e023c096",
+    "response": "83955ca5ffb39287a507ea213636016d8c59d43b65fd7ee2984f0cf4a5a53ec4",
+    "unwrapped": true,
+    "tests": 19,
+    "functions": [],
+    "bindings": [],
+    "normalized": "dc168bb62dcb2e0d25cbd9038b2990e060be35f41e7f3225d0f9a840f7dacab8",
+    "reviewed": "dc168bb62dcb2e0d25cbd9038b2990e060be35f41e7f3225d0f9a840f7dacab8",
+    "checks": 19,
+    "decision": "synthetic reference"
+  },
+  "351": {
+    "job": "AS-351",
+    "title": "Tests \u00b7 Check simulated inference timeouts.",
+    "packet": "50f541af627f2fd57b80011010804be5c9bda6fb8ac16adfac3770c8a3c5b0cf",
+    "response": "72e0207939ad6c767cd438a6706882050c0eadac04389d8d977b50c65a09624c",
+    "unwrapped": true,
+    "tests": 21,
+    "functions": [
+      "oracle",
+      "ev",
+      "hist",
+      "gen_valid"
+    ],
+    "bindings": [],
+    "normalized": "4179ffaf02712be44e5e9f17701851a67566a0d28a78d17b183bad8fe54e2abf",
+    "reviewed": "4179ffaf02712be44e5e9f17701851a67566a0d28a78d17b183bad8fe54e2abf",
+    "checks": 21,
+    "decision": "synthetic reference"
+  },
+  "352": {
+    "job": "AS-352",
+    "title": "Integration \u00b7 Active parts and checkpoint set.",
+    "packet": "f91117aa94f6f93805c41de24b2fef227ee45e20611e3a083ffa80c3589eb340",
+    "response": "e72de0f69d789b122baa805cdca0442ee2590db04142235298ab1a69bd809267",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [],
+    "bindings": [],
+    "normalized": "c204847e7869b748e13a175870bac8db64f99e881e05bb48cc1e370a71e0ab58",
+    "reviewed": "c204847e7869b748e13a175870bac8db64f99e881e05bb48cc1e370a71e0ab58",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "353": {
+    "job": "AS-353",
+    "title": "Integration \u00b7 Reconstruction after cropping.",
+    "packet": "7f69f0a521027e7f10788712193004af298919762aac83cfe1c822ed85d65610",
+    "response": "681ab364c711f8a828bac6fbaa7742f4342d6fac6014fc1a5b815404b665d147",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [],
+    "bindings": [],
+    "normalized": "ad52ad054e648c44dde874589a58780a45fb90e16b116daed421bf72cd5cd46a",
+    "reviewed": "ad52ad054e648c44dde874589a58780a45fb90e16b116daed421bf72cd5cd46a",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "354": {
+    "job": "AS-354",
+    "title": "Integration \u00b7 Resampled voxel centers.",
+    "packet": "82e0a54b9dcd3f30c8e8e77769f72df04b1ebe5c23fada9fc6e5f331fed54326",
+    "response": "5b27b88a760717ca169f0d7b9e1b64ebd884d2a194037553bed2eb9ff0ccc446",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "exact_grid",
+      "spec_index",
+      "replaced",
+      "nan_value"
+    ],
+    "bindings": [],
+    "normalized": "16087a38f7e029af0dbfcb1de1591a1167658465804ab058ffd26579e8358a8a",
+    "reviewed": "fb944924e3d1841bc7aa713db7f4ad8d66623c50c83e9282dfd8c93a37d710fe",
+    "checks": 8,
+    "decision": "corrected reference"
+  },
+  "355": {
+    "job": "AS-355",
+    "title": "Integration \u00b7 Crop then change spacing.",
+    "packet": "fca5a5b27e703e8848870f352db513ea6d6de19c4094c8ba3c682d45d94c044c",
+    "response": "4be66828d700155f6e6e640b72eb72d64a20b3b39c72401b92e23d9926037af6",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "6ba3766e1c217a9da37e1b8e89e182489acf2f14ae0c2bd5d8c7b894e9317437",
+    "reviewed": "6ba3766e1c217a9da37e1b8e89e182489acf2f14ae0c2bd5d8c7b894e9317437",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "356": {
+    "job": "AS-356",
+    "title": "Integration \u00b7 Nearest voxel within crop.",
+    "packet": "740b2006d9f104b64f26ccc4accb4757252359121c3b107ff6f9ea56a1e0fe9d",
+    "response": "754191a2ed29c56a4a38503714564184ed4492ae27eb17a611734aa26a23386b",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [],
+    "bindings": [],
+    "normalized": "f35ce5c999453becec1df6b21c536e8902fdf07b81e00a4950b07555dc8a9df5",
+    "reviewed": "f35ce5c999453becec1df6b21c536e8902fdf07b81e00a4950b07555dc8a9df5",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "357": {
+    "job": "AS-357",
+    "title": "Integration \u00b7 Empty inference handling.",
+    "packet": "1183558a10493c325527daccf5265c85af8239dce46a4be7f2b7682e9531f471",
+    "response": "b41dd1bdfb5988dd28d586b64081635b5afd0c6d1c953c6548244871f7329497",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "3b0237ae37365553d5b0d3685c1e21940897af70f2514653bf54374010581964",
+    "reviewed": "3b0237ae37365553d5b0d3685c1e21940897af70f2514653bf54374010581964",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "358": {
+    "job": "AS-358",
+    "title": "Integration \u00b7 Successful exit with a privacy fault.",
+    "packet": "d8c61a8898840e5ac66dc9dfb24c61bb80ce0a1424ac102083d9ccfc2df85d56",
+    "response": "c3143fa08b6c32cb88cff3da9df1d6ed92fe426f41f2172ed30a6da78e9f48ec",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [],
+    "bindings": [],
+    "normalized": "13d0abfb53887eb2cd7437a13b8fc416dd10d4dcb48f5470340c4d00ab3ca1c9",
+    "reviewed": "13d0abfb53887eb2cd7437a13b8fc416dd10d4dcb48f5470340c4d00ab3ca1c9",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "359": {
+    "job": "AS-359",
+    "title": "Integration \u00b7 Reconcile runtime clocks.",
+    "packet": "b11b8c95ea18931b281fd7ce0e4db88d71b95b97eb506bbf1a27be29960197d1",
+    "response": "200927a7a14be58194861bb13bd40562dde75a8bccc43aed244d28799a09e88a",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [],
+    "bindings": [],
+    "normalized": "9c37422efffdd2b3fab850f52759dd8b8acb17d4d2416b22eba6e4531b2f25e0",
+    "reviewed": "9c37422efffdd2b3fab850f52759dd8b8acb17d4d2416b22eba6e4531b2f25e0",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "360": {
+    "job": "AS-360",
+    "title": "Integration \u00b7 Repeat execution evidence.",
+    "packet": "c59a51e734e042dd1f4784f2c4b945377bfd69b4d5e43bc9cbf209d5fc6d9977",
+    "response": "eb6ed328bbb49811a0ec655827489deee29a183eb830b91373e742acd93a629a",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [],
+    "bindings": [],
+    "normalized": "d58368fabe0c633f711cf87813dd77f1887dbaa2cd8ed1430a3688a2015d0550",
+    "reviewed": "d58368fabe0c633f711cf87813dd77f1887dbaa2cd8ed1430a3688a2015d0550",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "361": {
+    "job": "AS-361",
+    "title": "Integration \u00b7 Telemetry and resource reporting.",
+    "packet": "b176e7349305223b60112576f2eaace417b3844631129733c7ff38f8c8a2dd71",
+    "response": "02442112c341630eec6ce35c6651c9b731e11b751c2d5dd4a5d2d8744cda95da",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "f02ddee3b4ed2f417f6e380b214629c30f9b0f346176b1dd2aa7dc5a9b4540ea",
+    "reviewed": "f02ddee3b4ed2f417f6e380b214629c30f9b0f346176b1dd2aa7dc5a9b4540ea",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "362": {
+    "job": "AS-362",
+    "title": "Integration \u00b7 Reject identical empty repeats.",
+    "packet": "ea1b0f7112019cafdc03e57007300eb5a5099696b6d85ff42a53ba7baabb92d5",
+    "response": "319d0bb7b83e824a29f168c39cb251887b83fb8c2c36480416932d22f962537e",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [],
+    "bindings": [],
+    "normalized": "6b0f6a3c822500327b184055b73b0d85fc6c547dd5c0a6788626cc13d49b99e3",
+    "reviewed": "6b0f6a3c822500327b184055b73b0d85fc6c547dd5c0a6788626cc13d49b99e3",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "363": {
+    "job": "AS-363",
+    "title": "Integration \u00b7 Label routing to output census.",
+    "packet": "f88ccee27dad438c578c5845adb7090a14509a5885800cddcc51707fd8b857d9",
+    "response": "d650ab5d3fbd5f7a7612b6ff8a75a400150a2f0faf20298439492358a76f58ea",
+    "unwrapped": true,
+    "tests": 14,
+    "functions": [],
+    "bindings": [],
+    "normalized": "8ee1edf998452dd07058b1d017afbd89fca48339732875048e340e3e92946b68",
+    "reviewed": "8ee1edf998452dd07058b1d017afbd89fca48339732875048e340e3e92946b68",
+    "checks": 14,
+    "decision": "synthetic reference"
+  },
+  "367": {
+    "job": "AS-367",
+    "title": "Index mask slices.",
+    "packet": "3214476c015fbcb4606e7bc2b3b59f508e859b038e1320e3838538f5beb313bd",
+    "response": "a9d4350f30d429e16d1feee83439955d7bdcfbffdcfb62d6cdfa2b50a207bec2",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "index"
+    ],
+    "bindings": [],
+    "normalized": "30fcf9aa2364daf5fac0849796516d53b4b10c8d921890b1090a2919bcd1d7a7",
+    "reviewed": "30fcf9aa2364daf5fac0849796516d53b4b10c8d921890b1090a2919bcd1d7a7",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "368": {
+    "job": "AS-368",
+    "title": "Choose a visible focus.",
+    "packet": "decc3bb52fa123b04794ef032a6ab5e7ae5263a107e2ca0bb5db96bb44a21207",
+    "response": "aeca3363dbe58bb7e2c5148af0b6c88ce96beb6ac9b8822915f7172ba5b428a2",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "focus"
+    ],
+    "bindings": [],
+    "normalized": "f82ed28249264427ceb71658bbe12e4ac98bb83c0f0960bccc1f33627408fcc7",
+    "reviewed": "f82ed28249264427ceb71658bbe12e4ac98bb83c0f0960bccc1f33627408fcc7",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "369": {
+    "job": "AS-369",
+    "title": "Map overlay pixels.",
+    "packet": "b964997f4f8c8acdef4876b18ffd6a9bd6ff78965dc919e53300e5aabad20a1d",
+    "response": "9989e1ad6a5ea58c613acd74ca98151a3d5c4f5582d9137c3964e6ae20d7f5eb",
+    "unwrapped": true,
+    "tests": 6,
+    "functions": [
+      "pixels"
+    ],
+    "bindings": [],
+    "normalized": "825110214dcc00633c8c3ea400d575d5c593bf93f97898ecd4d76ffe8a84bf0e",
+    "reviewed": "825110214dcc00633c8c3ea400d575d5c593bf93f97898ecd4d76ffe8a84bf0e",
+    "checks": 6,
+    "decision": "synthetic reference"
+  },
+  "370": {
+    "job": "AS-370",
+    "title": "Invert a screen selection.",
+    "packet": "e87bd99f60e065b7b79d3fba6cde72c6e97a607edd8b37eafcd9f85b44a45c84",
+    "response": "5f418124766bad59174c1eb95322d4ee464703a693aeda38930f57c77dc15105",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "pick"
+    ],
+    "bindings": [],
+    "normalized": "b8fb27c00d3cd627daa252d8ec8830df47d13d849dc5a9870c7ef5d1c6f47f4b",
+    "reviewed": "b8fb27c00d3cd627daa252d8ec8830df47d13d849dc5a9870c7ef5d1c6f47f4b",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "371": {
+    "job": "AS-371",
+    "title": "Jump between occupied planes.",
+    "packet": "64f3679c415dbccfc40bd557e7c308d5c7e529295e72e7eef8cbc4636657cd16",
+    "response": "5684aa9111fd09cd4d1541459158fe904d69acb1771c34908839edcbfeb85c86",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "jump"
+    ],
+    "bindings": [],
+    "normalized": "c0640f8624e3acb056eee77859310f8f2516553a2bff37a93f10ab024fd856e2",
+    "reviewed": "c0640f8624e3acb056eee77859310f8f2516553a2bff37a93f10ab024fd856e2",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "372": {
+    "job": "AS-372",
+    "title": "Mark a thin outline.",
+    "packet": "f068a45209e7ec020b6b72cdc1c695ed78f8507a8671eb7c0579d7fcbee75471",
+    "response": "f332074339398447b34feb9d6ad954ae6099848fb0a929f10bda4a5839c5f31b",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "outline"
+    ],
+    "bindings": [],
+    "normalized": "597ff29ef20d547ad89151ec135f9a3bbf5cccb7196ce17d0d1a5f4dc56463fb",
+    "reviewed": "597ff29ef20d547ad89151ec135f9a3bbf5cccb7196ce17d0d1a5f4dc56463fb",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "373": {
+    "job": "AS-373",
+    "title": "Check mask edge contact.",
+    "packet": "c2b41d753c8ee0ac43510d460413a856981837663e6fe38556046a45f1dea1ad",
+    "response": "055ff1612c461a548f5e6e3815d1e88ce2f98125dfd001a25c71b24591e63fe7",
+    "unwrapped": true,
+    "tests": 20,
+    "functions": [
+      "edges"
+    ],
+    "bindings": [],
+    "normalized": "ab9d3a546165f427efeeccedf46635a3d50344c40323b39d83f3502d6b34f063",
+    "reviewed": "ab9d3a546165f427efeeccedf46635a3d50344c40323b39d83f3502d6b34f063",
+    "checks": 20,
+    "decision": "synthetic reference"
+  },
+  "374": {
+    "job": "AS-374",
+    "title": "Check review provenance.",
+    "packet": "57bde565edfd2ed4e14e7fdf219c06224ed24c04edb62b00194b8202bf996e2c",
+    "response": "bae1d7d55045766882375779ba7a40decec7c87792183f06caa0f6afbdd75551",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "bind"
+    ],
+    "bindings": [],
+    "normalized": "f556a3e54552b0c3440107261c58540260adeff7c7b8c769049045c936c13f71",
+    "reviewed": "f556a3e54552b0c3440107261c58540260adeff7c7b8c769049045c936c13f71",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "375": {
+    "job": "AS-375",
+    "title": "Keep human observations separate.",
+    "packet": "c8d70d3f4497b6bf8ca1417105e94d009beca957d8fd1fb74804c81bd10011e3",
+    "response": "5819e6203ad2d633cb66563f5758faa6fd2ea9bf0c520e3967ba099e31e4202c",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "status"
+    ],
+    "bindings": [],
+    "normalized": "f075ac8a2488fa133f72a9c8ce00c415eaf7c4a3f6346ef9ea2010e046a91ca0",
+    "reviewed": "f075ac8a2488fa133f72a9c8ce00c415eaf7c4a3f6346ef9ea2010e046a91ca0",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "376": {
+    "job": "AS-376",
+    "title": "Verify raw overlay bytes.",
+    "packet": "1146b62436e000860f4398637d3c75d0610475cdb5f97ac337ebfa92285c734a",
+    "response": "2e510be5639536e7a9ee987ffdd0e9624637a6d300b6c1d6e523452413cf81e9",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "decode"
+    ],
+    "bindings": [],
+    "normalized": "c422764e37bbe476aa8ef99b6ed3a15e1df47d401cd9c3ba60848b2d62282600",
+    "reviewed": "c422764e37bbe476aa8ef99b6ed3a15e1df47d401cd9c3ba60848b2d62282600",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "377": {
+    "job": "AS-377",
+    "title": "Verify source to model indexing.",
+    "packet": "a9e2ef772c504b1ad3f1cfe3dbb4c3935441a2404cd1aef9207fe3605ed21c55",
+    "response": "d21abd068d1b646062b1ecb1d994c8616ba157343170ef0633d35f6e0eaed247",
+    "unwrapped": true,
+    "tests": 5,
+    "functions": [
+      "transpose"
+    ],
+    "bindings": [],
+    "normalized": "5fb2d8fcd9338d7cf5f3f0cdd3702d1e21e8d7902553ab606f94f2aa4bd7b124",
+    "reviewed": "5fb2d8fcd9338d7cf5f3f0cdd3702d1e21e8d7902553ab606f94f2aa4bd7b124",
+    "checks": 5,
+    "decision": "synthetic reference"
+  },
+  "378": {
+    "job": "AS-378",
+    "title": "Bind independent review entries.",
+    "packet": "5bab93b3251902a34ae4ffd9f030da10d929d0f838d26c5911d4f7c9ed975cdf",
+    "response": "2f385b812d33959702c03d3ce003aca899fe67d0e2ae81a2281503306c731ff7",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "merge"
+    ],
+    "bindings": [],
+    "normalized": "a88e587776e72d9688b1642347ff49bcce6cb6b10a67c57ef783d4926ae07c40",
+    "reviewed": "a88e587776e72d9688b1642347ff49bcce6cb6b10a67c57ef783d4926ae07c40",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "379": {
+    "job": "AS-379",
+    "title": "Tests \u00b7 Index mask slices.",
+    "packet": "465e30c97bdb0829e68d2aabc80c55ba225f6cbb40dbad5770fe6304ff8d5cdf",
+    "response": "13b84c04cc3a65f46883b369df37027dc4f218579c2d6310f6f5d70e8a1bfcf8",
+    "unwrapped": true,
+    "tests": 16,
+    "functions": [
+      "oracle",
+      "rand_mask",
+      "size",
+      "base_mask"
+    ],
+    "bindings": [],
+    "normalized": "ada12f85f08a1a71ab730d276f39c9e30439b438766fe29e32f0c050ef6c422a",
+    "reviewed": "ada12f85f08a1a71ab730d276f39c9e30439b438766fe29e32f0c050ef6c422a",
+    "checks": 16,
+    "decision": "synthetic reference"
+  },
+  "380": {
+    "job": "AS-380",
+    "title": "Tests \u00b7 Choose a visible focus.",
+    "packet": "0362ac3a8c029fa0d5a881f7c4f18e3bbf5b0dd5f479ad6561420eb5f98e7498",
+    "response": "e1c483cfb41c729096b2865119fd45d38ca668a63f5797fc26f9d43a28f26ca3",
+    "unwrapped": true,
+    "tests": 19,
+    "functions": [
+      "oracle",
+      "flat",
+      "blank"
+    ],
+    "bindings": [],
+    "normalized": "0e4ac970c4c39b161a11b90b2a9aa9d17b31d5b91c40967901bef9f89284e16b",
+    "reviewed": "0e4ac970c4c39b161a11b90b2a9aa9d17b31d5b91c40967901bef9f89284e16b",
+    "checks": 19,
+    "decision": "synthetic reference"
+  },
+  "381": {
+    "job": "AS-381",
+    "title": "Tests \u00b7 Map overlay pixels.",
+    "packet": "5c1a8a55f81c60109c1ca1cfc069b85581ccaa0d54b5154a868e106b3b9b48d2",
+    "response": "56b9e8d1251368d4b19c75787b2f4e892dba28dc75e57101ee61d35ccced9067",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "oracle",
+      "pattern",
+      "landmark_mask",
+      "base_args"
+    ],
+    "bindings": [],
+    "normalized": "658a6eec028c8bc347f1b5eacd06f60a6096449fd02542b9e5faed291f6ea886",
+    "reviewed": "658a6eec028c8bc347f1b5eacd06f60a6096449fd02542b9e5faed291f6ea886",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "382": {
+    "job": "AS-382",
+    "title": "Tests \u00b7 Invert a screen selection.",
+    "packet": "b1b72b7cad587fc441cf492223681819efa37ef025bb8604e52178cb7302d4b3",
+    "response": "8e1b4e8ee964aab6c1c86ddbfbfcd87721d8a4c09720493b5bc2874bf9db6554",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "oracle_frame",
+      "oracle_pick",
+      "oracle_display",
+      "call"
+    ],
+    "bindings": [],
+    "normalized": "b2d4a10b26dc6b4ec9785bccc752a635031245212446bfecbebcba28679aefe9",
+    "reviewed": "b2d4a10b26dc6b4ec9785bccc752a635031245212446bfecbebcba28679aefe9",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "383": {
+    "job": "AS-383",
+    "title": "Tests \u00b7 Jump between occupied planes.",
+    "packet": "95cc4ad8c75044d29af656ac078c1ce2e9b3a0116189d04ca45110168ef1ee55",
+    "response": "0aa4143ac5f5234589bb43c766f26d8e902fa4db72d2b41f914d306819b5d20e",
+    "unwrapped": true,
+    "tests": 16,
+    "functions": [
+      "oracle_jump"
+    ],
+    "bindings": [],
+    "normalized": "33a31cdfe9e554265883d1d37d6392a79e7f7e205ad212f9c5888e6c80a4dee5",
+    "reviewed": "33a31cdfe9e554265883d1d37d6392a79e7f7e205ad212f9c5888e6c80a4dee5",
+    "checks": 16,
+    "decision": "synthetic reference"
+  },
+  "384": {
+    "job": "AS-384",
+    "title": "Tests \u00b7 Mark a thin outline.",
+    "packet": "bbaefd1c10253f37b0519e920af9226d62103c20f35dca1dcf54b1e1eca2803b",
+    "response": "4a7a9400eb9a2a236a27fdeebe1bce99ecaf4e96a252dcd8055ad2ddcac7c317",
+    "unwrapped": true,
+    "tests": 20,
+    "functions": [
+      "oracle_outline",
+      "rand_frame",
+      "parse"
+    ],
+    "bindings": [],
+    "normalized": "0069bd156cc832ba8aa8bb07aae9c0ce06e3581c3fc131aeedd591b38a6f8531",
+    "reviewed": "0069bd156cc832ba8aa8bb07aae9c0ce06e3581c3fc131aeedd591b38a6f8531",
+    "checks": 20,
+    "decision": "synthetic reference"
+  },
+  "385": {
+    "job": "AS-385",
+    "title": "Tests \u00b7 Check mask edge contact.",
+    "packet": "0c0540e792ee2f69af438e08c0fc116366719266b9bd86e618b1fabb40eb021d",
+    "response": "2d12ac439b32178bcfd3c72ac01e5afe4b805b5e37d913baca52340a469e0a68",
+    "unwrapped": true,
+    "tests": 18,
+    "functions": [
+      "oracle",
+      "one_hot",
+      "base_mask"
+    ],
+    "bindings": [],
+    "normalized": "671faaa404fae84ef74a9ed8bb476503ffaf6c09bdddc62c33bfc0a372fc21ee",
+    "reviewed": "671faaa404fae84ef74a9ed8bb476503ffaf6c09bdddc62c33bfc0a372fc21ee",
+    "checks": 18,
+    "decision": "synthetic reference"
+  },
+  "386": {
+    "job": "AS-386",
+    "title": "Tests \u00b7 Check review provenance.",
+    "packet": "9876c50bcb8e6af987b7dbc83b426ed35df86a57828e48f28d7511e5a5fc6155",
+    "response": "1c4a666f15ebcb22bc1680f1e88dafd0bee6a296556cc1980b4dbdb285ee6b51",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "oracle_bind",
+      "make_hash",
+      "make_record",
+      "flip_char"
+    ],
+    "bindings": [],
+    "normalized": "f872006f18e7ee60d61b59f0710170c23d59607a2d4dc92b828a22da23a75f9e",
+    "reviewed": "f872006f18e7ee60d61b59f0710170c23d59607a2d4dc92b828a22da23a75f9e",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "387": {
+    "job": "AS-387",
+    "title": "Tests \u00b7 Keep human observations separate.",
+    "packet": "69d7c80ef2ee1069e22bf59813bcdbf7a1a2a2e54886ef70a88e82e45324ea42",
+    "response": "eebf18479d02dad5e96e95a286a6615568452fd28a62b3f960850e5c6bf04047",
+    "unwrapped": true,
+    "tests": 19,
+    "functions": [
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "eedbf46cdcb5ed552071b2c160bfed307c7e153140faf9c98f381b88355dc864",
+    "reviewed": "eedbf46cdcb5ed552071b2c160bfed307c7e153140faf9c98f381b88355dc864",
+    "checks": 19,
+    "decision": "synthetic reference"
+  },
+  "388": {
+    "job": "AS-388",
+    "title": "Tests \u00b7 Verify raw overlay bytes.",
+    "packet": "56e24d9833ca3c68847a278e56f47634c922536509eb89b11608098f1587428a",
+    "response": "8aa1f728a035bc795f915162b9c2563196f45de1974b405eccfe2d6e60a93ba4",
+    "unwrapped": true,
+    "tests": 17,
+    "functions": [
+      "oracle_decode"
+    ],
+    "bindings": [],
+    "normalized": "23d982722f569f3672b403ce3e83b54b8cfd687a44ddbc82db0d39f01dc781fc",
+    "reviewed": "23d982722f569f3672b403ce3e83b54b8cfd687a44ddbc82db0d39f01dc781fc",
+    "checks": 17,
+    "decision": "synthetic reference"
+  },
+  "389": {
+    "job": "AS-389",
+    "title": "Tests \u00b7 Verify source to model indexing.",
+    "packet": "7fa6d4a67229fb764b7696ce71e6e3e201ebe2d2ed5da69fa3f4d6402e4c768a",
+    "response": "331dedfc8d97b18511d050e5cc248677e55642f3c1e3ec6a0088f2c504304907",
+    "unwrapped": true,
+    "tests": 20,
+    "functions": [
+      "oracle_transpose",
+      "make_mask"
+    ],
+    "bindings": [],
+    "normalized": "90e66e607858fa7ca6b30adb9aa841779ad3ad2696a8fc5115842c9b6b944e93",
+    "reviewed": "90e66e607858fa7ca6b30adb9aa841779ad3ad2696a8fc5115842c9b6b944e93",
+    "checks": 20,
+    "decision": "synthetic reference"
+  },
+  "390": {
+    "job": "AS-390",
+    "title": "Tests \u00b7 Bind independent review entries.",
+    "packet": "d257ec7e613df594566aed8ca97209eb0ce1c5c6917d01f2a3e85eae5181b585",
+    "response": "e4d3b04900278b34b9b4c08a0136d1cf1a81776c7030463502bea16f7692feff",
+    "unwrapped": true,
+    "tests": 14,
+    "functions": [
+      "oracle",
+      "rec"
+    ],
+    "bindings": [],
+    "normalized": "e6e03233cab02ce2cce3dfa5eb1e1104fc6b6371613a10cb8c2695559bb9b944",
+    "reviewed": "e6e03233cab02ce2cce3dfa5eb1e1104fc6b6371613a10cb8c2695559bb9b944",
+    "checks": 14,
+    "decision": "synthetic reference"
+  },
+  "391": {
+    "job": "AS-391",
+    "title": "Integration \u00b7 Skip blank planes.",
+    "packet": "521855a39639be4db093ea0703948331922b28da3e031fae5a6efb2a674fad83",
+    "response": "aa9dd42bddd89df27722aba4f2ad89acbb79cdd92ddeaa82698e5e144836bd22",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [],
+    "bindings": [],
+    "normalized": "5f3fdde075d58ed9eb2dc1149ccf612c715a781fea7eda81dc3ce644a0b1888f",
+    "reviewed": "5f3fdde075d58ed9eb2dc1149ccf612c715a781fea7eda81dc3ce644a0b1888f",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "392": {
+    "job": "AS-392",
+    "title": "Integration \u00b7 Locate focus on every plane.",
+    "packet": "c589216996d0641948f85c97759bfabb448033e14184b0ce60bd8a3e09dd6ea5",
+    "response": "0805f0228fbbec11058d41e35ec2e3086b5a9895f8bfa23e1b96ba8764f9b314",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "build",
+      "locate"
+    ],
+    "bindings": [],
+    "normalized": "d3155b235bb7074ddcb6de5ee5e41368dd68514480251af92f39f73506fae4af",
+    "reviewed": "d3155b235bb7074ddcb6de5ee5e41368dd68514480251af92f39f73506fae4af",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "393": {
+    "job": "AS-393",
+    "title": "Integration \u00b7 Screen to voxel round trip.",
+    "packet": "18cbffb0db57314595fd28143dd74da6668c5017ce1d0ab79eea58e8b81aecca",
+    "response": "5b3b735fa2242888e56dd495d41550482bbedf4e8fcaa6a346f7049970cf1ec6",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [],
+    "bindings": [],
+    "normalized": "bf569e2f74db16981b1a4f0deb1958f093b4c8463da65edced4b4ee89baf25d4",
+    "reviewed": "bf569e2f74db16981b1a4f0deb1958f093b4c8463da65edced4b4ee89baf25d4",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "394": {
+    "job": "AS-394",
+    "title": "Integration \u00b7 Project a hollow outline.",
+    "packet": "ba6f049b6573c51792fdf870b95ad790e6cd230e0ba0f1c758053a897248d9a1",
+    "response": "06cde5170eb8bdf515a88d0f7429adfa5643aa3a2b7e7261c3bce033bb51619d",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [],
+    "bindings": [],
+    "normalized": "81c089b8c4ca926717c5e8ec1822d13f97fe46c669ccc14e5790cefb062d5bb4",
+    "reviewed": "5250fda1d324f1c55d8973af00ffb1ca6edd0f63d66fcd0bf184ba811b107a68",
+    "checks": 12,
+    "decision": "corrected reference"
+  },
+  "395": {
+    "job": "AS-395",
+    "title": "Integration \u00b7 Cross-check boundary counts.",
+    "packet": "2679a201b69f46175231d53aae599ed5e10e9090d8ecb0ed7a23b4b3b67e983b",
+    "response": "c89b3d1509ccf0fdb5279ab98a3152119bc32808c65f9f2e8fbf5375c8297a5b",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [],
+    "bindings": [],
+    "normalized": "ecb2370981651117bd1510eb264719abfea58fb267d65bd020a4476a469353ac",
+    "reviewed": "ecb2370981651117bd1510eb264719abfea58fb267d65bd020a4476a469353ac",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "396": {
+    "job": "AS-396",
+    "title": "Integration \u00b7 Guard stale observations.",
+    "packet": "49045df691426b0543a417819b842e5f6083f49819b601c318a3c3ad7074f7ed",
+    "response": "7aa77f5ff449f4e124b47d8afa8ea8030055a978a9b873c2ac4df87110929290",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "h",
+      "binding",
+      "record"
+    ],
+    "bindings": [],
+    "normalized": "f2c0f76c3f4337b58bbe74f0c03695b9e26340338123f82400fa54e929009ab8",
+    "reviewed": "f2c0f76c3f4337b58bbe74f0c03695b9e26340338123f82400fa54e929009ab8",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "397": {
+    "job": "AS-397",
+    "title": "Integration \u00b7 Separate unknowns from conflicts.",
+    "packet": "244b45e7ce8f69d493102b1705c750835c4fd8516dac2faf332960ae6986a6f7",
+    "response": "927f8e9368a6f7602d0ae815c1ff7ede07e977fa71fcded998813eb8318db44e",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "rec"
+    ],
+    "bindings": [],
+    "normalized": "8a61c87a7e6549b7f779f282c3979e315d793cf917cbfb20f04698d3793bcd86",
+    "reviewed": "8a61c87a7e6549b7f779f282c3979e315d793cf917cbfb20f04698d3793bcd86",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "398": {
+    "job": "AS-398",
+    "title": "Integration \u00b7 Reject corrupt focus inputs.",
+    "packet": "1854f7eced1c6463438b5e3f3ff5c43dbe96341ade26e4745df7aec0fc00c8a6",
+    "response": "7ba7417ab72ac01859937c362d876efbf60a57aed0ac998bb9bb473f6f67d92b",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "5174883f197655a8596d22ca80def282b0d3e12c59d0d8891a4eacd9b1b27db1",
+    "reviewed": "5174883f197655a8596d22ca80def282b0d3e12c59d0d8891a4eacd9b1b27db1",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "399": {
+    "job": "AS-399",
+    "title": "Integration \u00b7 Check edges after decoding.",
+    "packet": "37d88be57b027635f382a3134a8fce8d24e8f81d898106885c7df58218383d7c",
+    "response": "546caab7634fb6fd3a6994293aa9c25c9e9b1dbf4d1b0efd12877b0a470b5e18",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [],
+    "bindings": [],
+    "normalized": "92635866f96598460596a8ffaa95177de7728e0cdc18441317a643313e3156bd",
+    "reviewed": "92635866f96598460596a8ffaa95177de7728e0cdc18441317a643313e3156bd",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "400": {
+    "job": "AS-400",
+    "title": "Integration \u00b7 Reverse slice count axes.",
+    "packet": "0aea0abb0969e41376c3b6ce9222fd128289198e73bf25db416eb9704f71af34",
+    "response": "f9cb941f5b10cae954b25b58b7b8545de320955856a356987bf1629bf7c4f43f",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [],
+    "bindings": [],
+    "normalized": "a4e346c48e78bbce8ca19cda58da6d9b27b3af7adc12514f28868a2895a93756",
+    "reviewed": "a4e346c48e78bbce8ca19cda58da6d9b27b3af7adc12514f28868a2895a93756",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "401": {
+    "job": "AS-401",
+    "title": "Integration \u00b7 Track a unique focus across transpose.",
+    "packet": "fe651484919b359af942c00c32aa3506e479a8fa4c30cb9fe9796fc8d39a32c4",
+    "response": "61d319dabb992f1dda3905cb9cc0119435dd36fe393ff2ff07fa9b48f8d52f7a",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [],
+    "bindings": [],
+    "normalized": "a9eb3c7d9588f12edc24cb3bd44be93fa25b56d5a2643441c9871b8a4879d276",
+    "reviewed": "a9eb3c7d9588f12edc24cb3bd44be93fa25b56d5a2643441c9871b8a4879d276",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "402": {
+    "job": "AS-402",
+    "title": "Integration \u00b7 Recover a focus from display coordinates.",
+    "packet": "c6fe6a7cdf473e5c0b4042150659a58e5d9d94644c5c9ebcda1ac224bf1065f1",
+    "response": "324b87ff374ba6b93e6a164960e60cca408475ea35deeb55fae8a3193e6bc2b5",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "mask_from",
+      "mask_where",
+      "display",
+      "display_dims"
+    ],
+    "bindings": [],
+    "normalized": "d9a5763b98ae7e143e01562175ff5fb8156f3674b4063f242eb78e2c09cdd6f9",
+    "reviewed": "d9a5763b98ae7e143e01562175ff5fb8156f3674b4063f242eb78e2c09cdd6f9",
+    "checks": 12,
+    "decision": "synthetic reference"
+  }
+}
