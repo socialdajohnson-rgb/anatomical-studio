@@ -1,0 +1,833 @@
+{
+  "430": {
+    "job": "AS-430",
+    "title": "Integration \u00b7 Consistent boundary tracing.",
+    "packet": "553950555b422445e8331944edde32a06b837f7f0fe61050928b3babd01e8d09",
+    "response": "7401027305ac7af715424e583d99bba8746f3c628b0374dd9af993d1f52457de",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "directed",
+      "apply_flips",
+      "islands",
+      "euler",
+      "norm",
+      "strip"
+    ],
+    "bindings": [],
+    "normalized": "6c477d5e67f44798c172d3758a67b901be8c2668366417baf314bb6e24c64dc3",
+    "reviewed": "6c477d5e67f44798c172d3758a67b901be8c2668366417baf314bb6e24c64dc3",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "431": {
+    "job": "AS-431",
+    "title": "Integration \u00b7 Euler count additivity.",
+    "packet": "991c870a2163a9d68881e439c58bc89e13437458fda35a6b666dd35a22e48d4e",
+    "response": "fdc75bf10b8f204d6d9400dec43733380d862d2d72698cc743ea89f05469c39e",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "oracle_euler",
+      "oracle_islands",
+      "subdivide"
+    ],
+    "bindings": [],
+    "normalized": "d880d93d665d96f3e5ae24e0e067abe5ec8c3d1377dd19d307af329af604cd5b",
+    "reviewed": "d880d93d665d96f3e5ae24e0e067abe5ec8c3d1377dd19d307af329af604cd5b",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "432": {
+    "job": "AS-432",
+    "title": "Integration \u00b7 Open surface invariants.",
+    "packet": "3d2c8ee95853bb887f2493be30440887a09bce593f627b9df5fa4b2cafcd723b",
+    "response": "e063a58a9de10dbb4e65ef5f013769a8570f55a4412c9ed1bf61a603848a4274",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "ea0ad2f7e3732e550024216c64c99c8744c6f207a66655952e37d7983d6c920f",
+    "reviewed": "ea0ad2f7e3732e550024216c64c99c8744c6f207a66655952e37d7983d6c920f",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "433": {
+    "job": "AS-433",
+    "title": "Integration \u00b7 Coincident seams and normals.",
+    "packet": "70bb490636e54ff867d61a0b29b8eaebd0fcff0addbe8c203399627e82eedde4",
+    "response": "a39f54dd9690c2e787bb70129e1aee6377ebfae014f837a307c191043b9ab147",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [],
+    "bindings": [],
+    "normalized": "8f6235b379f96a71bad6ce8b5be484f67958245e85722a75f19cd503f9fd94b4",
+    "reviewed": "8f6235b379f96a71bad6ce8b5be484f67958245e85722a75f19cd503f9fd94b4",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "434": {
+    "job": "AS-434",
+    "title": "Integration \u00b7 Reflected triangle quality.",
+    "packet": "f9d0b7f64140a80fab473144004efdce5c3a5d80871240efd8b9956431ebfb1a",
+    "response": "059b882f0743567f13107d60b4109c6ce9207c6e308e74f5b391793a30b4f26b",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "sub",
+      "dot",
+      "cross",
+      "normal",
+      "ref_quality",
+      "matrix",
+      "det3",
+      "apply",
+      "matmul",
+      "inverse_axes",
+      "ref_remap",
+      "chain"
+    ],
+    "bindings": [],
+    "normalized": "11c02a6f8d7d68622c4b628474d74f7128c57f236ff7c92bc84cdae39e1aca73",
+    "reviewed": "11c02a6f8d7d68622c4b628474d74f7128c57f236ff7c92bc84cdae39e1aca73",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "435": {
+    "job": "AS-435",
+    "title": "Integration \u00b7 Reflect normals and winding.",
+    "packet": "8532f812e3f77a3bb149fd51aea0d2f07aa148143cef576272ab8308dc57cd5e",
+    "response": "8128afedcfe8d52c36c88ef6a11ee679617131406e8352332c98465734d48c2e",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [],
+    "bindings": [],
+    "normalized": "6f3a25451e9d8583dcab7824d6b1f0f6874c64910022e9c4fd93eac83ebae677",
+    "reviewed": "cd35bb45b165eb90bf4cc23c2e2b35241af7b94f55deb417e68f8a267837432d",
+    "checks": 9,
+    "decision": "corrected reference"
+  },
+  "436": {
+    "job": "AS-436",
+    "title": "Integration \u00b7 OBJ lexical round trip.",
+    "packet": "815606a85d6cddf028a3b818752774ac1e311e0f88a71b8630e9e82e37ba349d",
+    "response": "a881d7ef4709c1abb99211f3afad721d5ab9f992bedeab7a5745b0e52dab5633",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "normal",
+      "components",
+      "obj"
+    ],
+    "bindings": [],
+    "normalized": "3c493d66e4b72b227cce3feb696a86707972ae91c41e77bcc0948635055f4fde",
+    "reviewed": "3c493d66e4b72b227cce3feb696a86707972ae91c41e77bcc0948635055f4fde",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "437": {
+    "job": "AS-437",
+    "title": "Integration \u00b7 Reordered OBJ equivalence.",
+    "packet": "39d0f0681b33765549471b4baef3a1e2dc6fa03c00a4b6781b4e9bb7c5ad474e",
+    "response": "38b77f6f540d6d7ab81151c1f7fb8f652c89e38bf1db142c8457e55f92ca73d5",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "fmt",
+      "to_obj",
+      "canon",
+      "volume6",
+      "relabel",
+      "strip"
+    ],
+    "bindings": [],
+    "normalized": "a9cc2e3449a7de626ab70b1014b8ada9880f6ab1550d313bfca48c5c2407b9dc",
+    "reviewed": "a9cc2e3449a7de626ab70b1014b8ada9880f6ab1550d313bfca48c5c2407b9dc",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "438": {
+    "job": "AS-438",
+    "title": "Integration \u00b7 Signed axis round trip.",
+    "packet": "dd77a96df0e36bd19a7ad4aaa2810ed8da648548eb8ec2d14d26ae98ae762bd5",
+    "response": "bd4cf256ded9cb2664b9f7da4068db175a6b0d4e51de553a16c7be070c9946d1",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "det_sign",
+      "matrix_det",
+      "oracle_remap",
+      "inverse_axes",
+      "canon",
+      "renumber",
+      "strip",
+      "fan"
+    ],
+    "bindings": [],
+    "normalized": "2510cb33c27f1ad5536b02daafc2574ead86c484dd51d949db7c612f2d8907e8",
+    "reviewed": "2510cb33c27f1ad5536b02daafc2574ead86c484dd51d949db7c612f2d8907e8",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "439": {
+    "job": "AS-439",
+    "title": "Integration \u00b7 Quantization collisions.",
+    "packet": "880d08802d58660d58a0ee4861a84930fc348576fcb240ebf539aaf30a48cc34",
+    "response": "baad6483aab75ff8791db615ad2f03b8d8347bc9ebe96c81c12ce791443da32f",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "fmt",
+      "expected_obj",
+      "groups",
+      "rounded",
+      "decode"
+    ],
+    "bindings": [],
+    "normalized": "dac8b65b7ab3b28ff3d2554fbfc3d2a0f00a98b7bd9744e8b638f7d8533bcc69",
+    "reviewed": "dac8b65b7ab3b28ff3d2554fbfc3d2a0f00a98b7bd9744e8b638f7d8533bcc69",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "440": {
+    "job": "AS-440",
+    "title": "Bind frozen build.",
+    "packet": "51b2e572f837b9c7354ee5490d61e64ddce365b36a94dbfac526e922ed9ab1ca",
+    "response": "b5879a21e39f465164571498571d07c5e977bbadf88376f9e9af66a6c9599674",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "freeze"
+    ],
+    "bindings": [],
+    "normalized": "6441c3378ab9e102bdfc8554681e4548ac003308c0ba1aee1501172b34920c46",
+    "reviewed": "6441c3378ab9e102bdfc8554681e4548ac003308c0ba1aee1501172b34920c46",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "441": {
+    "job": "AS-441",
+    "title": "Link six runs.",
+    "packet": "ba4c2116842ab4ae107846aecdf151af48e3f56b0f0be5e32435480123aed5f0",
+    "response": "efe832eae4a4ce78a6490a3d91f2bb6799b7b1df76393ef55c8693e3625a98e0",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "runs"
+    ],
+    "bindings": [],
+    "normalized": "ca82443c18d615d6ac207053d011acfe7b2f911f40dad00226e48d62cdf28533",
+    "reviewed": "13e78703ae26db98b439cb4311f5abc292b0dc69f5c8c6599699a41ac09b64b4",
+    "checks": 8,
+    "decision": "corrected reference"
+  },
+  "442": {
+    "job": "AS-442",
+    "title": "Protect held out case.",
+    "packet": "989e681b21eaa9fb2eb0396417bf04cebc3027f90ab315177a63e97c74795c69",
+    "response": "116eb0081cae94de957f73b10adb2f8b7589d9c96ce1e0b0c68bc8d3fdaa04db",
+    "unwrapped": true,
+    "tests": 5,
+    "functions": [
+      "exposures"
+    ],
+    "bindings": [],
+    "normalized": "3735b60d773ff2025195e0f782dce83d170d1038949d7e739b326c8011e4d520",
+    "reviewed": "3735b60d773ff2025195e0f782dce83d170d1038949d7e739b326c8011e4d520",
+    "checks": 5,
+    "decision": "synthetic reference"
+  },
+  "443": {
+    "job": "AS-443",
+    "title": "Bind artifact pairs.",
+    "packet": "ffb7e9d7e7d5df92b030af4049e860d252461fe17b8bf5bdfaafa257b6e3f31f",
+    "response": "0cb3faec642b865aa2ea712c37a94c1fc375ca6b1c04c0b7c38f05f099592fbf",
+    "unwrapped": true,
+    "tests": 5,
+    "functions": [
+      "pair"
+    ],
+    "bindings": [],
+    "normalized": "91d759439c07d5b6c2d6df3e9d0aec3315a5658ac21e437b8b93ddd6f639291b",
+    "reviewed": "91d759439c07d5b6c2d6df3e9d0aec3315a5658ac21e437b8b93ddd6f639291b",
+    "checks": 5,
+    "decision": "synthetic reference"
+  },
+  "444": {
+    "job": "AS-444",
+    "title": "Bind comparison rows.",
+    "packet": "62773bd8effafd62bbe3da8ccc405525dc7b51db6ed6b158aba5b05c15e4d9de",
+    "response": "4605403f70c4e3a2b44916f6497df4df5dd00344ea44616e181751dc0fe8d96a",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "links"
+    ],
+    "bindings": [],
+    "normalized": "48f73c4a346aa84aa3b175a72d264c1bb89e7e1a8789a372f6ccc723c530b465",
+    "reviewed": "48f73c4a346aa84aa3b175a72d264c1bb89e7e1a8789a372f6ccc723c530b465",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "445": {
+    "job": "AS-445",
+    "title": "Bind mask counts.",
+    "packet": "de2f9d75c29718cf9fe5b86c39aa237573a4887ba471380b20317e6108177416",
+    "response": "b8bd4fd13aff78795c7a185ddd1b8c80e75120788ab9145426e404793c335f1c",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "overlap"
+    ],
+    "bindings": [],
+    "normalized": "4f9ef320b58636057c3d24900d5ef05682486d0a1b1705c4762472a8ad7124f7",
+    "reviewed": "4f9ef320b58636057c3d24900d5ef05682486d0a1b1705c4762472a8ad7124f7",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "446": {
+    "job": "AS-446",
+    "title": "Bind mesh bounds.",
+    "packet": "1220ad4f179ecf57b67a17d8759d5ee1049a5137d7bd50e6866ab3ec5323dfc4",
+    "response": "b05f32907dcc99d7b0b3848f6cace5e4407a08f745d2df68fdeeca422affa815",
+    "unwrapped": true,
+    "tests": 6,
+    "functions": [
+      "bounds"
+    ],
+    "bindings": [],
+    "normalized": "7dd193ebaf7ce85ac68282695c77a91c9358b6f586a7bea7c9d2595bc24b2a6f",
+    "reviewed": "7dd193ebaf7ce85ac68282695c77a91c9358b6f586a7bea7c9d2595bc24b2a6f",
+    "checks": 6,
+    "decision": "synthetic reference"
+  },
+  "447": {
+    "job": "AS-447",
+    "title": "Join nine results.",
+    "packet": "1c961fda20f3ef40c135502ab1a9eedee8dab9775b5ee3061e80411c2026f18c",
+    "response": "382e681d760a9724b7755e9488afc67d0af3ceb1c940fb770f82e5a8bf346444",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "join",
+      "rows"
+    ],
+    "bindings": [],
+    "normalized": "a11bb70c4820973e4070800d3b050d3d42befac792740a5e442be29b9b0bc604",
+    "reviewed": "a11bb70c4820973e4070800d3b050d3d42befac792740a5e442be29b9b0bc604",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "448": {
+    "job": "AS-448",
+    "title": "Trace source reuse.",
+    "packet": "3679c487c57bdb1182f12a2da4f6e1b33345582e7d508e0b92153cafe1fd74b0",
+    "response": "d3e643649f4584bd7727591def9f41e907a4a109615005037bc8ff8149288ada",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "sources"
+    ],
+    "bindings": [],
+    "normalized": "2c856842f3706a22f3ff8eefd9e2a22c3ce9ab321a1a58797835d2d17922d401",
+    "reviewed": "2c856842f3706a22f3ff8eefd9e2a22c3ce9ab321a1a58797835d2d17922d401",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "449": {
+    "job": "AS-449",
+    "title": "Audit review lineage.",
+    "packet": "c7002a516f98f24414dddddfd46a9fe72c888666cc7dbd5613bafb2be96a9b94",
+    "response": "2bbd3e56a27dd1fb9bd6d916a0247f0bfb55b756404a687fcaad312fa3c60d39",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "reviews"
+    ],
+    "bindings": [],
+    "normalized": "20d807bbfd5b685105ffc0d3c7bab68af82278371bcde5335e4cee619dab10df",
+    "reviewed": "349f1ab7f1acf6e45495b53d08cbfb2c58a5bae6f23225ae89e434d561c42b28",
+    "checks": 9,
+    "decision": "corrected reference"
+  },
+  "450": {
+    "job": "AS-450",
+    "title": "Trace raw exports.",
+    "packet": "ba890200a4a5351f07112c003db96ded33ffce2be706bf408ce9999cb0ef280c",
+    "response": "816d6d0cec0b88c52c18bb7874ca10f76f4a4454c8b0cf0c3cb780c32deddd62",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "outputs"
+    ],
+    "bindings": [],
+    "normalized": "6b4ec26b9837fbc903eedf1880cb21537ea7c5a5c7e6482c5b17daf71c43191d",
+    "reviewed": "6b4ec26b9837fbc903eedf1880cb21537ea7c5a5c7e6482c5b17daf71c43191d",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "451": {
+    "job": "AS-451",
+    "title": "Check clean attempts.",
+    "packet": "f98a94f6ed4c3e8b4de00715c5ff21cccb486870ab2f29e5563ad7f8ba5ccd5f",
+    "response": "5c51690945e480973c0da133a3d544398f8272e266e8513e3be0b2d38e3b164d",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [
+      "attempts"
+    ],
+    "bindings": [],
+    "normalized": "ce784249310561d92cb2e2046ebfc6db4c7a4778fdf7b300a6447ea6e373fba3",
+    "reviewed": "ce784249310561d92cb2e2046ebfc6db4c7a4778fdf7b300a6447ea6e373fba3",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "452": {
+    "job": "AS-452",
+    "title": "Tests \u00b7 Bind frozen build.",
+    "packet": "d44f955a107c633ee5869082d7fa575622cfa88c07d61c4da161b2ea8a56f4b2",
+    "response": "6da5886c2356fdc404a5d97f00701f0efe9a9a3fdba4b355c9931eee3e14dee3",
+    "unwrapped": true,
+    "tests": 14,
+    "functions": [
+      "synth",
+      "base_build",
+      "oracle_json",
+      "oracle_manual",
+      "flip"
+    ],
+    "bindings": [],
+    "normalized": "a9034f97d0130a2ea991073cf66ac2100dc717cd5efa47bd889745b4f7941f7f",
+    "reviewed": "a9034f97d0130a2ea991073cf66ac2100dc717cd5efa47bd889745b4f7941f7f",
+    "checks": 14,
+    "decision": "synthetic reference"
+  },
+  "453": {
+    "job": "AS-453",
+    "title": "Tests \u00b7 Link six runs.",
+    "packet": "6e05529d49d2960cf135eecb31d8dc6b68acedd852e767e50ec06595da516648",
+    "response": "05a7c6a00a6ffe900ac5ca5c0c6167c5069e174b404c968c7325828ee371a303",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "d",
+      "is_hex",
+      "is_tok",
+      "oracle",
+      "base",
+      "mut",
+      "drop",
+      "add"
+    ],
+    "bindings": [],
+    "normalized": "b2c02b070045b96252f70ddbcb424b0a3273d4076189f53a24c20f31810cd995",
+    "reviewed": "b2c02b070045b96252f70ddbcb424b0a3273d4076189f53a24c20f31810cd995",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "454": {
+    "job": "AS-454",
+    "title": "Tests \u00b7 Protect held out case.",
+    "packet": "9d9ab777f556c49d41c958f80f780a4dcfd2c0cbdd784a7dd14df0f7de3c3d93",
+    "response": "569620c44f4c85e874c2870650765f48839963adf4baccc48d2706a7194f5a5c",
+    "unwrapped": true,
+    "tests": 15,
+    "functions": [
+      "ev",
+      "oracle",
+      "base"
+    ],
+    "bindings": [],
+    "normalized": "ea7db635b75e1c3e2af4be44f0e31602b5062491c7a7466b13825a1675f9af74",
+    "reviewed": "ea7db635b75e1c3e2af4be44f0e31602b5062491c7a7466b13825a1675f9af74",
+    "checks": 15,
+    "decision": "synthetic reference"
+  },
+  "455": {
+    "job": "AS-455",
+    "title": "Tests \u00b7 Bind artifact pairs.",
+    "packet": "24f0679b97306a3fc5eedcdb8c91a81ec5d84706bca8e8311c40975be52b3caa",
+    "response": "8945be58c8099e7d10fa36cdd4df32143c2bac59ba74ebf4bc1ea08a6303497c",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "syn",
+      "make_rows",
+      "oracle",
+      "manual_canonical"
+    ],
+    "bindings": [],
+    "normalized": "eebfa34eed987a8cc435f55b8662b73efb4786cdf31f28b8d1ccc803f7e4088e",
+    "reviewed": "2659d007cf4769ad0662174fc9c526920f038c1bc215849ca67883633575c508",
+    "checks": 10,
+    "decision": "corrected reference"
+  },
+  "456": {
+    "job": "AS-456",
+    "title": "Tests \u00b7 Bind comparison rows.",
+    "packet": "c2c9f267b0c2ca507787ec477fb8e875e79f3a4edced9d7e9b2636ecba7da302",
+    "response": "a01dd8b21e01add90c521a4f626ca9b5fff9b616a8fe939682666b9976d070de",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "digest",
+      "rows",
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "57060f7d5d22379658b6334a5ff5425b4be00391d918239c529659014a6f1ad3",
+    "reviewed": "57060f7d5d22379658b6334a5ff5425b4be00391d918239c529659014a6f1ad3",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "457": {
+    "job": "AS-457",
+    "title": "Tests \u00b7 Bind mask counts.",
+    "packet": "e688db12470e4d14a151459187b3a4f0d05c91b5ef2b3ab809bb2eb003f71565",
+    "response": "1ba0a618ce8713dc8c52f6ce4d74c46b4b282331d5fac3f17b578f7011d22654",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "oracle",
+      "row"
+    ],
+    "bindings": [],
+    "normalized": "cefa8c95abd6db7028a011706e10540691363b7d374d25b06897a2e159e65405",
+    "reviewed": "cefa8c95abd6db7028a011706e10540691363b7d374d25b06897a2e159e65405",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "458": {
+    "job": "AS-458",
+    "title": "Tests \u00b7 Bind mesh bounds.",
+    "packet": "752213736ee028523925a585ddc2ad1b33e4333d810a2b53733cfbc5d7e99ea3",
+    "response": "c45bd0eae2b0a2ee688f6c0dc1c733df0f13d975d7e18f79e06b2d24cea0a95c",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "oracle",
+      "make",
+      "shifted",
+      "replaced",
+      "mutations"
+    ],
+    "bindings": [],
+    "normalized": "dfba7d5519690770f3b81c59c424936ec8a44f54dbf9d7ed36fa990ef4080daa",
+    "reviewed": "dfba7d5519690770f3b81c59c424936ec8a44f54dbf9d7ed36fa990ef4080daa",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "459": {
+    "job": "AS-459",
+    "title": "Tests \u00b7 Join nine results.",
+    "packet": "86c264df7feec4e72dc8d4b3e4b24fa3c3a40257932b273a0a66a39139d35ff6",
+    "response": "7ec93eb2074f8db4b83ebf2c957971ae450e90208b21fa7d1f4a091a9331f688",
+    "tests": 11,
+    "functions": [
+      "digest",
+      "rows",
+      "oracle",
+      "at",
+      "put",
+      "drop"
+    ],
+    "bindings": [],
+    "normalized": "b07a5a69404f59ea90fd1acf0823517a2060508fdc9b811f3eb9b0324b4cc88c",
+    "reviewed": "b07a5a69404f59ea90fd1acf0823517a2060508fdc9b811f3eb9b0324b4cc88c",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "460": {
+    "job": "AS-460",
+    "title": "Tests \u00b7 Trace source reuse.",
+    "packet": "2d2e966753ab514f0424ca42f1674def835c16cf982fe2709234c01307ba17c0",
+    "response": "716768b5386993a1823984f3f3cecd3316f7eade26bc6b92c0f797d584fa40e0",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "oracle"
+    ],
+    "bindings": [],
+    "normalized": "beb61ffab301f80cf66d6a5772e5a8aef042256189ddfbc36d788bb0befd6c24",
+    "reviewed": "cf79c428d39b88a0f8c8e3fbf2132934d58082321b9f3952a2a5059785bd2fdc",
+    "checks": 12,
+    "decision": "corrected reference"
+  },
+  "461": {
+    "job": "AS-461",
+    "title": "Tests \u00b7 Audit review lineage.",
+    "packet": "e8552b9d6e85ea2593e5a0e4fc289e270675bc732b1135bbebe0ff5f8089f082",
+    "response": "c82f07fabf7357a2228228dc60f6233c95bd96f93f76c269fa84ed36e8a54c2e",
+    "unwrapped": true,
+    "tests": 12,
+    "functions": [
+      "digest",
+      "oracle",
+      "build"
+    ],
+    "bindings": [],
+    "normalized": "bd5f6139f4eef05e13b5eb16c4ff44fb358414c9547dd647d2d796212ca07155",
+    "reviewed": "bd5f6139f4eef05e13b5eb16c4ff44fb358414c9547dd647d2d796212ca07155",
+    "checks": 12,
+    "decision": "synthetic reference"
+  },
+  "462": {
+    "job": "AS-462",
+    "title": "Tests \u00b7 Trace raw exports.",
+    "packet": "bb84b1a9693bf0d8f37e0413f4a1ba89fde49d57fa7df03a0d8d8b0884d31b90",
+    "response": "a6f5d336ee54cee6fecf02117b4eeede6ebc9da84576fa0fbb6e38cb71f99ad2",
+    "tests": 4,
+    "functions": [
+      "syn",
+      "baseline",
+      "oracle",
+      "edit",
+      "drop",
+      "with_extra",
+      "valid_cases"
+    ],
+    "bindings": [],
+    "normalized": "a3c28e4bac3616f176e877562b1cea591d7fedc669d90f1112186fe86fd1c785",
+    "reviewed": "a3c28e4bac3616f176e877562b1cea591d7fedc669d90f1112186fe86fd1c785",
+    "checks": 4,
+    "decision": "synthetic reference"
+  },
+  "463": {
+    "job": "AS-463",
+    "title": "Tests \u00b7 Check clean attempts.",
+    "packet": "11b92f882137e5b1dbef11f154f7865e89d44ed5bb5b626902de8ab0fb65647d",
+    "response": "8dac8017984057d35f71471beacc6d9c29115a505cd6977d7f8b1655636ce413",
+    "unwrapped": true,
+    "tests": 11,
+    "functions": [
+      "oracle",
+      "ev",
+      "sequential",
+      "round_robin",
+      "shuffled",
+      "retoken"
+    ],
+    "bindings": [],
+    "normalized": "3e588d512605ee7b2f95777bc8136fe1c6f4fe57dc9cf38d36cc599b4154c977",
+    "reviewed": "3e588d512605ee7b2f95777bc8136fe1c6f4fe57dc9cf38d36cc599b4154c977",
+    "checks": 11,
+    "decision": "synthetic reference"
+  },
+  "464": {
+    "job": "AS-464",
+    "title": "Integration \u00b7 Build drift.",
+    "packet": "fad36021b240ce1d8b5dfe7d46d758a5b246e5cb950932ada682706d248854d8",
+    "response": "fda8a5b9813748ccde6f144c30dde32667f27db85e7357cd848e96b9422db05d",
+    "unwrapped": true,
+    "tests": 9,
+    "functions": [],
+    "bindings": [],
+    "normalized": "f1b590477404a41c0715fcbaa4f6c91453ff961883ddf9d877851f57ecb90af5",
+    "reviewed": "f1b590477404a41c0715fcbaa4f6c91453ff961883ddf9d877851f57ecb90af5",
+    "checks": 9,
+    "decision": "synthetic reference"
+  },
+  "465": {
+    "job": "AS-465",
+    "title": "Integration \u00b7 Freeze chronology.",
+    "packet": "4233fe3ca820a5f8a965d3f134e650c6a486f5c72f69c5b255ae4b6f3ef11247",
+    "response": "2171aeb44b199e76632176f32b8e4a88ece4b10820aa3e502ce0e39e8a65e1df",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "543e98592847d8d4d9cdd45138c5a884899656e87e2290f2be5bc361cbe5d2a6",
+    "reviewed": "543e98592847d8d4d9cdd45138c5a884899656e87e2290f2be5bc361cbe5d2a6",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "466": {
+    "job": "AS-466",
+    "title": "Integration \u00b7 Subject overlap.",
+    "packet": "b72031d69b6cb3a93ddbfd86160507cdcbaa3332b6ce720f746c864b41044e46",
+    "response": "5b90085bee186e9ff9f59892d3593e66283236bd22d2c51354fdd2302326e824",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "H",
+      "rows",
+      "mut"
+    ],
+    "bindings": [],
+    "normalized": "0ed0f8e795527c4522e4f0bdd647d9ed60f8dcc011998b96a842b4f10252658d",
+    "reviewed": "0ed0f8e795527c4522e4f0bdd647d9ed60f8dcc011998b96a842b4f10252658d",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "467": {
+    "job": "AS-467",
+    "title": "Integration \u00b7 Process identity.",
+    "packet": "4ef910b8fa7966a1e7172d0cd7dd18753c71b65b4e8f90424b780b387847f11a",
+    "response": "2268d09d488a42d61e5508a02cc32d0df87bb8456c21891ec26aeea88414156d",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "h",
+      "a_rows",
+      "a_set",
+      "b_events",
+      "b_edit"
+    ],
+    "bindings": [],
+    "normalized": "c35efe7e6960b494a1687770ae39af30e146ec8f9bfc1327eaaa89844841c317",
+    "reviewed": "d3d98470187c5db9fdd41d736cbd71bfd03f4aed5a3d416802cacf9d2c1bbdcb",
+    "checks": 7,
+    "decision": "corrected reference"
+  },
+  "468": {
+    "job": "AS-468",
+    "title": "Integration \u00b7 Exposure order.",
+    "packet": "676114f92d7a6d4b6d0e9e74f07bb4c3727c31c6c2240e9ac16c37701eef339f",
+    "response": "7a5aefdbdf0d61cb84f2ffbbb8a1ceaeb8fdffda373d90da82b431916d67ce06",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "rows",
+      "events"
+    ],
+    "bindings": [],
+    "normalized": "a82b33d736c8e369d98896c414129e970f6bea4aa70ed3531a76cd29ea10ce00",
+    "reviewed": "a82b33d736c8e369d98896c414129e970f6bea4aa70ed3531a76cd29ea10ce00",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "469": {
+    "job": "AS-469",
+    "title": "Integration \u00b7 Comparison binding.",
+    "packet": "ab6588c29d7f723429cfd51aec0c1fed293f2b39b7b9d17e8dc48896d2cfe0bf",
+    "response": "af5eeda507218ce4f2f4100c9ca859632e163d6cdf5bdd5c497bbf9d54ac635d",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "syn",
+      "rows_for",
+      "oracle",
+      "links_for",
+      "mutate_rows",
+      "last"
+    ],
+    "bindings": [],
+    "normalized": "279e2542f52e88a48dd94c2e5768421483f73c798a5265aba8f79473697fb8c3",
+    "reviewed": "279e2542f52e88a48dd94c2e5768421483f73c798a5265aba8f79473697fb8c3",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "470": {
+    "job": "AS-470",
+    "title": "Integration \u00b7 Overlap provenance.",
+    "packet": "d586cdb22cc697344eedc1febe9b7b2ee7ffe43fc70716870da35ff6fbba1c18",
+    "response": "01063ea3ac96dd603f11e3999bc78da834f89da4cc87f14e204b12e13a3e9b7c",
+    "unwrapped": true,
+    "tests": 10,
+    "functions": [
+      "syn",
+      "rows_fixture",
+      "oracle_pair",
+      "oracle_dice_ok"
+    ],
+    "bindings": [],
+    "normalized": "6d631497432cfbff9b299f050863d426dfab517e34ba9f17e5742d0ba4e9669e",
+    "reviewed": "6d631497432cfbff9b299f050863d426dfab517e34ba9f17e5742d0ba4e9669e",
+    "checks": 10,
+    "decision": "synthetic reference"
+  },
+  "471": {
+    "job": "AS-471",
+    "title": "Integration \u00b7 Bounds provenance.",
+    "packet": "f35e66678142a1d18a81f75c43b0361671488d63d290cb83affcaec0ca2041ce",
+    "response": "40a2a1fb8f6dc2a21e5ce25f574685eb48f3a19390a0705d880f229534723408",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [],
+    "bindings": [],
+    "normalized": "448ac139bacd835a4bdbeacec48bd1f79dbb70f8651d64c2357b5c50b3310622",
+    "reviewed": "448ac139bacd835a4bdbeacec48bd1f79dbb70f8651d64c2357b5c50b3310622",
+    "checks": 8,
+    "decision": "synthetic reference"
+  },
+  "472": {
+    "job": "AS-472",
+    "title": "Integration \u00b7 Mask result join.",
+    "packet": "555bfd2543d4d4453ac1b3ddbbd1fd3e2560694f940836396035752bf4815225",
+    "response": "f8890ee52fa22aedc959aba85799d31ad4cc79b2d1083fb3784d17e36eb2bc8f",
+    "unwrapped": true,
+    "tests": 7,
+    "functions": [
+      "dg",
+      "row",
+      "dice_ok",
+      "lists",
+      "swap"
+    ],
+    "bindings": [],
+    "normalized": "15ebbe0d03acc231508752d24ea119ad5af88da9b1d9e21fe8fa648b2568eb94",
+    "reviewed": "15ebbe0d03acc231508752d24ea119ad5af88da9b1d9e21fe8fa648b2568eb94",
+    "checks": 7,
+    "decision": "synthetic reference"
+  },
+  "473": {
+    "job": "AS-473",
+    "title": "Integration \u00b7 Bounds result join.",
+    "packet": "52d7104a238d535350abaf56647004c2278620e8ca58d1f0669ffd822dc1188c",
+    "response": "ef5990ff34f85bf0ccb1dbe2e96d16a8085d3058e24815312ac5c898e86e5192",
+    "unwrapped": true,
+    "tests": 6,
+    "functions": [
+      "D",
+      "row",
+      "oracle_bounds",
+      "oracle_join",
+      "entries",
+      "mut"
+    ],
+    "bindings": [],
+    "normalized": "f1401c0432e1bdbb0c5ee0e96d769aeb66f4bb8663153ae1e0824cbfd5f2f493",
+    "reviewed": "f1401c0432e1bdbb0c5ee0e96d769aeb66f4bb8663153ae1e0824cbfd5f2f493",
+    "checks": 6,
+    "decision": "synthetic reference"
+  },
+  "474": {
+    "job": "AS-474",
+    "title": "Integration \u00b7 Review coverage.",
+    "packet": "c8f4f7f5f1d25595bccbec0e8a1d1999b0024f330e3e56afb73ae00d8e83d82b",
+    "response": "ae8e0ec8bad5e6dd33aa4655e9aec857d00ebfdb523729d56258f317a2f7f809",
+    "unwrapped": true,
+    "tests": 13,
+    "functions": [
+      "rows_fixture",
+      "expected_overlays",
+      "observed_for"
+    ],
+    "bindings": [],
+    "normalized": "9a4becec41be09b1720d00e9dbce3797b5cd56e59e7076503650a725747b1dbc",
+    "reviewed": "9a4becec41be09b1720d00e9dbce3797b5cd56e59e7076503650a725747b1dbc",
+    "checks": 13,
+    "decision": "synthetic reference"
+  },
+  "475": {
+    "job": "AS-475",
+    "title": "Integration \u00b7 Raw artifact roles.",
+    "packet": "a78f2e461ba6e8015fa3f65343902d52824856f1ce3d19aeac2239970451d49f",
+    "response": "87ae7f270a59cdd42c4f556562f17ba7166a1f25642dac7bb27f4bdadcefd735",
+    "unwrapped": true,
+    "tests": 8,
+    "functions": [
+      "h",
+      "is_digest",
+      "a_rows",
+      "b_pair",
+      "handoff",
+      "canon"
+    ],
+    "bindings": [],
+    "normalized": "516aece3bbf7acd30c551ab88e83ccd754135a20f16f7b594e014b220bc031ab",
+    "reviewed": "14a0c1c8fc2b4a503dca224f5531a5a66ce9e4e484a0fb90a08752aba8f0e676",
+    "checks": 8,
+    "decision": "corrected reference"
+  }
+}
