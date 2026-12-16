@@ -6,7 +6,7 @@
 
 **Phase** · M1 public CT pilot. **0/5 milestones accepted, 0/3 cases selected, 0/6 scored runs.**
 
-**Next action** · Opus owns delivery. The runner works on synthetic S1 ([evidence](evidence/S1-case-runner.md)). The first public A1 development run is INCOMPLETE: the model found the left kidney and spleen but not the right kidney ([A1 run](evidence/A1-dev-run.md)). Alex to look at the A1 scene and overlays for the right kidney, then record the three spleen views. See [Opus handoff](CLAUDE.md).
+**Next action** · Opus owns delivery. `bash tools/run_anatomy.sh A1` builds a full-anatomy Blender scene (60 structures, sliding section planes) from the public A1 scan ([guide and evidence](evidence/A1-anatomy-scene.md)). Alex to review that scene and check A1 for the right kidney the model misses ([A1 run](evidence/A1-dev-run.md)), then record the three spleen views. See [Opus handoff](CLAUDE.md).
 
 ## Case gate
 
@@ -16,4 +16,4 @@ A1 is already [verified locally](evidence/AS-161.md). No repeat download. Both k
 
 ## Reuse
 
-[Interface](tasks/AS-629.txt) · [Mask adapter](pipeline/mask_adapter.py) · [Case runner](tools/run_case.sh) · [Blender check](evidence/AS-630.md) · [Setup](plan/setup.md) · [Synthetic inference](evidence/AS-365.md) · [Editable masks](evidence/AS-554.md) · [Blender render](evidence/AS-555.md)
+[Interface](tasks/AS-629.txt) · [Mask adapter](pipeline/mask_adapter.py) · [Case runner](tools/run_case.sh) · [Anatomy scene](tools/run_anatomy.sh) · [Blender check](evidence/AS-630.md) · [Setup](plan/setup.md) · [Synthetic inference](evidence/AS-365.md) · [Editable masks](evidence/AS-554.md) · [Blender render](evidence/AS-555.md)
