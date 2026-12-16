@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.9.0 (16 December 2026)
+
+First combined release.
+
+- One command for any CT folder: `studio.sh list | build | demo | rebuild | doctor`.
+- Any body region: 117 TotalSegmentator structures, plus unlabelled bone and a skin outline that
+  keeps separate limbs and drops the scanner table.
+- Offline 3D viewer (single HTML file) with body-system and per-structure visibility and opacity,
+  three section planes showing the CT, tissue readout, Whole view and Reset.
+- Editable Blender scene (optional): named objects in true position and scale, raw reference
+  surfaces, sliding CT section planes, studio lighting, reopen check, optional preview renders.
+- Thin-slice and thick-slice scans: shape-based interpolation removes terracing on 5 mm stacks.
+- Privacy: every scan stage runs without network access and writes only to a private workspace;
+  results carry no header identifiers; no telemetry.
+- Setup with pinned hashes for every package and model file; offline install supported (Linux).
+- macOS launcher and dialogs included as an untested preview.

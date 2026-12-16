@@ -62,7 +62,7 @@ def stage(request):
             if not assets.check_models(Path(os.environ['TOTALSEG_WEIGHTS_PATH'])):
                 raise RuntimeError('models')
         emit(**anatomy_run.stage_segment(run, engine))
-    elif job in ('meshes', 'interior', 'atlas'):
+    elif job in ('refine', 'meshes', 'interior', 'atlas'):
         out = getattr(anatomy_run, 'stage_' + job)(run)
         emit(**{k: v for k, v in out.items() if isinstance(v, (int, float))})
     elif job == 'viewer':

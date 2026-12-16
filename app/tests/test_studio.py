@@ -154,14 +154,32 @@ class Surfaces(unittest.TestCase):
         self.assertEqual(up.shape[0], (mask.shape[0] - 1) * k + 1)
         self.assertAlmostEqual(up.mean() / mask.mean(), 1, delta=0.08)
 
+    def test_edge_touching_voxels_still_mesh(self):
+        # Random voxels touch along edges and corners, which gives non-manifold triangles
+        # (the strict check says 'orientation'). The structure must still mesh, closed.
+        from label_surface import surface
+        r = np.random.default_rng(0)
+        mask = np.zeros((16, 16, 16), bool)
+        mask[2:14, 2:14, 2:14] = r.random((12, 12, 12)) < 0.55
+        with self.assertRaises(ValueError):
+            surface(mask, np.eye(4))
+        v, f, flags = anatomy_run.mesh_structure(mask, np.eye(4))
+        self.assertGreater(len(f), 100)
+        self.assertTrue('repaired' in flags or 'dropped' in flags)
+
     def test_body_outline_keeps_limbs_and_drops_table(self):
         hu = np.full((30, 100, 120), -1000.0)
         hu[:, 30:60, 20:50] = 40     # left leg
         hu[:, 30:60, 70:100] = 40    # right leg
         hu[:, 85:90, 5:115] = 600    # scanner table: dense plastic and metal
-        body = anatomy_run.body_outline(hu, (2.0, 2.0, 2.0))
+        hu[:, 70:80, 10:110] = 20    # positioning cushion: soft-tissue density, nothing inside
+        labels = np.zeros(hu.shape, np.uint8)
+        labels[:, 40:50, 30:40] = 5   # muscle in the left leg
+        labels[:, 40:50, 80:90] = 6   # muscle in the right leg
+        body = anatomy_run.body_outline(hu, (2.0, 2.0, 2.0), labels)
         self.assertTrue(body[:, 45, 35].all() and body[:, 45, 85].all())
         self.assertFalse(body[:, 87, 60].any())
+        self.assertFalse(body[:, 75, 60].any())
 
 
 class Naming(unittest.TestCase):

@@ -33,27 +33,53 @@ BONE_LABEL = 200  # label index for it; the model's own classes stop at 117
 MIN_PART_ML = 30  # separate body parts (a second leg, an arm) at least this large are kept
 
 
-def body_outline(hu, spacing_xyz):
+MIN_LABELLED = 0.005  # a separate part must hold some model-labelled tissue (muscle, bone, vessel)
+
+
+def body_outline(hu, spacing_xyz, labels=None):
     """Body regions above -500 HU, holes filled slice by slice (gas, lungs).
 
-    The largest connected region is the body. Further regions are kept when they are at
-    least MIN_PART_ML and mostly soft tissue (-200..200 HU), so both legs, both feet or an
-    arm held apart from the trunk stay; the scanner table is thin and is not soft tissue.
+    The body is the largest connected region holding model-labelled tissue. Further regions are kept when they are at least
+    MIN_PART_ML, mostly soft tissue (-200..200 HU) and, given model labels, at least MIN_LABELLED
+    labelled: so a second leg or an arm held apart stays, while the scanner table, positioning
+    cushions and water bags (soft-tissue density, but nothing anatomical inside) are dropped.
+    Thin attached devices are first broken off with an in-plane opening (OPEN_MM).
     """
-    mask = hu > BODY_HU
+    raw = hu > BODY_HU
+    # Thin shells and sheets (the couch, cushion covers, straps, head holders) touch the body and
+    # would join it. An in-plane opening breaks them off before choosing parts; the chosen parts
+    # are then regrown inside the raw mask so ears, fingers and skin detail come back.
+    sy, sx = spacing_xyz[1], spacing_xyz[0]
+    thin = _disk(OPEN_MM, sy, sx)
+    mask = ndimage.binary_opening(raw, thin[None]) if thin.shape[0] > 1 else raw
     lab, n = ndimage.label(mask, SIX)
     if n == 0:
         raise ValueError('no body found')
-    sizes = np.bincount(lab.ravel())[1:]
+    flat = lab.ravel()
+    sizes = np.bincount(flat)[1:]
     voxel_ml = float(np.prod(spacing_xyz)) / 1000
-    soft = np.bincount(lab.ravel(), weights=((hu > -200) & (hu < 200)).ravel())[1:]
-    keep = [int(np.argmax(sizes)) + 1]
-    keep += [i + 1 for i in range(n) if i + 1 != keep[0] and sizes[i] * voxel_ml >= MIN_PART_ML
-             and soft[i] >= .5 * sizes[i]]
-    mask = np.isin(lab, keep)
+    soft = np.bincount(flat, weights=((hu > -200) & (hu < 200)).ravel())[1:]
+    named = (np.bincount(flat, weights=(labels > 0).ravel(), minlength=n + 1)[1:] if labels is not None
+             else sizes.astype(float))
+    anatomical = named >= MIN_LABELLED * sizes
+    main = int(np.argmax(np.where(anatomical, sizes, 0) if anatomical.any() else sizes))
+    keep = [main + 1]
+    keep += [i + 1 for i in range(n) if i != main and sizes[i] * voxel_ml >= MIN_PART_ML
+             and soft[i] >= .5 * sizes[i] and anatomical[i]]
+    mask = raw & ndimage.binary_dilation(np.isin(lab, keep), _disk(REGROW_MM, sy, sx)[None])
     for k in range(mask.shape[0]):
         mask[k] = ndimage.binary_fill_holes(mask[k])
     return mask
+
+
+OPEN_MM = 4.0    # in-plane opening radius: removes shells and sheets thinner than about 8 mm
+REGROW_MM = 8.0  # chosen parts regrow this far inside the raw outline (ears, fingers, skin)
+
+
+def _disk(radius_mm, sy, sx):
+    ry, rx = int(radius_mm // sy), int(radius_mm // sx)
+    y, x = np.ogrid[-ry:ry + 1, -rx:rx + 1]
+    return (y * sy) ** 2 + (x * sx) ** 2 <= radius_mm ** 2
 
 
 def unlabelled_bone(hu, labels, body, spacing_xyz, min_ml=1.0):
@@ -89,11 +115,32 @@ def stage_segment(run, engine):
         raise ValueError('empty labels or mismatched scan dimensions')
     dest = run / '02-segment'
     dest.mkdir()
+    np.save(dest / 'model_labels.npy', labels)
+    _save(dest / 'model_labels.json', dict(engine=engine, table={str(k): v for k, v in table.items()}))
+    return stage_refine(run)
+
+
+def stage_refine(run):
+    """Body outline and unlabelled bone from the model labels. Rerunnable without the model."""
+    img, info = scan_core._scan(run)
+    hu = np.asarray(img.dataobj).transpose(2, 1, 0)
+    dest = run / '02-segment'
+    if not (dest / 'model_labels.npy').exists():  # workspace from 0.9.0 builds before this stage existed
+        old = np.load(dest / 'labels.npy')
+        old[old == BONE_LABEL] = 0
+        meta = json.loads((dest / 'labels.json').read_text())
+        np.save(dest / 'model_labels.npy', old)
+        _save(dest / 'model_labels.json', dict(engine=meta['engine'], table={
+            k: v for k, v in meta['table'].items() if int(k) != BONE_LABEL}))
+    labels = np.load(dest / 'model_labels.npy')
+    model = json.loads((dest / 'model_labels.json').read_text())
+    engine, table = model['engine'], {int(k): v for k, v in model['table'].items()}
     spacing = info['spacing_xyz']
-    body = body_outline(hu, spacing)
+    body = body_outline(hu, spacing, labels)
     if engine == 'totalseg':
         extra = unlabelled_bone(hu, labels, body, spacing)
         if extra.any():
+            labels = labels.copy()
             labels[extra] = BONE_LABEL
             table = {**table, BONE_LABEL: 'bone_unlabelled'}
     present = {int(i): table[int(i)] for i in np.unique(labels) if i}
@@ -144,6 +191,9 @@ def _shells(mask, xyz_to_lps):
     return v, faces if signed > 0 else faces[:, [0, 2, 1]]
 
 
+TOPOLOGY = ('orientation', 'open', 'degenerate', 'vertices', 'volume')
+
+
 def mesh_structure(mask, ras, step=1):
     """Return (vertices, faces, flags) for one structure, all pieces in one mesh."""
     from label_surface import surface
@@ -158,9 +208,10 @@ def mesh_structure(mask, ras, step=1):
         mask = np.pad(mask, 1)
         ras = ras @ np.array([[1, 0, 0, -1], [0, 1, 0, -1], [0, 0, 1, -1], [0, 0, 0, 1.]])
         flags['clipped'] = 'cut by the scan edge; closed flat where the scan ends'
-    voids = []
+    voids, repaired, dropped = [], [], []
+    empty = (np.zeros((0, 3)), np.zeros((0, 3), np.int64))
 
-    def robust(crop, xyz_to_lps):
+    def strict(crop, xyz_to_lps):
         try:
             return surface(crop, xyz_to_lps)
         except ValueError as exc:
@@ -168,9 +219,33 @@ def mesh_structure(mask, ras, step=1):
                 raise
             voids.append(1)
             return _shells(crop, xyz_to_lps)
-    pieces = build({'s': (mask, ras)}, robust)['s']
+
+    def robust(crop, xyz_to_lps):
+        try:
+            return strict(crop, xyz_to_lps)
+        except ValueError as exc:
+            if str(exc) not in TOPOLOGY:
+                raise
+        # Voxels that touch only along an edge or corner give non-manifold triangles. Filling
+        # those diagonal gaps (2x2x2 closing) changes the shape by under one voxel.
+        try:
+            out = strict(crop | ndimage.binary_closing(crop, np.ones((2, 2, 2), bool)), xyz_to_lps)
+            repaired.append(1)
+            return out
+        except ValueError as exc:
+            if str(exc) not in TOPOLOGY:
+                raise
+            dropped.append(int(crop.sum()))
+            return empty
+    pieces = [p for p in build({'s': (mask, ras)}, robust)['s'] if len(p[1])]
+    if not pieces:
+        raise ValueError('no valid surface')
     if voids:
         flags['voids'] = f'{len(voids)} piece(s) enclose a void, kept as inner shells'
+    if repaired:
+        flags['repaired'] = f'{len(repaired)} piece(s) had edge-touching voxels filled before meshing'
+    if dropped:
+        flags['dropped'] = f'{len(dropped)} piece(s) ({sum(dropped)} voxels) could not form a closed surface'
     flags['pieces'] = len(pieces)
     offset, vs, fs = 0, [], []
     for v, f in pieces:
@@ -463,7 +538,7 @@ def main():
     if stage == 'segment':
         out = stage_segment(run, sys.argv[3])
     else:
-        out = dict(meshes=stage_meshes, interior=stage_interior, atlas=stage_atlas)[stage](run)
+        out = dict(refine=stage_refine, meshes=stage_meshes, interior=stage_interior, atlas=stage_atlas)[stage](run)
     out['seconds'] = round(time.monotonic() - t, 2)
     print(json.dumps({stage: out}, sort_keys=True))
 

@@ -45,7 +45,7 @@ LABELS = {'fixture': 'Making a fabricated test scan', 'list': 'Reading series he
           'import': 'Checking the selection and decoding slices',
           'segment': 'Segmenting on the CPU (often 10-40 minutes)', 'meshes': 'Building 3D surfaces',
           'interior': 'Building intensity layers', 'viewer': 'Writing the offline viewer',
-          'atlas': 'Preparing section textures', 'build': 'Building the Blender scene',
+          'atlas': 'Preparing section textures', 'refine': 'Outlining the body and unlabelled bone', 'build': 'Building the Blender scene',
           'verify': 'Reopening and checking the scene', 'render': 'Rendering preview images'}
 TIMEOUT = dict(segment=4 * 3600, render=3600)
 MIN_FREE = 12 * 1024**3
@@ -379,6 +379,8 @@ def build(args, demo=False):
         source = ('Fabricated test shapes, not a person.' if demo else
                   args.public_source or 'Your own scan. Private.')
         (s.run / 'case.json').write_text(json.dumps(dict(name=name, kind=kind, source=source)))
+        (s.run / 'intake.json').write_text(json.dumps(dict(row={k: v for k, v in row.items() if k != 'token'},
+                                                           notes=notes)))
         if engine == 'truth':
             say('   (truth engine: using the fabricated shapes instead of the model)')
         s.py('segment', engine=engine)
@@ -462,9 +464,11 @@ def cmd_rebuild(args):
     for stale in ('04-meshes', '05-atlas', '06-scene', '07-dashboard'):
         shutil.rmtree(run / stale, ignore_errors=True)
     try:
+        s.py('refine')
         segs = json.loads((run / '02-segment' / 'labels.json').read_text())
-        row = dict(slices=None, matrix=None, spacing_mm=None, length_mm=None)
-        result = finish(s, blender, args.render, [], row, segs['engine'])
+        intake = (json.loads((run / 'intake.json').read_text()) if (run / 'intake.json').exists() else
+                  dict(row=dict(slices=None, matrix=None, spacing_mm=None, length_mm=None), notes=[]))
+        result = finish(s, blender, args.render, intake['notes'], intake['row'], segs['engine'])
         return deliver(s, result, out)
     finally:
         s.lock.close()
