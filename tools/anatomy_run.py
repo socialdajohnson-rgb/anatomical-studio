@@ -93,7 +93,7 @@ def stage_segment(run, engine):
         extra = unlabelled_bone(hu, labels, body, spacing)
         if extra.any():
             labels[extra] = BONE_LABEL
-            table = dict(table, **{BONE_LABEL: 'bone_unlabelled'})
+            table = {**table, BONE_LABEL: 'bone_unlabelled'}
     present = {int(i): table[int(i)] for i in np.unique(labels) if i}
     np.save(dest / 'labels.npy', labels)
     np.save(dest / 'body.npy', body)
