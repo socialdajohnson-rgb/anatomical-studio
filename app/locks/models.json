@@ -1,0 +1,124 @@
+{
+ "models": [
+  {
+   "file": "Dataset291_TotalSegmentator_part1_organs_1559subj.zip",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset291_TotalSegmentator_part1_organs_1559subj.zip",
+   "sha": "2cde8e6bcfb5b6a02183648a7036c3d6b28bc854576f8e1c34fbd6b4dd5c6c5b",
+   "size": 233742255,
+   "members": {
+    "Dataset291_TotalSegmentator_part1_organs_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/dataset.json": {
+     "sha": "09089590277fe1e62e73857145617c2392f449fe98a6c752a67aa6dc2023b1e2",
+     "size": 1035
+    },
+    "Dataset291_TotalSegmentator_part1_organs_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": {
+     "sha": "98c429f89fd9b3b08890fbb2b4c08c365ad4655fdcadb45efaa29380129fd890",
+     "size": 251697787
+    },
+    "Dataset291_TotalSegmentator_part1_organs_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/plans.json": {
+     "sha": "d77d815eb2bd11ec79b623161561dab4cef3def17dec0a0fe0f8d8dee3a761d5",
+     "size": 11186
+    }
+   }
+  },
+  {
+   "file": "Dataset292_TotalSegmentator_part2_vertebrae_1532subj.zip",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset292_TotalSegmentator_part2_vertebrae_1532subj.zip",
+   "sha": "60606af6777eaa7c4fc923d24d9cc7defcd1037ee7bacdb4af9eccfabab9c90a",
+   "size": 234050721,
+   "members": {
+    "Dataset292_TotalSegmentator_part2_vertebrae_1532subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/dataset.json": {
+     "sha": "5c967bfe82c846a6491473706e3c5d322f470ed4fce2eb5047a22c702ae64c79",
+     "size": 1066
+    },
+    "Dataset292_TotalSegmentator_part2_vertebrae_1532subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": {
+     "sha": "7022f71829ef00aa14d790a7667bc18eb1691f2fe5b0a38c475862abc84c2457",
+     "size": 251848251
+    },
+    "Dataset292_TotalSegmentator_part2_vertebrae_1532subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/plans.json": {
+     "sha": "72fcde2fa59183f65b92fc86a12467acd81511d93d8d2577608550ad0c1938cd",
+     "size": 11188
+    }
+   }
+  },
+  {
+   "file": "Dataset293_TotalSegmentator_part3_cardiac_1559subj.zip",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset293_TotalSegmentator_part3_cardiac_1559subj.zip",
+   "sha": "efd6398f73cbcc86d42e1e676009b924b00ccb601a6d82eb8e9a54560c6e7259",
+   "size": 234190318,
+   "members": {
+    "Dataset293_TotalSegmentator_part3_cardiac_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/dataset.json": {
+     "sha": "ac8ee8e6d0040938a0e621b025fddd9fb82d15842b427ef1e590e84c6bb390c5",
+     "size": 974
+    },
+    "Dataset293_TotalSegmentator_part3_cardiac_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": {
+     "sha": "189010ac67fec3f1704df7547306d0067eabaaf620e0a46a1bdd183afa0800e4",
+     "size": 251268859
+    },
+    "Dataset293_TotalSegmentator_part3_cardiac_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/plans.json": {
+     "sha": "a048b27bfe30ca72a7a76f16cc5145ecc15f28911c6897793b93e6bea4b0e4a3",
+     "size": 11184
+    }
+   }
+  },
+  {
+   "file": "Dataset294_TotalSegmentator_part4_muscles_1559subj.zip",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset294_TotalSegmentator_part4_muscles_1559subj.zip",
+   "sha": "e28029d73a3f0cbb3dd21b86c42725262533dc28da22a522d77f8df2a4c87036",
+   "size": 233625081,
+   "members": {
+    "Dataset294_TotalSegmentator_part4_muscles_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/dataset.json": {
+     "sha": "3c0002bc06677197f1597a5143ccfebd556508563edd9282a46f057d5a0d5965",
+     "size": 1028
+    },
+    "Dataset294_TotalSegmentator_part4_muscles_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": {
+     "sha": "655eb40de03aa3de7348b69d7569a1cc3a2dc7969a11c0d60a7331e07df11c28",
+     "size": 251633339
+    },
+    "Dataset294_TotalSegmentator_part4_muscles_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/plans.json": {
+     "sha": "63c9175c2f3fdff5e67ae55ea56250fb44ba53034335f1781081da9b9bdea709",
+     "size": 11185
+    }
+   }
+  },
+  {
+   "file": "Dataset295_TotalSegmentator_part5_ribs_1559subj.zip",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset295_TotalSegmentator_part5_ribs_1559subj.zip",
+   "sha": "95f208a7da99cd4671c94a1025d95d95cc58b33adcf053a287a8b46dc91edb5e",
+   "size": 234016576,
+   "members": {
+    "Dataset295_TotalSegmentator_part5_ribs_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/dataset.json": {
+     "sha": "71228770dbcb9d303e6943dd1017b19346857b3fbc30e912dba30a704d1ac8f6",
+     "size": 1039
+    },
+    "Dataset295_TotalSegmentator_part5_ribs_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": {
+     "sha": "a674364c60b304fbd56feccdd95f8d0fe0c45a5bfa1ef25815516e4dde04d3fc",
+     "size": 251846011
+    },
+    "Dataset295_TotalSegmentator_part5_ribs_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/plans.json": {
+     "sha": "241fa585e763462a7f4ab593d34e466a58cbce17c87b64d260a7ee5010416132",
+     "size": 11184
+    }
+   }
+  },
+  {
+   "file": "Dataset298_TotalSegmentator_total_6mm_1559subj.zip",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset298_TotalSegmentator_total_6mm_1559subj.zip",
+   "sha": "b1832acde46c0f76cc9aba599e49e986c21c94e522ade4d920602b227e9d6c63",
+   "size": 134827240,
+   "members": {
+    "Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/dataset.json": {
+     "sha": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+     "size": 3796
+    },
+    "Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": {
+     "sha": "3489323a4b759506ab46b489eb78b72142f2143aea6e6d828604d754bd7a9270",
+     "size": 164951587
+    },
+    "Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/plans.json": {
+     "sha": "bfd9ab6cfc0e094ced3aff7d7ad23e00e4d50376110b9fdfce0fbca5564c8ca8",
+     "size": 6898
+    }
+   }
+  }
+ ]
+}
