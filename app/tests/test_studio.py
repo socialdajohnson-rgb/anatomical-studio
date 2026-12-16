@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 import pydicom
@@ -183,6 +184,26 @@ class Surfaces(unittest.TestCase):
 
 
 class Naming(unittest.TestCase):
+
+    def test_mac_results_avoid_icloud_documents(self):
+        with mock.patch.object(studio, 'DARWIN', True):
+            self.assertEqual(studio.default_out(), Path.home() / 'Anatomical Studio')
+
+    def test_mac_dialog_flow(self):
+        sys.path.insert(0, str(APP / 'mac'))
+        import dialogs
+        answers = iter(['Test', 'Open viewer'])
+        opened = []
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / 'out'
+            (out / 'Demo-1').mkdir(parents=True)
+            (out / 'Demo-1' / 'Demo viewer.html').write_text('x')
+            with mock.patch.object(dialogs, 'dialog', lambda *a: next(answers)), \
+                    mock.patch.object(studio, 'main', lambda argv: out / 'Demo-1') as _, \
+                    mock.patch.object(dialogs.subprocess, 'run', lambda cmd, **k: opened.append(cmd)):
+                dialogs.main()
+        self.assertEqual(opened[0][0], '/usr/bin/open')
+        self.assertTrue(str(opened[0][1]).endswith('Demo viewer.html'))
 
     def test_case_info_validates(self):
         with tempfile.TemporaryDirectory() as d:

@@ -64,7 +64,8 @@ the six TotalSegmentator model archives from its GitHub release. Every file is c
 SHA-256 hash in `locks/` before use. Offline install from local copies:
 `./studio.sh setup --wheels DIR --models-from WEIGHTS_DIR`.
 
-macOS: double-click `Start.command`. It asks before downloading, then shows dialogs.
+macOS: see **[INSTALL-MAC.md](INSTALL-MAC.md)** for step-by-step instructions (unzip, allow the
+unsigned launcher once, double-click `Start.command`). It asks before downloading, then shows dialogs.
 
 Check the result with `./studio.sh doctor`.
 
@@ -76,7 +77,8 @@ Check the result with `./studio.sh doctor`.
 ./studio.sh build ~/CT/disc --series 3 --name Chest
 ```
 
-Results appear in `~/Documents/Anatomical Studio/<name>-<date>/` (change with `--out`):
+Results appear in `~/Documents/Anatomical Studio/<name>-<date>/` on Linux and in
+`~/Anatomical Studio/<name>-<date>/` on macOS, away from iCloud-synced Documents (change with `--out`):
 
 ```
 Chest viewer.html     open in your browser
@@ -123,8 +125,8 @@ Bone presets). **Save image** saves a PNG.
 
 ## Platform status (0.9.0)
 
-- **Linux x86_64**: tested end to end on nine public CT scans (head, chest, breast, abdomen,
-  male and female pelvis, arms, legs) plus fabricated data. The online setup path (downloads)
+- **Linux x86_64**: tested end to end on nine public CT scans (chest, breast, abdomen, male
+  and female pelvis, arms raised with head and skull, legs and feet) plus fabricated data. The online setup path (downloads)
   uses the same pinned hashes as the tested offline install, but was not run for this release.
 - **macOS arm64**: the launcher, dialogs, pinned packages and sandbox profile are included but
   **have not been run on a Mac**. Treat it as a preview.

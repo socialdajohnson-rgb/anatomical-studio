@@ -5,6 +5,8 @@
 First combined release.
 
 - One command for any CT folder: `studio.sh list | build | demo | rebuild | doctor`.
+- macOS (Apple silicon, preview): double-click `Start.command`; step-by-step guide in
+  `INSTALL-MAC.md`. Results go to `~/Anatomical Studio`, outside iCloud-synced Documents.
 - Any body region: 117 TotalSegmentator structures, plus unlabelled bone and a skin outline that
   keeps separate limbs and drops the scanner table.
 - Offline 3D viewer (single HTML file) with body-system and per-structure visibility and opacity,

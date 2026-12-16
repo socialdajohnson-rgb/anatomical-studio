@@ -75,6 +75,9 @@ def default_home():
 
 
 def default_out():
+    # macOS: the home folder itself, because iCloud "Desktop & Documents" would upload ~/Documents.
+    if DARWIN:
+        return Path.home() / 'Anatomical Studio'
     docs = Path.home() / 'Documents'
     return (docs if docs.is_dir() else Path.home()) / 'Anatomical Studio'
 
