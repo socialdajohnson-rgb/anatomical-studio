@@ -50,8 +50,12 @@ def stage_import(run):
     import local_planes
     from series_gate import gate
     from voxel_frame import make_affine
-    if run.name.split('.')[1] == 'A1':
+    case = run.name.split('.')[1]
+    if case == 'A1':
         raw, headers, manifest = _a1_series()
+    elif case in ('B1', 'T1'):
+        import fetch_series  # verified private copy: per-object hashes, listing, identity, geometry
+        raw, headers, manifest, _ = fetch_series.series(case)
     else:
         files = sorted((run / '00-source' / 'dicom').glob('*.dcm'))
         raw = [f.read_bytes() for f in files]
