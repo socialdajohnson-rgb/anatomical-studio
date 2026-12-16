@@ -53,7 +53,7 @@ def stage_import(run):
     case = run.name.split('.')[1]
     if case == 'A1':
         raw, headers, manifest = _a1_series()
-    elif case in ('B1', 'T1'):
+    elif case in ('B1', 'T1', 'H1', 'R1', 'P1', 'P2', 'L1', 'U1'):
         import fetch_series  # verified private copy: per-object hashes, listing, identity, geometry
         raw, headers, manifest, _ = fetch_series.series(case)
     else:

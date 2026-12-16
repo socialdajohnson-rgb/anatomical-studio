@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Full-anatomy scene for one case: every segmented structure as its own object, the body
 # outline, and three sliding section planes showing the CT inside.
-# Usage: bash tools/run_anatomy.sh CASE    (S1 synthetic; A1, B1, T1 public)
+# Usage: bash tools/run_anatomy.sh CASE    (S1 synthetic; A1 and the fetch_series.py cases public)
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
 case_id=${1:?usage: run_anatomy.sh CASE}
 case "$case_id" in
     S1) engine=truth ;;
-    A1|B1|T1) engine=totalseg ;;   # B1 abdomen, T1 chest: unscored development runs
+    A1|B1|T1|H1|R1|P1|P2|L1|U1) engine=totalseg ;;   # all but A1: unscored development runs (fetch_series.py)
     *) echo "case $case_id is not enabled" >&2; exit 2 ;;
 esac
 python3 tools/storage.py --extra-bytes 17179869184 >/dev/null

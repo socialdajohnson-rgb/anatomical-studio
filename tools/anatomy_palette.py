@@ -17,7 +17,15 @@ TISSUES = (('Air', -1024, (.02, .02, .03)), ('Lung', -900, (.50, .64, .78)),
            ('Bone and dense calcium', 400, (.95, .93, .85)))
 SOURCE = {'S1': 'Synthetic case S1: fabricated shapes, not anatomy.',
           'A1': ('TCIA Pancreas-CT v2 (CC BY 3.0), one public subject. Contrast-enhanced abdominal CT, '
-                 'portal-venous phase. Roth H. et al. (2016), doi:10.7937/K9/TCIA.2016.tNB1kqBU.')}
+                 'portal-venous phase. Roth H. et al. (2016), doi:10.7937/K9/TCIA.2016.tNB1kqBU.'),
+          'B1': 'TCIA Pancreas-CT v2 (CC BY 3.0), a second public subject. Abdominal CT. doi:10.7937/K9/TCIA.2016.tNB1kqBU.',
+          'T1': 'TCIA LIDC-IDRI (CC BY 3.0), one public subject. Chest CT. doi:10.7937/K9/TCIA.2015.LO9QL9SX.',
+          'H1': 'TCIA CMB-LCA (CC BY 4.0), one public subject. Head CT. doi:10.7937/3cx3-s132.',
+          'R1': 'TCIA ACRIN-FLT-Breast (CC BY 3.0), one public subject. Chest CT from PET/CT. doi:10.7937/K9/TCIA.2017.ol20zmxg.',
+          'P1': 'TCIA TCGA-PRAD (CC BY 3.0), one public subject. Male pelvis CT. doi:10.7937/K9/TCIA.2016.YXOGLM4Y.',
+          'P2': 'TCIA CPTAC-UCEC (CC BY 4.0), one public subject. Female pelvis CT. doi:10.7937/K9/TCIA.2018.3R3JUISW.',
+          'L1': 'TCIA CMB-MEL (CC BY 4.0), one public subject. Legs CT from whole-body PET/CT. doi:10.7937/gwsp-wh72.',
+          'U1': 'TCIA Soft-tissue-Sarcoma (CC BY 3.0), one public subject. Arm CT from PET/CT. doi:10.7937/K9/TCIA.2015.7GO2GSKS.'}
 _ORGANS = {
     'liver': (.50, .17, .13), 'spleen': (.47, .16, .30), 'kidney_left': (.74, .33, .27),
     'kidney_right': (.74, .33, .27), 'kidney_cyst_left': (.55, .78, .86), 'kidney_cyst_right': (.55, .78, .86),
@@ -27,6 +35,7 @@ _ORGANS = {
     'adrenal_gland_left': (.95, .78, .28), 'adrenal_gland_right': (.95, .78, .28),
     'thyroid_gland': (.70, .28, .38), 'trachea': (.68, .80, .85), 'brain': (.90, .74, .74),
     'spinal_cord': (.96, .90, .58), 'heart': (.68, .18, .22), 'body': (.88, .70, .60),
+    'bone_unlabelled': (.86, .82, .70),
 }
 
 
@@ -45,7 +54,7 @@ def group(name):
         return 'Interior detail'
     if name == 'body':
         return 'Skin and body outline'
-    if re.match(r'(vertebrae|rib)_|sternum|costal|hip_|sacrum|femur|humerus|scapula|clavicula|skull', name):
+    if re.match(r'(vertebrae|rib)_|sternum|costal|hip_|sacrum|femur|humerus|scapula|clavicula|skull|bone_', name):
         return 'Skeletal system'
     if re.match(r'autochthon|iliopsoas|gluteus', name):
         return 'Muscular system'
@@ -86,5 +95,7 @@ def pretty(name):
     if '__' in name:
         organ, kind = name.split('__')
         return f'{pretty(organ)} · {KINDS[kind][0]}'
+    if name == 'bone_unlabelled':
+        return 'Bone and dense tissue (unlabelled)'
     text = name.replace('vertebrae_', 'vertebra ').replace('_', ' ')
     return text[0].upper() + text[1:]

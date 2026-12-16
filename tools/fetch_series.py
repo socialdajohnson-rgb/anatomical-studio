@@ -46,6 +46,23 @@ SOURCES = {
                citation='Armato S.G. III et al. (2015) Data From LIDC-IDRI. The Cancer Imaging '
                         'Archive. https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX'),
 }
+# Further regions (15 December): any open-licence (CC BY, not NC) adult CT from the pinned catalog,
+# matched on body part or protocol text, chosen by the same seeded order. Never fdg_pet_ct_lesions
+# (reserved C) or the pancreas_ct pool. Contents beyond the catalog text are unknown until run.
+REGIONS = {
+    'H1': ('Head', 'cmb_%', r'^HEAD \|', (100, 400), None),
+    'R1': ('Breast (female chest)', 'acrin_flt_breast', r'^BREAST \|', (80, 400), 'F'),
+    'P1': ('Male pelvis', 'tcga_prad', r'^PROSTATE \|', (80, 400), 'M'),
+    'P2': ('Female pelvis', 'cptac_ucec', r'^PELVIS \|', (60, 400), 'F'),
+    'L1': ('Legs, possibly feet', 'cmb_mel', r'\| CT (SLICES )?LEGS\b', (200, 400), None),
+    'U1': ('Arm, possibly hand', 'soft_tissue_sarcoma', r'- ARMS -', (100, 400), None),
+}
+for _case, (_region, _col, _rx, _img, _sex) in REGIONS.items():
+    SOURCES[_case] = dict(pool='AB', collection=_col, pattern=_rx, images=_img, sex=_sex, region=_region,
+                          licence='CC BY', doi=None, citation=None)
+ADULT = ("(PatientAge IS NULL OR PatientAge = '' OR (regexp_matches(PatientAge, '^[0-9]{3}Y$') "
+         "AND CAST(substr(PatientAge, 1, 3) AS INT) >= 18))")
+EXCLUDE = 'SCOUT|TOPO|LOCALI|MIP|MPR|SAG|COR|REFORMAT|DOSE|RANGE'
 
 
 def paths(case):
@@ -81,6 +98,28 @@ def plan(case):
             require(len(found) == 1, 'catalog_membership')
             rec = dict(rank=pick['rank'], series=pick['series'], study=pick['study'],
                        subject=pick['subject'], images=pick['images'], bytes=pick['bytes'])
+        elif case != 'T1':
+            lo, hi = src['images']
+            found = db.execute(f"""
+                SELECT crdc_series_uuid, series_aws_url, series_size_MB, SeriesInstanceUID,
+                       StudyInstanceUID, PatientID, instanceCount, collection_id, source_DOI, license_short_name
+                FROM read_parquet(?) WHERE collection_id LIKE ? AND Modality='CT' AND analysis_result_id IS NULL
+                  AND aws_bucket='idc-open-data' AND license_short_name LIKE 'CC BY %'
+                  AND license_short_name NOT LIKE '%NC%' AND collection_id NOT IN ('fdg_pet_ct_lesions', 'pancreas_ct')
+                  AND TransferSyntaxUID IN ('1.2.840.10008.1.2', '1.2.840.10008.1.2.1')
+                  AND instanceCount BETWEEN ? AND ? AND series_size_MB * 1000000 <= ? AND {ADULT}
+                  AND (? IS NULL OR PatientSex = ?)
+                  AND regexp_matches(upper(coalesce(BodyPartExamined, '')) || ' | ' || upper(coalesce(SeriesDescription, ''))
+                                     || ' | ' || upper(coalesce(StudyDescription, '')), ?)
+                  AND NOT regexp_matches(upper(coalesce(SeriesDescription, '')), '{EXCLUDE}')
+                ORDER BY sha256(? || ? || SeriesInstanceUID) LIMIT 1""",
+                [str(INDEX), src['collection'], lo, hi, 250 * MIB, src['sex'], src['sex'], src['pattern'],
+                 SEED, case]).fetchall()
+            require(len(found) == 1, 'no_candidate')
+            _, _, _, series, study, subject, images, collection, doi, licence = found[0]
+            rec = dict(rank=1, series=series, study=study, subject=subject, images=images)
+            src = dict(src, collection=collection, doi=doi, licence=licence,
+                       citation=f'TCIA collection {collection}, https://doi.org/{doi}')
         else:
             found = db.execute("""
                 WITH ct AS (SELECT * FROM read_parquet(?) WHERE collection_id=? AND Modality='CT'
@@ -104,7 +143,8 @@ def plan(case):
         if case == 'B1':
             require(total == rec['bytes'], 'catalog_size')
         rec.update(bytes=total, prefix=prefix + '/', case=case, pool=src['pool'], collection=src['collection'],
-                   doi=src['doi'], licence=src['licence'], citation=src['citation'])
+                   doi=src['doi'], licence=src['licence'], citation=src['citation'],
+                   region=src.get('region'))
         require(__import__('re').fullmatch(UUID, prefix) and url == f's3://idc-open-data/{prefix}/*',
                 'catalog_location')
         require(total <= LIMITS[src['pool']] and 2 <= rec['images'] <= 500, 'plan_limits')

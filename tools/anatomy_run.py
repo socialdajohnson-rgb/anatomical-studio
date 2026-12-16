@@ -28,17 +28,47 @@ def _save(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
 
 
-def body_outline(hu):
-    """Largest connected region above -500 HU, holes filled slice by slice (gas, lungs)."""
+BONE_HU = 250  # unlabelled dense tissue: bone the model has no class for (hands, feet, skull parts)
+BONE_LABEL = 200  # label index for it; the model's own classes stop at 117
+MIN_PART_ML = 30  # separate body parts (a second leg, an arm) at least this large are kept
+
+
+def body_outline(hu, spacing_xyz):
+    """Body regions above -500 HU, holes filled slice by slice (gas, lungs).
+
+    The largest connected region is the body. Further regions are kept when they are at
+    least MIN_PART_ML and mostly soft tissue (-200..200 HU), so both legs, both feet or an
+    arm held apart from the trunk stay; the scanner table is thin and is not soft tissue.
+    """
     mask = hu > BODY_HU
     lab, n = ndimage.label(mask, SIX)
     if n == 0:
         raise ValueError('no body found')
     sizes = np.bincount(lab.ravel())[1:]
-    mask = lab == (int(np.argmax(sizes)) + 1)
+    voxel_ml = float(np.prod(spacing_xyz)) / 1000
+    soft = np.bincount(lab.ravel(), weights=((hu > -200) & (hu < 200)).ravel())[1:]
+    keep = [int(np.argmax(sizes)) + 1]
+    keep += [i + 1 for i in range(n) if i + 1 != keep[0] and sizes[i] * voxel_ml >= MIN_PART_ML
+             and soft[i] >= .5 * sizes[i]]
+    mask = np.isin(lab, keep)
     for k in range(mask.shape[0]):
         mask[k] = ndimage.binary_fill_holes(mask[k])
     return mask
+
+
+def unlabelled_bone(hu, labels, body, spacing_xyz, min_ml=1.0):
+    """Dense tissue (>= BONE_HU) inside the body that no model class covers.
+
+    Labelled structures are dilated by two voxels first, so their own edges and contrast-filled
+    vessels or organs the model did name are not repeated. Parts under min_ml are dropped.
+    """
+    dense = (hu >= BONE_HU) & body & ~ndimage.binary_dilation(labels > 0, SIX, iterations=2)
+    dense = ndimage.binary_closing(dense, SIX)
+    lab, n = ndimage.label(dense, SIX)
+    if n == 0:
+        return dense
+    sizes = np.bincount(lab.ravel())[1:] * float(np.prod(spacing_xyz)) / 1000
+    return np.isin(lab, [i + 1 for i in range(n) if sizes[i] >= min_ml])
 
 
 def stage_segment(run, engine):
@@ -57,9 +87,16 @@ def stage_segment(run, engine):
         raise ValueError(engine)
     dest = run / '02-segment'
     dest.mkdir()
+    spacing = info['spacing_xyz']
+    body = body_outline(hu, spacing)
+    if engine == 'totalseg':
+        extra = unlabelled_bone(hu, labels, body, spacing)
+        if extra.any():
+            labels[extra] = BONE_LABEL
+            table = dict(table, **{BONE_LABEL: 'bone_unlabelled'})
     present = {int(i): table[int(i)] for i in np.unique(labels) if i}
     np.save(dest / 'labels.npy', labels)
-    np.save(dest / 'body.npy', body_outline(hu))
+    np.save(dest / 'body.npy', body)
     _save(dest / 'labels.json', dict(engine=engine, table={str(k): v for k, v in present.items()},
                                      not_found=sorted(set(table.values()) - set(present.values()))))
     return dict(engine=engine, structures=len(present))
