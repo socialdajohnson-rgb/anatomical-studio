@@ -38,4 +38,4 @@ mkdir -p "$DIST"
 rm -f "$DIST/$NAME.zip"
 (cd "$work" && TZ=UTC find "$NAME" -exec touch -d '2026-12-16 00:00:00' {} + && \
     LC_ALL=C find "$NAME" -type f | LC_ALL=C sort | zip -q -X -@ "$DIST/$NAME.zip")
-sha256sum "$DIST/$NAME.zip" | tee "$DIST/$NAME.zip.sha256"
+(cd "$DIST" && sha256sum "$NAME.zip" | tee "$NAME.zip.sha256")
