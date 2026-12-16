@@ -17,5 +17,7 @@
 
 10. **Pipeline first, 15 December.** [AS-628](../evidence/AS-628.md) supersedes AS-032 reserve targets. Codex reads replies, picks the next useful result, organizes files and verifies integration. Give Opus coherent engineering problems. Leave it idle when no such work exists. Keep the hourly check and verified quota recovery.
 
+11. **No face removal, 15 December.** Alex decided that the pipeline does not deface scans: the product is for a person viewing their own data. Public pilot scans that include a face are processed unchanged. Their outputs stay local, are never shared and are not used to identify anyone, under TCIA terms. Unlabelled bone and separate limbs are kept so that any body region renders.
+
 ## Later
 Small-model selection for the on-device guide, setup on other hardware, interactive styling, offline usability study and privacy tests. Wider CT coverage, MRI or autonomous development need separate scoping. Medical interpretation is outside this product.
