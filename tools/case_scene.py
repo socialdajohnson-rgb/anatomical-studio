@@ -28,6 +28,7 @@ meshes = json.loads((run / '04-meshes' / 'meshes.json').read_text())['meshes']
 frame = json.loads((run / '01-import' / 'import.json').read_text())
 overlay_meta = json.loads((run / '05-overlays' / 'overlays.json').read_text())
 truth_path = run / '00-source' / 'truth.json'
+missing = json.loads((run / '02-segment' / 'segment.json').read_text()).get('missing', [])
 CASE = run.name.split('.')[1] if run.name.count('.') else 'case'
 COLL = ('Structures', 'Source meshes', 'Scan overlays', 'Scan frame', 'Studio')
 
@@ -148,6 +149,7 @@ def build():
         groups['Scan overlays'].objects.link(obj)
     studio(scene, groups['Studio'])
     scene['case'] = CASE
+    scene['missing'] = ', '.join(missing) or 'none'  # not found by segmentation; never filled in
     scene['note'] = ('Pipeline output. Shapes are estimates from segmentation, provisional until reviewed. '
                      'Not for diagnosis.')
     out.mkdir()
@@ -205,7 +207,8 @@ def verify():
     require(not bpy.data.libraries and not bpy.data.texts, 'unexpected external file or script')
     names = [r['object'] for r in meshes]
     require(sorted(o.name for o in bpy.data.collections['Structures'].objects) == sorted(names), 'structure set')
-    result = dict(case=CASE, structures={}, checks={})
+    result = dict(case=CASE, structures={}, checks={}, missing=missing)
+    require(bpy.context.scene['missing'] == (', '.join(missing) or 'none'), 'missing flag lost')
     worst = 0.0
     for rec in meshes:
         shown, source = objects[rec['object']], objects['Source ' + rec['object']]

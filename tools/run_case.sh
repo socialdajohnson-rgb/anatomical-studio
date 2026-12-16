@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # One command per case: DICOM series -> scan -> labels -> Slicer masks -> raw meshes ->
 # editable Blender scene with overlays -> reopen verification -> preview renders.
-# Usage: bash tools/run_case.sh CASE [ENGINE]     e.g. bash tools/run_case.sh S1
+# Usage: bash tools/run_case.sh CASE [ENGINE [partial]]     e.g. bash tools/run_case.sh S1
+# 'partial' (development only) builds the scene from the structures found, records the
+# missing ones, and still ends INCOMPLETE with exit status 3.
 # Every run gets a fresh runs/case.CASE.XXXXXX folder and fresh, network-isolated processes.
 set -euo pipefail
 umask 077
@@ -49,7 +51,7 @@ stages=(source import segment masks meshes overlays)
 [[ $case_id == A1 ]] && stages=("${stages[@]:1}")  # A1 is read from its verified local copy
 for name in "${stages[@]}"; do
     extra=(); args=()
-    [[ $name == segment ]] && { extra=("${seg[@]}"); args=("$engine"); }
+    [[ $name == segment ]] && { extra=("${seg[@]}"); args=("$engine" ${3:+"$3"}); }
     run=("${py[@]}")
     # DICOM reading uses the verified metadata env (pydicom, DuckDB index), as AS-126 set up.
     [[ $name == import ]] && run=("$PWD/.venv/meta/bin/python" -I -B "$PWD/tools/case_run.py")
@@ -61,4 +63,9 @@ name=build;  step "${bl[@]}" --python-exit-code 1 --python "$PWD/tools/case_scen
 for name in verify render; do
     step "${bl[@]}" "$out/06-scene/Case-$case_id.blend" --python-exit-code 1 --python "$PWD/tools/case_scene.py" -- "$name" "$out"
 done
+missing=$(python3 -c "import json,sys; print(', '.join(json.load(open(sys.argv[1]))['missing']))" "$out/02-segment/segment.json")
+if [[ -n $missing ]]; then
+    echo "INCOMPLETE | $case_id | not found by segmentation: $missing | scene built for inspection only | $out/06-scene"
+    exit 3
+fi
 echo "PASS | $case_id | editable scene built, reopened, verified and rendered | $out/06-scene"

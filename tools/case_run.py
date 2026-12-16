@@ -111,7 +111,7 @@ def _scan(run):
     return nib.Nifti1Image(volume.transpose(2, 1, 0), np.array(info['xyz_to_ras'])), info
 
 
-def stage_segment(run, engine):
+def stage_segment(run, engine, partial=False):
     import nibabel as nib
     img, info = _scan(run)
     shape = tuple(info['shape_zyx'])
@@ -136,10 +136,12 @@ def stage_segment(run, engine):
     dest = run / '02-segment'
     dest.mkdir()
     nib.save(nib.Nifti1Image(labels.transpose(2, 1, 0), img.affine), dest / 'labels.nii.gz')
-    _save(dest / 'segment.json', dict(engine=engine, labels=list(LABELS), voxels=counts))
     empty = [k for k, n in counts.items() if n == 0]
-    if empty:
+    _save(dest / 'segment.json', dict(engine=engine, labels=list(LABELS), voxels=counts, missing=empty))
+    if empty and not partial:
         raise ValueError(f'empty segmentation for {empty}')
+    if len(empty) == len(LABELS):
+        raise ValueError('nothing segmented')
     return dict(engine=engine, voxels=counts)
 
 
@@ -172,7 +174,9 @@ def stage_masks(run):
     if not np.allclose(lab.affine, img.affine, rtol=0, atol=1e-5):
         raise ValueError('label frame differs from scan frame')
     labels = np.asarray(lab.dataobj).transpose(2, 1, 0)
-    segments = [(name, COLOURS[name], labels == value) for value, name in enumerate(LABELS, 1)]
+    # Missing structures stay missing: they are recorded, never filled in.
+    segments = [(name, COLOURS[name], labels == value) for value, name in enumerate(LABELS, 1)
+                if (labels == value).any()]
     dest = run / '03-masks'
     dest.mkdir()
     path = dest / 'Segmentation.seg.nrrd'
@@ -254,8 +258,8 @@ def stage_overlays(run):
     vol = np.asarray(img.dataobj, dtype=np.float32).transpose(2, 1, 0)
     labels = np.asarray(nib.load(run / '02-segment' / 'labels.nii.gz').dataobj).transpose(2, 1, 0)
     kk, rr, _ = [int(round((a.min() + a.max()) / 2)) for a in np.nonzero(labels)]
-    # Sagittal through the first structure (left kidney), so all three planes cut tissue.
-    cc = int(round(np.nonzero(labels == 1)[2].mean()))
+    # Sagittal through the first structure found (normally the left kidney), so all planes cut tissue.
+    cc = int(round(np.nonzero(labels == labels[labels > 0].min())[2].mean()))
     Z, Y, X = vol.shape
     ras = np.array(info['xyz_to_ras'])
 
@@ -287,7 +291,7 @@ def main():
     stage, run = sys.argv[1], Path(sys.argv[2]).resolve()
     t = time.monotonic()
     if stage == 'segment':
-        out = stage_segment(run, sys.argv[3])
+        out = stage_segment(run, sys.argv[3], sys.argv[4:] == ['partial'])
     else:
         out = dict(source=stage_source, import_=stage_import, masks=stage_masks, meshes=stage_meshes,
                    overlays=stage_overlays)[stage.replace('import', 'import_')](run)
