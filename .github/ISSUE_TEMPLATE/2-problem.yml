@@ -1,0 +1,32 @@
+name: Something went wrong
+description: A crash, an error message, a scan that was refused, or a shape that looks wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Describe the problem in words. Please do **not** attach your scan, screenshots or renders of it, or `report.json` from your own scan. If you can, try `studio.sh demo` (made-up test shapes) and tell us if that works.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Include any error message.
+    validations:
+      required: true
+  - type: input
+    id: scan
+    attributes:
+      label: Rough description of the scan (optional)
+      description: "For example: chest CT, about 300 slices, 1 mm. No dates, names or hospital."
+  - type: input
+    id: system
+    attributes:
+      label: Computer and version
+      description: "For example: Ubuntu 24.04 / macOS 15 on M2, Anatomical Studio 0.9.0, Blender 4.2. The output of `studio.sh doctor` helps."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have not included any scan, scan screenshot, name or health information.
+          required: true

@@ -40,6 +40,13 @@ one extra "unlabelled bone" object, and the skin outline is built for every scan
 - Names, IDs, dates and other header fields are never copied to the results. Faces are not
   removed: it is your own scan, for your own use.
 
+This is a hobby project, designed for privacy but not an audited security system: read
+[PRIVACY.md](PRIVACY.md) for what it does and doesn't protect.
+
+New to all this? The plain-language guide, including how to let an AI assistant (Claude or
+Codex) do the setup, is at
+<https://github.com/socialdajohnson-rgb/anatomical-studio/blob/main/GETTING-STARTED.md>.
+
 ## Requirements
 
 | | Linux (tested) | macOS (untested, see below) |
@@ -130,6 +137,12 @@ Bone presets). **Save image** saves a PNG.
   uses the same pinned hashes as the tested offline install, but was not run for this release.
 - **macOS arm64**: the launcher, dialogs, pinned packages and sandbox profile are included but
   **have not been run on a Mac**. Treat it as a preview.
+
+## Help, feedback and ideas
+
+Input and collaboration are very welcome, from patients, carers, clinicians, artists and
+developers alike: <https://github.com/socialdajohnson-rgb/anatomical-studio/issues>. GitHub is
+public, so never post your scan, screenshots of it or health details.
 
 ## Credits and licences
 

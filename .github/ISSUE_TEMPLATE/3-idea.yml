@@ -1,0 +1,20 @@
+name: Idea or suggestion
+description: A feature, a better way to explain something, or anything that would make this nicer to use.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas from everyone are welcome: patients, carers, clinicians, artists, teachers and developers alike.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like, and how would it help you or others?
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: You are mainly a... (optional)
+      options: ["Patient or carer", "Clinician or radiographer", "Artist or designer", "Teacher or student", "Developer", "Other"]

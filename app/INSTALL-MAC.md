@@ -116,6 +116,15 @@ open it to show single structures. **Save image** saves a picture.
 | No Blender scene | Install Blender 4.2 or later in Applications. The viewer is complete without it. |
 | Viewer page is blank | Use a current browser with hardware acceleration on. |
 
+## Getting help
+
+An AI assistant such as Claude or Codex can walk you through these steps; the
+[getting started guide](https://github.com/socialdajohnson-rgb/anatomical-studio/blob/main/GETTING-STARTED.md#install-with-claude-or-codex)
+has a ready-made message to paste in. Keep the assistant away from your scan files: what it reads
+is sent to its company's servers. Questions and feedback are welcome on the
+[project's issues page](https://github.com/socialdajohnson-rgb/anatomical-studio/issues)
+(public: never post your scan or health details). Privacy details: [PRIVACY.md](PRIVACY.md).
+
 ## Removing it
 
 Move the `AnatomicalStudio-0.9.0` folder and

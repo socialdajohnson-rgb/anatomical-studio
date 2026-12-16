@@ -1,18 +1,67 @@
 # Anatomical Studio
 
-Turn a CT scan into an interactive 3D model you can explore on your own computer: an offline
-browser viewer and an editable Blender scene, built locally with no network access while your
-scan is processed.
+**Turn your CT scan into an interactive 3D model you can explore, on your own computer.**
 
-> **Not a medical device.** The shapes are automatic estimates made by a segmentation model. They
-> can miss or mislabel structures. Never use them for diagnosis or any medical decision.
+![Anatomical Studio in action: fading the skin, adjusting body systems, slicing through the CT and naming structures](docs/media/anatomical-studio-demo.gif)
 
-## Use it
+Spin your own anatomy around, fade the skin, show or hide bones, organs and blood vessels, and
+slice through the real scan, all in your web browser, without the internet. Artists can also
+open the result in Blender.
 
-The app lives in **[`app/`](app/)**.
+> **For curiosity, learning and art. Not a medical device.** The 3D shapes are made
+> automatically and can be wrong or incomplete. Never use them for health decisions.
 
-- **Linux:** [app/README.md](app/README.md) (setup, commands, supported scans, troubleshooting)
-- **macOS (Apple silicon, preview):** [app/INSTALL-MAC.md](app/INSTALL-MAC.md)
+## New here? Start with the plain-language guide
+
+**[Getting started →](GETTING-STARTED.md)**: no GitHub or coding knowledge needed. It covers
+getting a copy of your scan, downloading, installing (or letting an AI assistant like
+Claude or Codex install it for you), and exploring your model.
+
+| | |
+|---|---|
+| **Download** | [AnatomicalStudio-0.9.0.zip](https://github.com/socialdajohnson-rgb/anatomical-studio/releases/download/v0.9.0/AnatomicalStudio-0.9.0.zip) (no account needed) · [all releases](https://github.com/socialdajohnson-rgb/anatomical-studio/releases) |
+| **Mac** (Apple silicon) | [Mac install guide](app/INSTALL-MAC.md): double-click to install. *Preview: not yet tested on a real Mac.* |
+| **Linux** | [Linux guide](app/README.md): three commands |
+| **Windows** | Not yet. [Help wanted!](CONTRIBUTING.md) |
+| **Cost** | Free and open source |
+
+## Privacy, honestly
+
+Your scan **never leaves your computer**: no upload, no account, no tracking. Every step that
+reads your scan runs in a sandbox with **no internet access**, and the results carry **no names,
+IDs or dates** from the scan records.
+
+This is a **hobby project made by someone with an interest in the patient community**. It is
+designed for privacy, but it is **not a high-end, audited security system**. Please read
+[the privacy notes](app/PRIVACY.md) to understand what it does and doesn't protect.
+
+## Get involved
+
+**Input and collaboration are heavily encouraged!** Whether you're a patient, carer, clinician,
+artist, teacher or developer, your feedback, ideas and help are welcome. You don't need to code:
+telling us what was confusing helps a lot. See [CONTRIBUTING.md](CONTRIBUTING.md), or open an
+[issue](https://github.com/socialdajohnson-rgb/anatomical-studio/issues/new/choose).
+
+*Please never post your scan, screenshots of it, or health details on GitHub. It's public.*
+
+---
+
+## How it works
+
+1. Reads one CT series from a folder of DICOM files (for example, a copied hospital disc) and
+   checks it.
+2. Finds up to 117 structures (organs, bones, vessels, muscles) with
+   [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) on the CPU, plus the skin
+   outline and any unlabelled bone.
+3. Builds smooth 3D surfaces in true position and scale, and section planes that show the CT.
+4. Writes a single-file offline viewer and, if Blender is installed, an editable Blender scene,
+   then reopens it to check it.
+
+Tested on nine public CT scans covering the chest, breast, abdomen, male and female pelvis, arms
+with head, and legs and feet: see [evidence/release-0.9.0.md](evidence/release-0.9.0.md) and
+[app/docs/ENGINEERING.md](app/docs/ENGINEERING.md).
+
+## For developers
 
 ```bash
 cd app
@@ -21,44 +70,26 @@ cd app
 ./studio.sh build ~/CT/disc --series 3 --name Chest
 ```
 
-Each build gives `<name> viewer.html` (open in a browser), `<name>.blend` (open in Blender, if
-installed) and `report.json`. A sample viewer with fabricated shapes is in the release zip under
-`examples/`.
-
-## What it does
-
-1. Reads one CT series from a folder of DICOM files and checks its geometry.
-2. Segments up to 117 structures with [TotalSegmentator](https://github.com/wasserth/TotalSegmentator)
-   on the CPU, plus a skin outline and unlabelled bone.
-3. Builds smooth surfaces in true patient position and scale, intensity layers and CT section planes.
-4. Writes a single-file offline viewer and a Blender scene, then reopens the scene to verify it.
-
-Every stage that touches the scan runs in a sandbox without network access (bubblewrap on Linux,
-`sandbox-exec` on macOS) and refuses to run if it can still reach a network. No names, IDs or dates
-from the scan are copied to the outputs. Tested on nine public CT scans covering chest, breast,
-abdomen, both pelvises, arms with head, and legs: see [evidence/release-0.9.0.md](evidence/release-0.9.0.md)
-and [app/docs/ENGINEERING.md](app/docs/ENGINEERING.md).
-
-## Repository layout
-
 | Path | Contents |
 |---|---|
 | `app/` | The application: code, installer, locks, tests, docs |
 | `evidence/` | Test and review records for each piece of work |
 | `plan/` | Plan, decisions and case-selection rules |
 | `tasks/`, `checks/`, `tools/`, `pipeline/` | Development history: work orders, checks and earlier pipeline tools |
-| `agents/`, `skills/`, `ops/` | The AI-agent workflow used to build it (Codex, Claude Code) |
+| `agents/`, `skills/`, `ops/` | The AI-agent workflow used to build it |
 
-This project was planned, built and tested by AI coding agents (OpenAI Codex and Anthropic Claude
-Code) under the direction of the project owner. The commit history records that process.
-[START_HERE.md](START_HERE.md) is the working status page.
-
-No scan data, model weights or scan-derived files are stored in this repository.
+This project was planned, built and tested with AI coding assistants (OpenAI Codex and Anthropic
+Claude Code), directed by the project owner; the commit history records that process.
+[START_HERE.md](START_HERE.md) is the working status page. No scan data, model weights or
+scan-derived files are stored in this repository, apart from the demo animation of a public scan
+credited below.
 
 ## Licence and credits
 
 Apache License 2.0: see [LICENSE](LICENSE). Third-party software keeps its own licence: see
 [app/NOTICE.md](app/NOTICE.md). Segmentation by TotalSegmentator (Apache-2.0; Wasserthal et al.,
-*Radiology: Artificial Intelligence* 2023). Public test scans came from
-[The Cancer Imaging Archive](https://www.cancerimagingarchive.net) (CC BY 3.0 / 4.0); citations are
-in `tools/anatomy_palette.py`. Blender is a separate program under the GPL.
+*Radiology: Artificial Intelligence* 2023). Blender is a separate program under the GPL.
+
+Demo animation and test scans: public data from [The Cancer Imaging Archive](https://www.cancerimagingarchive.net)
+(CC BY 3.0 / 4.0). The animation shows one subject from the CMB-LCA collection (CC BY 4.0,
+doi:10.7937/3cx3-s132); full test citations are in `tools/anatomy_palette.py`.
