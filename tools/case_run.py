@@ -50,12 +50,16 @@ def stage_import(run):
     import local_planes
     from series_gate import gate
     from voxel_frame import make_affine
-    files = sorted((run / '00-source' / 'dicom').glob('*.dcm'))
-    raw = [f.read_bytes() for f in files]
-    headers = [first_series.header(b) for b in raw]
-    verdict = gate(headers, len(headers))
-    if not verdict['ok']:
-        raise ValueError(f"series gate: {verdict['reasons']}")
+    if run.name.split('.')[1] == 'A1':
+        raw, headers, manifest = _a1_series()
+    else:
+        files = sorted((run / '00-source' / 'dicom').glob('*.dcm'))
+        raw = [f.read_bytes() for f in files]
+        headers = [first_series.header(b) for b in raw]
+        verdict = gate(headers, len(headers))
+        if not verdict['ok']:
+            raise ValueError(f"series gate: {verdict['reasons']}")
+        manifest = hashlib.sha256(''.join(_sha(f) + '\n' for f in files).encode()).hexdigest()
     order, _, _, _ = local_planes.geometry(headers)
     iop = np.asarray(headers[0]['ImageOrientationPatient'], float)
     normal = np.cross(iop[:3], iop[3:])
@@ -69,12 +73,34 @@ def stage_import(run):
     dest = run / '01-import'
     dest.mkdir()
     nib.save(nib.Nifti1Image(volume.transpose(2, 1, 0), FLIP @ lps), dest / 'scan.nii.gz')
-    manifest = hashlib.sha256(''.join(_sha(f) + '\n' for f in files).encode()).hexdigest()
-    info = dict(slices=len(files), shape_zyx=list(volume.shape), xyz_to_lps=lps.tolist(),
+    info = dict(slices=len(raw), shape_zyx=list(volume.shape), xyz_to_lps=lps.tolist(),
                 xyz_to_ras=(FLIP @ lps).tolist(), spacing_xyz=np.linalg.norm(lps[:3, :3], axis=0).tolist(),
                 source_manifest_sha256=manifest)
     _save(dest / 'import.json', info)
-    return dict(slices=len(files), shape_zyx=info['shape_zyx'])
+    return dict(slices=len(raw), shape_zyx=info['shape_zyx'])
+
+
+def _a1_series():
+    """Public case A1 from its verified local copy (AS-161): no transfer, no file copies.
+
+    readback() checks every object's SHA-256 and MD5 against the pinned listing and the
+    container digest. check_ab_headers() applies the A-slot identity and geometry gate,
+    with the documented waiver for this cohort's absent age field only.
+    """
+    import first_series as fs
+    from pilot_preflight import check_ab_headers
+    inventory = json.loads(fs.HASHES.read_bytes())
+    with fs.BLOB.open('rb') as stream:
+        headers = fs.readback(fs.first_manifest(), inventory, stream)
+        check_ab_headers('A', [], headers)
+        raw = []
+        for item in inventory['objects']:
+            stream.seek(item['offset'])
+            data = stream.read(item['size'])
+            if hashlib.sha256(data).hexdigest() != item['sha256']:
+                raise ValueError('A1 object changed')
+            raw.append(data)
+    return raw, headers, inventory['sha256']
 
 
 def _scan(run):

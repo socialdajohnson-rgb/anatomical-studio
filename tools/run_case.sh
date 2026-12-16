@@ -9,16 +9,17 @@ cd "$(dirname "$0")/.."
 case_id=${1:?usage: run_case.sh CASE [ENGINE]}
 case "$case_id" in
     S1) engine=${2:-truth} ;;  # synthetic; 'truth' stands in for model output
-    *) echo "case $case_id is not enabled: public cases wait for the A1 spleen review" >&2; exit 2 ;;
+    A1) engine=${2:-totalseg} ;;  # public, local verified copy; development runs are unscored
+    *) echo "case $case_id is not enabled" >&2; exit 2 ;;
 esac
-python3 tools/storage.py --extra-bytes 4294967296 >/dev/null
+python3 tools/storage.py --extra-bytes 8589934592 >/dev/null
 out=$(mktemp -d "$PWD/runs/case.$case_id.XXXXXX")
 echo "$out"
 envdir="$PWD/.venv/seg-cpu"
 blender=/home/alex/Applications/blender-5.3.0-linux-x64
 box=(timeout 900 nice -n 10 bwrap --die-with-parent --new-session --unshare-net --unshare-ipc --unshare-pid
  --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin
- --proc /proc --dev /dev --size 4294967296 --tmpfs /tmp --chdir /tmp --clearenv
+ --proc /proc --dev /dev --size 8589934592 --tmpfs /tmp --chdir /tmp --clearenv
  --setenv HOME /tmp --setenv PATH /usr/bin:/bin --setenv CUDA_VISIBLE_DEVICES ''
  --setenv OMP_NUM_THREADS 4 --setenv OPENBLAS_NUM_THREADS 4 --setenv MKL_NUM_THREADS 4
  --ro-bind "$PWD" "$PWD" --bind "$out" "$out")
@@ -44,7 +45,9 @@ step() {  # step NAME CMD...
     echo "  $name $((SECONDS - t0))s"
 }
 py=("$envdir/bin/python" -I -B "$PWD/tools/case_run.py")
-for name in source import segment masks meshes overlays; do
+stages=(source import segment masks meshes overlays)
+[[ $case_id == A1 ]] && stages=("${stages[@]:1}")  # A1 is read from its verified local copy
+for name in "${stages[@]}"; do
     extra=(); args=()
     [[ $name == segment ]] && { extra=("${seg[@]}"); args=("$engine"); }
     step "${box[@]}" "${extra[@]}" -- "${py[@]}" "$name" "$out" "${args[@]}"
