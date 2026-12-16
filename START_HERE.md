@@ -6,7 +6,7 @@
 
 **Phase** · M1 public CT pilot. **0/5 milestones accepted, 0/3 cases selected, 0/6 scored runs.**
 
-**Next action** · Opus owns delivery. `bash tools/run_case.sh S1` now takes a synthetic DICOM series to a verified, editable Blender scene with overlays, repeatably ([S1 evidence](evidence/S1-case-runner.md)). Next: record the three A1 spleen views, then run A1 with the `totalseg` engine. Meanwhile, add reversible display smoothing and a turntable. See [Opus handoff](CLAUDE.md).
+**Next action** · Opus owns delivery. The runner works on synthetic S1 ([evidence](evidence/S1-case-runner.md)). The first public A1 development run is INCOMPLETE: the model found the left kidney and spleen but not the right kidney ([A1 run](evidence/A1-dev-run.md)). Alex to look at the A1 scene and overlays for the right kidney, then record the three spleen views. See [Opus handoff](CLAUDE.md).
 
 ## Case gate
 
