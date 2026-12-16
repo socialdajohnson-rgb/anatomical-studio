@@ -171,27 +171,44 @@ def section_material(scan_frame, ct, lab, controls):
         hi = math_node(nodes, 'LESS_THAN', p, n - .5, links)
         both = math_node(nodes, 'MULTIPLY', lo, hi, links)
         inside = both if inside is None else math_node(nodes, 'MULTIPLY', inside, both, links)
-        r = math_node(nodes, 'ROUND', p, links=links)
-        idx.append(math_node(nodes, 'MINIMUM', math_node(nodes, 'MAXIMUM', r, 0.0, links), n - 1.0, links))
-    ix, iy, k = idx
-    col = math_node(nodes, 'FLOORED_MODULO', k, float(C), links)
-    row = math_node(nodes, 'FLOOR', math_node(nodes, 'DIVIDE', k, float(C), links), links=links)
-    u = math_node(nodes, 'DIVIDE', math_node(nodes, 'ADD', math_node(nodes, 'ADD', math_node(
-        nodes, 'MULTIPLY', col, float(X), links), ix, links), .5, links), float(C * X), links)
-    v = math_node(nodes, 'DIVIDE', math_node(nodes, 'ADD', math_node(nodes, 'ADD', math_node(
-        nodes, 'MULTIPLY', row, float(Y), links), iy, links), .5, links), float(R * Y), links)
-    uv = nodes.new('ShaderNodeCombineXYZ')
-    links.new(u, uv.inputs['X'])
-    links.new(v, uv.inputs['Y'])
+        clamped = math_node(nodes, 'MINIMUM', math_node(nodes, 'MAXIMUM', p, 0.0, links), n - 1.0, links)
+        idx.append((clamped, math_node(nodes, 'ROUND', clamped, links=links)))
+    (_, ix), (_, iy), (kf, k_near) = idx
+    # The CT blends the two nearest slices (thick slices read smoothly); labels use the nearest.
+    k0 = math_node(nodes, 'FLOOR', kf, links=links)
+    k1 = math_node(nodes, 'MINIMUM', math_node(nodes, 'ADD', k0, 1.0, links), Z - 1.0, links)
+    frac = math_node(nodes, 'SUBTRACT', kf, k0, links)
+
+    def atlas_uv(k):
+        col = math_node(nodes, 'FLOORED_MODULO', k, float(C), links)
+        row = math_node(nodes, 'FLOOR', math_node(nodes, 'DIVIDE', k, float(C), links), links=links)
+        u = math_node(nodes, 'DIVIDE', math_node(nodes, 'ADD', math_node(nodes, 'ADD', math_node(
+            nodes, 'MULTIPLY', col, float(X), links), ix, links), .5, links), float(C * X), links)
+        v = math_node(nodes, 'DIVIDE', math_node(nodes, 'ADD', math_node(nodes, 'ADD', math_node(
+            nodes, 'MULTIPLY', row, float(Y), links), iy, links), .5, links), float(R * Y), links)
+        uv = nodes.new('ShaderNodeCombineXYZ')
+        links.new(u, uv.inputs['X'])
+        links.new(v, uv.inputs['Y'])
+        return uv.outputs[0]
     texs = []
-    for img in (ct, lab):
+    for img, k in ((ct, k0), (lab, k_near), (ct, k1)):
         t = nodes.new('ShaderNodeTexImage')
         t.image, t.interpolation, t.extension = img, 'Closest', 'CLIP'
-        links.new(uv.outputs[0], t.inputs['Vector'])
+        links.new(atlas_uv(k), t.inputs['Vector'])
         texs.append(t)
+    near_code, far_code = (nodes.new('ShaderNodeSeparateColor') for _ in range(2))
+    links.new(texs[0].outputs['Color'], near_code.inputs[0])
+    links.new(texs[2].outputs['Color'], far_code.inputs[0])
+    blend = nodes.new('ShaderNodeMix')
+    blend.data_type = 'FLOAT'
+    links.new(frac, blend.inputs['Factor'])
+    links.new(near_code.outputs[0], blend.inputs[2])
+    links.new(far_code.outputs[0], blend.inputs[3])
+
+    class _Code:  # the blended byte stands in for the single-slice decode below
+        outputs = [blend.outputs[0]]
     # Decode HU from the atlas byte, then window it and colour it by tissue.
-    code = nodes.new('ShaderNodeSeparateColor')
-    links.new(texs[0].outputs['Color'], code.inputs[0])
+    code = _Code
     hu = math_node(nodes, 'MULTIPLY_ADD', code.outputs[0], 2040.0, links)
     hu.node.inputs[2].default_value = -1024.0
     knobs = {}
@@ -393,6 +410,7 @@ def build():
 
 
 def studio_setup(scene, coll):
+    scene.cycles.transparent_max_bounces = 128  # stacked see-through layers stay clear when rendered
     lo, hi = volume_bounds()
     centre = Vector(((lo + hi) / 2).tolist())
     span = hi - lo
@@ -408,8 +426,8 @@ def studio_setup(scene, coll):
         return cam
     scene.camera = camera('Front view', (0, 1, 0), 1.1 * max(span[0], span[2] * 4 / 3))
     camera('Three-quarter view', (-.55, .8, .45), 1.15 * max(span[0], span[2] * 4 / 3))
-    for name, d, energy, size in (('Key', (-.4, .8, .6), 120, 1.0), ('Fill', (.8, .5, .1), 45, 1.2),
-                                  ('Rim', (.2, -.9, .5), 80, .8)):
+    for name, d, energy, size in (('Key', (-.4, .8, .6), 95, 1.0), ('Fill', (.8, .5, .1), 30, 1.2),
+                                  ('Rim', (.2, -.9, .5), 90, .8)):
         lamp = bpy.data.objects.new(name, bpy.data.lights.new(name, 'AREA'))
         lamp.data.energy, lamp.data.size = energy, size
         lamp.location = centre + Vector(d).normalized() * 1.6
@@ -420,6 +438,8 @@ def studio_setup(scene, coll):
     scene.render.engine = 'BLENDER_EEVEE'
     scene.render.resolution_x, scene.render.resolution_y = 1600, 1200
     scene.view_settings.view_transform = 'AgX'
+    scene.view_settings.look = 'AgX - Medium High Contrast'  # keeps organ colour from washing out
+    scene.view_settings.exposure = -.25
     for screen in bpy.data.screens:
         for area in screen.areas:
             if area.type == 'VIEW_3D':
@@ -508,6 +528,7 @@ def render():
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
     scene.cycles.samples = 48
+    scene.cycles.transparent_max_bounces = 128  # many see-through layers stack (gas, ghosted skin)
     scene.render.resolution_x, scene.render.resolution_y = 1200, 900
     planes = [scene.objects[n] for n, _ in PLANES]
     controls = scene.objects['Controls']

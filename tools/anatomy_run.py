@@ -198,6 +198,43 @@ def taubin(v, f, lam=TAUBIN[0], mu=TAUBIN[1], iterations=TAUBIN[2]):
     return v
 
 
+THICK_RATIO = 1.6  # slices this much coarser than the in-plane grid get shape-based interpolation
+MAX_UPSAMPLE = 6
+
+
+def shape_upsample(mask, spacing_zyx):
+    """Interpolate a mask between thick slices by its in-plane signed distance.
+
+    Each slice's outline becomes a signed distance map in mm (negative inside); maps are blended
+    linearly between neighbouring slices and thresholded at zero. Shapes then morph smoothly from
+    one slice to the next instead of stacking as terraces. Returns (mask on the finer grid, k),
+    where k new slices span one original slice spacing. Original slices are reproduced exactly.
+    """
+    sz, sy, sx = spacing_zyx
+    k = int(min(MAX_UPSAMPLE, max(1, round(sz / max(min(sy, sx), 1.0)))))
+    if k < 2:
+        return mask, 1
+    far = float(max(mask.shape[1] * sy, mask.shape[2] * sx))
+    sdf = np.empty(mask.shape, np.float32)
+    for z in range(mask.shape[0]):
+        m = mask[z]
+        if not m.any():
+            sdf[z] = far
+        elif m.all():
+            sdf[z] = -far
+        else:
+            sdf[z] = (ndimage.distance_transform_edt(~m, sampling=(sy, sx))
+                      - ndimage.distance_transform_edt(m, sampling=(sy, sx)))
+    n = mask.shape[0]
+    pos = np.arange((n - 1) * k + 1) / k
+    i0 = np.floor(pos).astype(int)
+    i1 = np.minimum(i0 + 1, n - 1)
+    t = (pos - i0).astype(np.float32)[:, None, None]
+    up = sdf[i0] * (1 - t) + sdf[i1] * t
+    # A zero-distance boundary pixel is outside in the slice itself; keep the same rule.
+    return up < 0, k
+
+
 def smooth_surfaces(mask, ras, step=1, sigma_mm=SMOOTH_MM):
     """Display surfaces from the lightly blurred mask (iso 0.5), full and browser detail.
 
@@ -212,11 +249,17 @@ def smooth_surfaces(mask, ras, step=1, sigma_mm=SMOOTH_MM):
         ras = ras @ np.diag([step, step, step, 1])
     spacing_zyx = np.linalg.norm(ras[:3, :3], axis=0)[::-1]
     box = ndimage.find_objects(mask.astype(np.uint8))[0]
+    k = 1
     for scale in (1, .6, .35):
         sigma = np.maximum(sigma_mm * scale / spacing_zyx, .8 * scale)
         pad = int(np.ceil(3 * sigma.max())) + 2
         lo = [b.start - pad for b in box]
         crop = np.pad(mask, pad)[tuple(slice(b.start, b.stop + 2 * pad) for b in box)]
+        if spacing_zyx[0] > THICK_RATIO * min(spacing_zyx[1:]):
+            # Thick slices: morph the outline between slices, then blur evenly in mm.
+            crop, k = shape_upsample(crop, spacing_zyx)
+            fine = spacing_zyx / [k, 1, 1]
+            sigma = np.maximum(sigma_mm * scale / fine, .8 * scale)
         field = ndimage.gaussian_filter(crop.astype(np.float32), sigma)
         if field.max() > .55:
             break
@@ -229,6 +272,7 @@ def smooth_surfaces(mask, ras, step=1, sigma_mm=SMOOTH_MM):
         if size == 2 and len(f) < 200:  # tiny structures keep full detail in the browser
             v, f, _, _ = marching_cubes(field, .5, step_size=1, allow_degenerate=False)
         v = taubin(v, f)
+        v[:, 0] /= k  # back to original slice index units
         xyz = (v + lo)[:, ::-1]
         w = xyz @ ras[:3, :3].T + ras[:3, 3]
         a, b, c = w[f].transpose(1, 0, 2)

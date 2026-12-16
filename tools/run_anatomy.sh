@@ -2,6 +2,7 @@
 # Full-anatomy scene for one case: every segmented structure as its own object, the body
 # outline, and three sliding section planes showing the CT inside.
 # Usage: bash tools/run_anatomy.sh CASE    (S1 synthetic; A1 and the fetch_series.py cases public)
+#        FROM_RUN=runs/anatomy.CASE.xxxx bash tools/run_anatomy.sh CASE   (reuse import + segmentation)
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
@@ -43,8 +44,16 @@ py=("$envdir/bin/python" -I -B)
 if [[ $case_id == S1 ]]; then
     name=source; step "${box[@]}" -- "${py[@]}" "$PWD/tools/case_run.py" source "$out"
 fi
-name=import; step "${box[@]}" -- "$PWD/.venv/meta/bin/python" -I -B "$PWD/tools/case_run.py" import "$out"
-name=segment; step "${box[@]}" "${seg[@]}" -- "${py[@]}" "$PWD/tools/anatomy_run.py" segment "$out" "$engine"
+if [[ -n ${FROM_RUN:-} ]]; then
+    # Rebuild surfaces, viewer and scene from an earlier run's import and segmentation.
+    [[ -f $FROM_RUN/02-segment/labels.json && $(basename "$FROM_RUN") == anatomy.$case_id.* ]] \
+        || { echo "FROM_RUN must be a finished anatomy.$case_id run" >&2; exit 2; }
+    cp -a "$FROM_RUN/01-import" "$FROM_RUN/02-segment" "$out/"
+    echo "  reused import and segmentation from $(basename "$FROM_RUN")"
+else
+    name=import; step "${box[@]}" -- "$PWD/.venv/meta/bin/python" -I -B "$PWD/tools/case_run.py" import "$out"
+    name=segment; step "${box[@]}" "${seg[@]}" -- "${py[@]}" "$PWD/tools/anatomy_run.py" segment "$out" "$engine"
+fi
 for name in meshes interior atlas; do
     step "${box[@]}" -- "${py[@]}" "$PWD/tools/anatomy_run.py" "$name" "$out"
 done
