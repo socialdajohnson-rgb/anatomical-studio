@@ -21,7 +21,7 @@ COLS, ROWS, SLICES = 160, 140, 90
 PIXEL = (1.9, 2.1)          # DICOM PixelSpacing: row spacing (y), column spacing (x)
 STEP = 2.5                  # slice spacing, z ascending
 ORIGIN = (-167.0, -130.0, -92.5)  # LPS mm of the first voxel centre
-HU = dict(air=-1000, body=30, spine=420, kidney_left=165, kidney_right=165, spleen=115)
+HU = dict(air=-1000, body=30, spine=420, kidney_left=165, kidney_right=165, spleen=115, tube=215)
 
 
 def _rot(x, y, angle, cx, cy):
@@ -63,6 +63,9 @@ def volume():
         m = inside(label, x, y, z)
         hu[m] = HU[label]
         truth[label] = m
+    # A brighter tube inside the left-kidney solid: interior detail with unchanged labels.
+    tube = ((x - 78) ** 2 + (y - 56) ** 2 < 6 ** 2) & (abs(z) < 30)
+    hu[tube & truth['kidney_left']] = HU['tube']
     return hu, truth
 
 

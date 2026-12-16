@@ -5,7 +5,9 @@ Colours are illustrative styling only (reversible), chosen so neighbours read ap
 import re
 
 GROUPS = ('Body surface', 'Skeleton', 'Muscles', 'Arteries', 'Veins', 'Heart and lungs', 'Digestive',
-          'Urinary and reproductive', 'Glands', 'Nervous system', 'Other')
+          'Urinary and reproductive', 'Glands', 'Nervous system', 'Other', 'Interior detail')
+KINDS = {'bright': ('brighter interior', (1.0, .80, .42)), 'dark': ('darker interior', (.10, .30, .42)),
+         'dense': ('dense interior', (.80, .26, .30))}
 _ORGANS = {
     'liver': (.50, .17, .13), 'spleen': (.47, .16, .30), 'kidney_left': (.74, .33, .27),
     'kidney_right': (.74, .33, .27), 'kidney_cyst_left': (.55, .78, .86), 'kidney_cyst_right': (.55, .78, .86),
@@ -19,6 +21,8 @@ _ORGANS = {
 
 
 def group(name):
+    if '__' in name:
+        return 'Interior detail'
     if name == 'body':
         return 'Body surface'
     if re.match(r'(vertebrae|rib)_|sternum|costal|hip_|sacrum|femur|humerus|scapula|clavicula|skull', name):
@@ -44,6 +48,8 @@ def group(name):
 
 
 def colour(name):
+    if '__' in name:
+        return KINDS[name.split('__')[1]][1]
     if name in _ORGANS:
         return _ORGANS[name]
     g = group(name)
@@ -57,5 +63,8 @@ def colour(name):
 
 
 def pretty(name):
+    if '__' in name:
+        organ, kind = name.split('__')
+        return f'{pretty(organ)} · {KINDS[kind][0]}'
     text = name.replace('vertebrae_', 'vertebra ').replace('_', ' ')
     return text[0].upper() + text[1:]

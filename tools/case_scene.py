@@ -286,7 +286,7 @@ def check_overlays():
         require(off < 1e-3, f'{name} plane is off the voxel centres by {off}')
         x, y, z = np.round(vox).astype(int).transpose(2, 0, 1)
         lab = labels[z, y, x] > 0
-        agree = lambda g: float((lab == ((g > .65) & (g < .85))).mean())  # 115-165 HU at W400/L40
+        agree = lambda g: float((lab == ((g > .65) & (g < .95))).mean())  # 115-215 HU at W400/L40
         controls = dict(flip_u=agree(grey[:, ::-1]), flip_v=agree(grey[::-1]), shift_1=agree(np.roll(grey, 1, 1)))
         out[name] = dict(pixels=int(W * H), labelled=int(lab.sum()), agreement=agree(grey),
                          controls=controls, max_voxel_offset=off)

@@ -45,7 +45,7 @@ if [[ $case_id == S1 ]]; then
 fi
 name=import; step "${box[@]}" -- "$PWD/.venv/meta/bin/python" -I -B "$PWD/tools/case_run.py" import "$out"
 name=segment; step "${box[@]}" "${seg[@]}" -- "${py[@]}" "$PWD/tools/anatomy_run.py" segment "$out" "$engine"
-for name in meshes atlas; do
+for name in meshes interior atlas; do
     step "${box[@]}" -- "${py[@]}" "$PWD/tools/anatomy_run.py" "$name" "$out"
 done
 bl=("${box[@]}" --ro-bind "$blender" /blender --ro-bind /etc/fonts /etc/fonts -- /blender/blender -b

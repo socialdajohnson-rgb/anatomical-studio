@@ -1,7 +1,7 @@
 """Full-anatomy stages: every TotalSegmentator structure plus the body outline, as meshes
 and as slice atlases for Blender section planes. Run through tools/run_anatomy.sh.
 
-Usage: anatomy_run.py STAGE RUN_DIR [ENGINE]   STAGE in segment, meshes, atlas
+Usage: anatomy_run.py STAGE RUN_DIR [ENGINE]   STAGE in segment, meshes, interior, atlas
 
 Frames and import are shared with case_run.py (01-import). Rules carried over from the
 pilot: nothing is invented. A structure cut by the scan edge is closed at the edge and
@@ -165,6 +165,89 @@ def stage_meshes(run):
     return dict(meshes=len(records), failed=sorted(failed), faces=sum(r['faces'] for r in records))
 
 
+SOFT = ('liver', 'spleen', 'pancreas', 'kidney_left', 'kidney_right', 'adrenal_gland_left', 'adrenal_gland_right',
+        'stomach', 'duodenum', 'small_bowel', 'colon', 'esophagus', 'gallbladder', 'urinary_bladder', 'heart',
+        'prostate', 'thyroid_gland')
+MIN_DETAIL_VOXELS = 20  # smaller specks are image noise at this scale, not shown
+
+
+def interior_masks(hu, organ):
+    """Intensity-defined detail inside one organ outline; never outside it.
+
+    The organ is eroded by two voxels so its blurred boundary does not read as detail, and
+    the CT is lightly smoothed (Gaussian, 0.7 voxel) against noise. Soft organs: 'bright'
+    is at least max(40 HU, 3 robust SD) above the organ median, 'dark' at least max(60 HU,
+    3 robust SD) below. Lungs: 'dense' is at least -500 HU. Names describe intensity only.
+    """
+    box = ndimage.find_objects(organ.astype(np.uint8))[0]
+    box = tuple(slice(max(b.start - 2, 0), b.stop + 2) for b in box)
+    core = ndimage.binary_erosion(organ[box], SIX, iterations=2)
+    if core.sum() < 200:
+        return []
+    smooth = ndimage.gaussian_filter(hu[box].astype(np.float32), .7)
+    values = smooth[core]
+    median = float(np.median(values))
+    spread = 1.4826 * float(np.median(np.abs(values - median)))
+    return median, spread, box, core, smooth
+
+
+def detail_layers(hu, organ, name):
+    found = interior_masks(hu, organ)
+    if not found:
+        return []
+    median, spread, box, core, smooth = found
+    if name.startswith('lung'):
+        rules = [('dense', smooth >= -500, '>= -500 HU')]
+    elif name in SOFT:
+        hi, lo = median + max(40, 3 * spread), median - max(60, 3 * spread)
+        rules = [('bright', smooth >= hi, f'>= {hi:.0f} HU (organ median + max(40, 3 SD))'),
+                 ('dark', smooth <= lo, f'<= {lo:.0f} HU (organ median - max(60, 3 SD))')]
+    else:
+        return []
+    layers = []
+    for kind, hit, rule in rules:
+        m = core & hit
+        lab, n = ndimage.label(m, SIX)
+        if n:
+            sizes = np.bincount(lab.ravel())
+            keep = sizes >= MIN_DETAIL_VOXELS
+            keep[0] = False
+            m = keep[lab]
+        if m.any():
+            full = np.zeros(hu.shape, bool)
+            full[box] = m
+            layers.append((kind, full, rule))
+    return layers
+
+
+def stage_interior(run):
+    """Mesh the detail layers of every soft organ and lung lobe found."""
+    from label_surface import export
+    img, info = case_run._scan(run)
+    hu = np.asarray(img.dataobj, np.float32).transpose(2, 1, 0)
+    ras = np.array(info['xyz_to_ras'])
+    labels = np.load(run / '02-segment' / 'labels.npy')
+    table = json.loads((run / '02-segment' / 'labels.json').read_text())['table']
+    dest = run / '04-meshes' / 'interior'
+    dest.mkdir()
+    records, failed = [], {}
+    for i, name in sorted(table.items(), key=lambda kv: int(kv[0])):
+        for kind, mask, rule in detail_layers(hu, labels == int(i), name):
+            obj = f'{name}__{kind}'
+            try:
+                v, f, flags = mesh_structure(mask, ras)
+            except ValueError as exc:
+                failed[obj] = str(exc)
+                continue
+            flags['rule'] = rule
+            path = dest / f'{obj}.obj'
+            export(path, v, f)
+            records.append(dict(object=obj, parent=name, kind=kind, file=f'interior/{path.name}',
+                                vertices=len(v), faces=len(f), flags=flags, sha256=case_run._sha(path)))
+    _save(run / '04-meshes' / 'interior.json', dict(meshes=records, failed=failed))
+    return dict(layers=len(records), failed=sorted(failed))
+
+
 def _palette(names):
     import anatomy_palette
     return {n: anatomy_palette.colour(n) for n in names}
@@ -209,7 +292,7 @@ def main():
     if stage == 'segment':
         out = stage_segment(run, sys.argv[3])
     else:
-        out = dict(meshes=stage_meshes, atlas=stage_atlas)[stage](run)
+        out = dict(meshes=stage_meshes, interior=stage_interior, atlas=stage_atlas)[stage](run)
     out['seconds'] = round(time.monotonic() - t, 2)
     print(json.dumps({stage: out}, sort_keys=True))
 

@@ -10,7 +10,9 @@ along its axis (it is locked to that axis). Its 'cut' property removes anatomy o
 side: 1 = + side (right, front or top), -1 = - side, 0 = no cut. The plane shows the CT
 slice at its position, tinted by segment colour, so cut organs show their interior;
 outside the body outline the plane is clear.
-Controls (object 'Controls'): smoothing 0/1, label_tint 0..1, skin_opacity 0..1.
+Controls (object 'Controls'): smoothing 0/1, label_tint, skin_opacity, organ_opacity and
+plane_opacity (0..1). Lower organ_opacity to see the 'Interior detail' objects inside
+organs: CT-intensity layers (brighter, darker, dense) found inside each organ outline.
 View in Material Preview or Rendered shading; Solid shading ignores the cut shader.
 """
 from pathlib import Path
@@ -30,6 +32,9 @@ import anatomy_palette as pal  # noqa: E402
 out = run / '06-scene'
 CASE = run.name.split('.')[1]
 meshes = json.loads((run / '04-meshes' / 'meshes.json').read_text())
+_interior = run / '04-meshes' / 'interior.json'
+interior = json.loads(_interior.read_text()) if _interior.exists() else dict(meshes=[], failed={})
+RECORDS = meshes['meshes'] + interior['meshes']
 frame = json.loads((run / '01-import' / 'import.json').read_text())
 segs = json.loads((run / '02-segment' / 'labels.json').read_text())
 atlas = json.loads((run / '05-atlas' / 'atlas.json').read_text())
@@ -114,10 +119,11 @@ def structure_material(name, rgb, group, controls):
     cut = nodes.new('ShaderNodeGroup')
     cut.node_tree = group
     fac = cut.outputs['Fac']
-    if name == 'body':
+    prop = None if '__' in name else 'skin_opacity' if name == 'body' else 'organ_opacity'
+    if prop:
         opacity = nodes.new('ShaderNodeValue')
-        opacity.name = 'skin opacity'
-        driver(mat.node_tree, 'nodes["skin opacity"].outputs[0].default_value', controls, 'skin_opacity')
+        opacity.name = prop
+        driver(mat.node_tree, f'nodes["{prop}"].outputs[0].default_value', controls, prop)
         see_through = math_node(nodes, 'SUBTRACT', 1.0, opacity.outputs[0], links)
         fac = math_node(nodes, 'MAXIMUM', fac, see_through, links)
     links.new(fac, mix.inputs['Fac'])
@@ -204,6 +210,10 @@ def section_material(scan_frame, ct, lab, controls):
     links.new(lift.outputs[2], emit.inputs['Color'])
     clear = nodes.new('ShaderNodeBsdfTransparent')
     mix = nodes.new('ShaderNodeMixShader')
+    shown = nodes.new('ShaderNodeValue')
+    shown.name = 'plane opacity'
+    driver(mat.node_tree, 'nodes["plane opacity"].outputs[0].default_value', controls, 'plane_opacity')
+    inside = math_node(nodes, 'MULTIPLY', inside, shown.outputs[0], links)
     links.new(math_node(nodes, 'SUBTRACT', 1.0, inside, links), mix.inputs['Fac'])
     links.new(emit.outputs['Emission'], mix.inputs[1])
     links.new(clear.outputs['BSDF'], mix.inputs[2])
@@ -257,7 +267,7 @@ def build():
     scene.collection.children.link(root)
     groups = {}
     for g in pal.GROUPS:
-        if any(pal.group(r['object']) == g for r in meshes['meshes']):
+        if any(pal.group(r['object']) == g for r in RECORDS):
             groups[g] = bpy.data.collections.new(g)
             root.children.link(groups[g])
     tools = bpy.data.collections.new('Section planes and scan')
@@ -267,7 +277,9 @@ def build():
     controls = bpy.data.objects.new('Controls', None)
     for prop, value, desc in (('smoothing', 1, 'Display smoothing on (1) or raw voxel surfaces (0)'),
                               ('label_tint', .45, 'Segment colour on the section planes'),
-                              ('skin_opacity', .12, 'Opacity of the body surface')):
+                              ('skin_opacity', .12, 'Opacity of the body surface'),
+                              ('organ_opacity', 1., 'Opacity of organs and other structures'),
+                              ('plane_opacity', 1., 'Opacity of the CT on the section planes')):
         controls[prop] = value
         controls.id_properties_ui(prop).update(min=0, max=1, description=desc)
     tools.objects.link(controls)
@@ -280,7 +292,7 @@ def build():
     planes = make_planes(tools)
     cut = cut_group(planes)
     layer = bpy.context.view_layer
-    for rec in meshes['meshes']:
+    for rec in RECORDS:
         name = rec['object']
         layer.active_layer_collection = layer.layer_collection.children['Anatomy'].children[pal.group(name)]
         before = set(bpy.data.objects)
@@ -318,7 +330,7 @@ def build():
     studio_setup(scene, studio)
     scene['source'] = SOURCE.get(CASE, CASE)
     scene['not_found'] = ', '.join(segs['not_found']) or 'none'
-    scene['failed'] = ', '.join(sorted(meshes['failed'])) or 'none'
+    scene['failed'] = ', '.join(sorted({**meshes['failed'], **interior['failed']})) or 'none'
     scene['note'] = ('Shapes are automatic estimates from segmentation, provisional and unreviewed. '
                      'Recreational use only; not for diagnosis.')
     text = bpy.data.texts.new('READ ME')
@@ -371,7 +383,7 @@ def verify():
     scene = bpy.context.scene
     report = dict(case=CASE, structures={}, checks={})
     worst = 0.0
-    for rec in meshes['meshes']:
+    for rec in RECORDS:
         obj = scene.objects[pal.pretty(rec['object'])]
         require(obj.users_collection[0].name == pal.group(rec['object']), f"{obj.name} group")
         me = obj.data
@@ -411,7 +423,8 @@ def verify():
     for name in ('CT slices', 'Segment slices'):
         img = bpy.data.images[name]
         require(img.packed_file and tuple(img.size) == (atlas['cols'] * X, atlas['rows'] * Y), f'{name} atlas')
-    report['checks'].update(not_found=scene['not_found'], failed=scene['failed'], objects=len(meshes['meshes']),
+    report['checks'].update(not_found=scene['not_found'], failed=scene['failed'], objects=len(RECORDS),
+                            interior_layers=len(interior['meshes']),
                             planes=[n for n, _ in PLANES])
     (out / 'verification').mkdir(exist_ok=True)
     (out / 'verification' / 'reopen.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
@@ -443,11 +456,16 @@ def render():
     scene.cycles.samples = 48
     scene.render.resolution_x, scene.render.resolution_y = 1200, 900
     planes = [scene.objects[n] for n, _ in PLANES]
-    shots = (('assembled', 'Front view', [0, 0, 0], []),
-             ('cut_axial', 'Three-quarter view', [0, 0, 1], [2]),
-             ('cut_coronal', 'Front view', [0, 1, 0], [1]),
-             ('cut_sagittal', 'Three-quarter view', [-1, 0, 0], [0]))
-    for name, cam, cuts, shown in shots:
+    controls = scene.objects['Controls']
+    shots = (('assembled', 'Front view', [0, 0, 0], [], {}),
+             ('cut_axial', 'Three-quarter view', [0, 0, 1], [2], {}),
+             ('cut_coronal', 'Front view', [0, 1, 0], [1], {}),
+             ('cut_sagittal', 'Three-quarter view', [-1, 0, 0], [0], {}),
+             ('interior', 'Three-quarter view', [0, 0, 1], [2], dict(organ_opacity=.25, plane_opacity=.35)))
+    for name, cam, cuts, shown, settings in shots:
+        for key in ('organ_opacity', 'plane_opacity'):
+            controls[key] = settings.get(key, 1.)
+        controls.update_tag()
         for i, p in enumerate(planes):
             p['cut'] = cuts[i]
             p.hide_render = i not in shown
