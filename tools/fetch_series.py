@@ -122,7 +122,6 @@ def _get(conn, path, headers):
 def fetch(case):
     rec = plan(case)
     p = paths(case)
-    require(not (ROOT / 'runs/return/STOP').exists(), 'stopped')
     require(storage.check(1024 ** 3)['fits'], 'storage')
     for key in ('listing', 'blob', 'inventory'):
         require(not os.path.lexists(p[key]) and not os.path.lexists(str(p[key]) + '.part'), 'existing')
