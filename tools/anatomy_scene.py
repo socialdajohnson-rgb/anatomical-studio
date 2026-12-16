@@ -115,7 +115,7 @@ def structure_material(name, rgb, group, controls):
     bsdf.inputs['Base Color'].default_value = (*rgb, 1)
     bsdf.inputs['Roughness'].default_value = .5 if name != 'body' else .65
     bsdf.inputs['Coat Weight'].default_value = .15
-    if pal.group(name) == 'Skeleton':
+    if pal.group(name) == 'Skeletal system':
         bsdf.inputs['Roughness'].default_value = .62
     clear = nodes.new('ShaderNodeBsdfTransparent')
     mix = nodes.new('ShaderNodeMixShader')

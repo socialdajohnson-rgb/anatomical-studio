@@ -4,8 +4,9 @@ Colours are illustrative styling only (reversible), chosen so neighbours read ap
 """
 import re
 
-GROUPS = ('Body surface', 'Skeleton', 'Muscles', 'Arteries', 'Veins', 'Heart and lungs', 'Digestive',
-          'Urinary and reproductive', 'Glands', 'Nervous system', 'Other', 'Interior detail')
+GROUPS = ('Skin and body outline', 'Skeletal system', 'Muscular system', 'Circulatory system',
+          'Respiratory system', 'Digestive system', 'Lymphatic and immune system', 'Urinary and reproductive system',
+          'Endocrine system', 'Nervous system', 'Other', 'Interior detail')
 KINDS = {'bright': ('brighter interior', (1.0, .80, .42)), 'dark': ('darker interior', (.10, .30, .42)),
          'dense': ('dense interior', (.80, .26, .30))}
 # Tissue bands for colouring the CT on section planes: (name, lowest HU, linear RGB).
@@ -29,28 +30,37 @@ _ORGANS = {
 }
 
 
+def vessel(name):
+    """'artery', 'vein' or None, for vessel colouring inside the circulatory system."""
+    if 'vein' in name or 'vena' in name:
+        return 'vein'
+    if 'artery' in name or name in ('aorta', 'brachiocephalic_trunk'):
+        return 'artery'
+    return None
+
+
 def group(name):
+    """Body system of a structure; this is the Blender collection and dashboard group."""
     if '__' in name:
         return 'Interior detail'
     if name == 'body':
-        return 'Body surface'
+        return 'Skin and body outline'
     if re.match(r'(vertebrae|rib)_|sternum|costal|hip_|sacrum|femur|humerus|scapula|clavicula|skull', name):
-        return 'Skeleton'
+        return 'Skeletal system'
     if re.match(r'autochthon|iliopsoas|gluteus', name):
-        return 'Muscles'
-    if 'vein' in name or 'vena' in name:
-        return 'Veins'
-    if 'artery' in name or name in ('aorta', 'brachiocephalic_trunk'):
-        return 'Arteries'
-    if name.startswith(('heart', 'lung', 'atrial', 'trachea')):
-        return 'Heart and lungs'
-    if name in ('liver', 'stomach', 'pancreas', 'gallbladder', 'esophagus', 'duodenum', 'small_bowel', 'colon',
-                'spleen'):
-        return 'Digestive'
+        return 'Muscular system'
+    if vessel(name) or name.startswith(('heart', 'atrial')):
+        return 'Circulatory system'
+    if name.startswith(('lung', 'trachea')):
+        return 'Respiratory system'
+    if name in ('liver', 'stomach', 'pancreas', 'gallbladder', 'esophagus', 'duodenum', 'small_bowel', 'colon'):
+        return 'Digestive system'
+    if name == 'spleen':
+        return 'Lymphatic and immune system'
     if name.startswith(('kidney', 'urinary', 'prostate')):
-        return 'Urinary and reproductive'
+        return 'Urinary and reproductive system'
     if name.startswith(('adrenal', 'thyroid')):
-        return 'Glands'
+        return 'Endocrine system'
     if name in ('brain', 'spinal_cord'):
         return 'Nervous system'
     return 'Other'
@@ -61,11 +71,12 @@ def colour(name):
         return KINDS[name.split('__')[1]][1]
     if name in _ORGANS:
         return _ORGANS[name]
-    g = group(name)
+    g = vessel(name) or group(name)
     n = int((re.findall(r'\d+', name) or ['0'])[-1])
     shade = 1 - .06 * (n % 3)  # alternate neighbours (vertebrae, ribs)
-    base = {'Skeleton': (.90, .86, .76), 'Muscles': (.62, .21, .19), 'Arteries': (.78, .10, .12),
-            'Veins': (.20, .30, .70), 'Heart and lungs': (.88, .62, .64)}.get(g, (.70, .70, .70))
+    base = {'Skeletal system': (.90, .86, .76), 'Muscular system': (.62, .21, .19), 'artery': (.78, .10, .12),
+            'vein': (.20, .30, .70), 'Circulatory system': (.68, .18, .22),
+            'Respiratory system': (.88, .62, .64)}.get(g, (.70, .70, .70))
     if name.startswith('costal'):
         base = (.80, .86, .90)
     return tuple(round(c * shade, 4) for c in base)

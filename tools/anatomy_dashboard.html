@@ -64,7 +64,7 @@ input[type=search] { width:100%; background:#0f1215; color:var(--text); border:1
       <button data-view="top">Top</button><button data-view="three">Three-quarter</button>
     </div>
     <div class="btns"><button id="shot">Save image</button></div>
-    <div class="small">Drag to orbit · right-drag or Shift-drag to pan · wheel to zoom · click a structure to select it, or a cut face to read its tissue.</div>
+    <div class="small">Each body system has a visibility box and an opacity slider; open it to set each structure. Drag to orbit · right-drag or Shift-drag to pan · wheel to zoom · click a structure to select it, or a cut face to read its tissue.</div>
   </details>
 
   <details open><summary>Section planes</summary>
@@ -90,7 +90,7 @@ input[type=search] { width:100%; background:#0f1215; color:var(--text); border:1
 
   <details open><summary>Structures</summary>
     <div id="sel" class="small">Nothing selected.</div>
-    <div class="btns"><button id="hideSel">Hide selected</button><button id="isoSel">Isolate selected</button><button id="showAll">Show all</button></div>
+    <div class="btns"><button id="hideSel">Hide selected</button><button id="isoSel">Isolate selected</button><button id="showAll">Show all</button><button id="hideAll">Hide all</button></div>
     <input type="search" id="filter" placeholder="Filter by name">
     <div id="groups"></div>
   </details>
@@ -547,7 +547,14 @@ for (const g of META.groups) {
 }
 $('#hideSel').addEventListener('click', () => { const o = objects[S.selected]; if (o) { o.visible = false; refreshChecks(); } });
 $('#isoSel').addEventListener('click', () => { if (S.selected < 0) return; objects.forEach(o => { o.visible = o.index === S.selected; }); refreshChecks(); });
-$('#showAll').addEventListener('click', () => { objects.forEach(o => { o.visible = true; }); refreshChecks(); });
+const setAll = on => {
+  objects.forEach(o => { o.visible = on; });
+  Object.values(groups).forEach(g => { g.visible = true; });
+  document.querySelectorAll('#groups summary input[type=checkbox]').forEach(c => { c.checked = true; });
+  refreshChecks();
+};
+$('#showAll').addEventListener('click', () => setAll(true));
+$('#hideAll').addEventListener('click', () => setAll(false));
 $('#filter').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase();
   rows.forEach(r => { r.el.style.display = !q || r.o.label.toLowerCase().includes(q) ? '' : 'none'; });
