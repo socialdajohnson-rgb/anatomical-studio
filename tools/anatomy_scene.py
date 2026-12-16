@@ -3,15 +3,17 @@
 blender -b [Anatomy.blend] --python anatomy_scene.py -- MODE RUN_DIR    MODE: build, verify, render
 
 World frame: metres, X = patient Right, Y = Anterior, Z = Superior (RAS mm x 0.001).
-Each structure is one object whose mesh is exactly its raw OBJ (unmodified). Smoothing,
-colour and cutting are reversible styling: a modifier, a material and a shader.
+Each structure is one object with a smooth display surface (its mask blurred 1.2 mm,
+surface at 0.5). The unmodified raw voxel mesh of every structure is kept in the excluded
+collection 'Raw voxel surfaces (reference)'. Colour and cutting are reversible styling.
 Section planes: 'Slice X (sagittal)', 'Slice Y (coronal)', 'Slice Z (axial)'. Drag one
 along its axis (it is locked to that axis). Its 'cut' property removes anatomy on one
 side: 1 = + side (right, front or top), -1 = - side, 0 = no cut. The plane shows the CT
-slice at its position, tinted by segment colour, so cut organs show their interior;
-outside the body outline the plane is clear.
-Controls (object 'Controls'): smoothing 0/1, label_tint, skin_opacity, organ_opacity and
-plane_opacity (0..1). Lower organ_opacity to see the 'Interior detail' objects inside
+slice at its position, coloured by tissue (air, lung, fat, soft tissue, contrast-bright,
+bone) so wall and layer thickness reads directly, and tinted by segment colour; outside the
+body outline the plane is clear.
+Controls (object 'Controls'): tissue_colour (0 grey .. 1 tissue colours), window and level
+(HU), label_tint, skin_opacity, organ_opacity and plane_opacity (0..1). Lower organ_opacity to see the 'Interior detail' objects inside
 organs: CT-intensity layers (brighter, darker, dense) found inside each organ outline.
 View in Material Preview or Rendered shading; Solid shading ignores the cut shader.
 """
@@ -41,9 +43,10 @@ atlas = json.loads((run / '05-atlas' / 'atlas.json').read_text())
 RAS = np.array(frame['xyz_to_ras'])
 Z, Y, X = frame['shape_zyx']
 PLANES = (('Slice X (sagittal)', 0), ('Slice Y (coronal)', 1), ('Slice Z (axial)', 2))
-SOURCE = {'S1': 'Synthetic case S1: fabricated shapes, not anatomy.',
-          'A1': ('TCIA Pancreas-CT v2 (CC BY 3.0), one public subject. Contrast-enhanced abdominal CT, '
-                 'portal-venous phase. Roth H. et al. (2016), doi:10.7937/K9/TCIA.2016.tNB1kqBU.')}
+RAW = 'Raw voxel surfaces (reference)'
+SMOOTH = 'mask blurred 1.2 mm, iso 0.5'
+TISSUES = tuple((hu, rgb) for _, hu, rgb in pal.TISSUES)  # colours on the planes, by HU lower bound
+SOURCE = pal.SOURCE
 
 
 def require(ok, reason):
@@ -186,6 +189,44 @@ def section_material(scan_frame, ct, lab, controls):
         t.image, t.interpolation, t.extension = img, 'Closest', 'CLIP'
         links.new(uv.outputs[0], t.inputs['Vector'])
         texs.append(t)
+    # Decode HU from the atlas byte, then window it and colour it by tissue.
+    code = nodes.new('ShaderNodeSeparateColor')
+    links.new(texs[0].outputs['Color'], code.inputs[0])
+    hu = math_node(nodes, 'MULTIPLY_ADD', code.outputs[0], 2040.0, links)
+    hu.node.inputs[2].default_value = -1024.0
+    knobs = {}
+    for prop in ('window', 'level', 'tissue_colour'):
+        val = nodes.new('ShaderNodeValue')
+        val.name = prop
+        driver(mat.node_tree, f'nodes["{prop}"].outputs[0].default_value', controls, prop)
+        knobs[prop] = val.outputs[0]
+    low = math_node(nodes, 'SUBTRACT', knobs['level'], math_node(nodes, 'MULTIPLY', knobs['window'], .5, links), links)
+    grey = math_node(nodes, 'DIVIDE', math_node(nodes, 'SUBTRACT', hu, low, links), knobs['window'], links)
+    grey.node.use_clamp = True
+    ramp = nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.interpolation = 'CONSTANT'
+    links.new(code.outputs[0], ramp.inputs['Fac'])
+    els = ramp.color_ramp.elements  # starts with two elements, at 0 and 1
+    for i, (h, rgb) in enumerate(TISSUES):
+        pos = max(0.0, (h + 1024) / 2040)
+        if i < 2:
+            e = els[i]
+            e.position = pos
+        else:
+            e = els.new(pos)  # positions rise, so each new element lands last
+        e.color = (*rgb, 1)
+    shade = math_node(nodes, 'MULTIPLY_ADD', grey, .8, links)
+    shade.node.inputs[2].default_value = .45
+    textured = nodes.new('ShaderNodeMix')
+    textured.data_type, textured.blend_type = 'RGBA', 'MULTIPLY'
+    textured.inputs['Factor'].default_value = 1
+    links.new(ramp.outputs['Color'], textured.inputs[6])
+    links.new(shade, textured.inputs[7])
+    base = nodes.new('ShaderNodeMix')
+    base.data_type = 'RGBA'
+    links.new(knobs['tissue_colour'], base.inputs['Factor'])
+    links.new(grey, base.inputs[6])
+    links.new(textured.outputs[2], base.inputs[7])
     tint = nodes.new('ShaderNodeValue')
     tint.name = 'label tint'
     driver(mat.node_tree, 'nodes["label tint"].outputs[0].default_value', controls, 'label_tint')
@@ -197,7 +238,7 @@ def section_material(scan_frame, ct, lab, controls):
     blend.data_type = 'RGBA'
     blend.blend_type = 'MULTIPLY'
     links.new(amount, blend.inputs['Factor'])
-    links.new(texs[0].outputs['Color'], blend.inputs[6])
+    links.new(base.outputs[2], blend.inputs[6])
     links.new(texs[1].outputs['Color'], blend.inputs[7])
     # Multiply keeps CT texture visible inside the tint; lift the colour so tints stay bright.
     lift = nodes.new('ShaderNodeMix')
@@ -275,13 +316,17 @@ def build():
     scene.collection.children.link(tools)
     scene.collection.children.link(studio)
     controls = bpy.data.objects.new('Controls', None)
-    for prop, value, desc in (('smoothing', 1, 'Display smoothing on (1) or raw voxel surfaces (0)'),
-                              ('label_tint', .45, 'Segment colour on the section planes'),
-                              ('skin_opacity', .12, 'Opacity of the body surface'),
-                              ('organ_opacity', 1., 'Opacity of organs and other structures'),
-                              ('plane_opacity', 1., 'Opacity of the CT on the section planes')):
+    for prop, value, lo, hi, desc in (
+            ('tissue_colour', .75, 0, 1, 'Colour the CT on the planes by tissue (fat, soft tissue, contrast, bone, '
+                                         'lung, air) so wall and layer thickness reads directly'),
+            ('window', 450., 50, 2500, 'CT window width (HU) on the planes'),
+            ('level', 40., -1000, 1000, 'CT window centre (HU) on the planes'),
+            ('label_tint', .3, 0, 1, 'Segment colour on the section planes'),
+            ('skin_opacity', .12, 0, 1, 'Opacity of the body surface'),
+            ('organ_opacity', 1., 0, 1, 'Opacity of organs and other structures'),
+            ('plane_opacity', 1., 0, 1, 'Opacity of the CT on the section planes')):
         controls[prop] = value
-        controls.id_properties_ui(prop).update(min=0, max=1, description=desc)
+        controls.id_properties_ui(prop).update(min=lo, max=hi, soft_min=lo, soft_max=hi, description=desc)
     tools.objects.link(controls)
     holder = bpy.data.objects.new('Scan frame', None)
     holder.empty_display_type = 'ARROWS'
@@ -292,25 +337,31 @@ def build():
     planes = make_planes(tools)
     cut = cut_group(planes)
     layer = bpy.context.view_layer
+    raw_coll = bpy.data.collections.new(RAW)
+    scene.collection.children.link(raw_coll)
+
+    def load(path, coll_layer, title):
+        layer.active_layer_collection = coll_layer
+        before = set(bpy.data.objects)
+        res = bpy.ops.wm.obj_import(filepath=str(run / '04-meshes' / path), global_scale=.001,
+                                    forward_axis='Y', up_axis='Z', validate_meshes=False)
+        require(res == {'FINISHED'}, f'import {path}')
+        obj, = set(bpy.data.objects) - before
+        obj.name = obj.data.name = title
+        obj.data.materials.clear()
+        return obj
     for rec in RECORDS:
         name = rec['object']
-        layer.active_layer_collection = layer.layer_collection.children['Anatomy'].children[pal.group(name)]
-        before = set(bpy.data.objects)
-        res = bpy.ops.wm.obj_import(filepath=str(run / '04-meshes' / rec['file']), global_scale=.001,
-                                    forward_axis='Y', up_axis='Z', validate_meshes=False)
-        require(res == {'FINISHED'}, f'import {name}')
-        obj, = set(bpy.data.objects) - before
-        obj.name = obj.data.name = pal.pretty(name)
-        obj.data.materials.clear()
-        obj.data.materials.append(structure_material(name, pal.colour(name), cut, controls))
+        mat = structure_material(name, pal.colour(name), cut, controls)
+        raw = load(rec['file'], layer.layer_collection.children[RAW], pal.pretty(name) + ' (raw voxels)')
+        raw.data.materials.append(mat)
+        raw['sha256'] = rec['sha256']
+        obj = load(rec['smooth_file'], layer.layer_collection.children['Anatomy'].children[pal.group(name)],
+                   pal.pretty(name))
+        obj.data.materials.append(mat)
         obj.data.polygons.foreach_set('use_smooth', np.ones(len(obj.data.polygons), bool))
-        smooth = obj.modifiers.new('Display smoothing', 'LAPLACIANSMOOTH')
-        smooth.iterations, smooth.lambda_factor, smooth.lambda_border = 6, .6, 0
-        smooth.use_volume_preserve = True
-        smooth.use_normalized = True
-        driver(obj, 'modifiers["Display smoothing"].show_viewport', controls, 'smoothing')
-        driver(obj, 'modifiers["Display smoothing"].show_render', controls, 'smoothing')
         obj['structure'] = name
+        obj['surface'] = f'smoothed display surface ({SMOOTH}); raw voxel mesh in "{RAW}"'
         obj['sha256'] = rec['sha256']
         obj['review'] = 'pending'
         for k, v in rec['flags'].items():
@@ -318,7 +369,8 @@ def build():
         if name == 'body':
             obj.hide_select = True
             obj.visible_shadow = False
-    ct = atlas_image('CT slices', np.load(run / '05-atlas' / 'ct.npy'), 'sRGB')
+    layer.layer_collection.children[RAW].exclude = True  # kept in the file, out of the view
+    ct = atlas_image('CT slices', np.load(run / '05-atlas' / 'ct.npy'), 'Non-Color')
     lab = atlas_image('Segment slices', np.load(run / '05-atlas' / 'labels.npy'), 'Non-Color')
     section = section_material(holder, ct, lab, controls)
     for plane in planes:
@@ -384,12 +436,15 @@ def verify():
     report = dict(case=CASE, structures={}, checks={})
     worst = 0.0
     for rec in RECORDS:
-        obj = scene.objects[pal.pretty(rec['object'])]
-        require(obj.users_collection[0].name == pal.group(rec['object']), f"{obj.name} group")
+        shown = scene.objects[pal.pretty(rec['object'])]
+        require(shown.users_collection[0].name == pal.group(rec['object']), f"{shown.name} group")
+        require(len(shown.data.polygons) == rec['smooth_faces'], f'{shown.name} display surface')
+        obj = scene.objects[pal.pretty(rec['object']) + ' (raw voxels)']
+        require(obj.users_collection[0].name == RAW, f'{obj.name} reference collection')
         me = obj.data
         v = np.empty(len(me.vertices) * 3)
         me.vertices.foreach_get('co', v)
-        m = np.array(obj.matrix_world)
+        m = np.array(obj.matrix_basis)  # no parent; excluded objects have no evaluated matrix_world
         w = (v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]) * 1000
         f = np.empty(len(me.loops), np.int64)
         me.loops.foreach_get('vertex_index', f)
@@ -404,12 +459,10 @@ def verify():
             f = remap[f]
         worst = max(worst, float(np.abs(np.sort(w, 0) - np.sort(src_v, 0)).max()))
         require(np.array_equal(canonical(f.reshape(-1, 3)), canonical(src_f)), f'{obj.name} faces or winding')
-        mod = obj.modifiers.get('Display smoothing')
-        require(mod and obj.animation_data and len(obj.animation_data.drivers) == 2, f'{obj.name} smoothing')
         require(obj.data.materials[0].node_tree.nodes.get('Group').node_tree.name == 'Section cut', 'cut shader')
         report['structures'][rec['object']] = dict(group=pal.group(rec['object']), vertices=len(w),
                                                    faces=len(src_f), flags=rec['flags'])
-    report['checks']['max_vertex_displacement_mm'] = worst
+    report['checks']['max_vertex_displacement_mm'] = worst  # raw reference meshes vs their OBJs
     require(worst < 1e-3, 'vertex displacement')
     g = bpy.data.node_groups['Section cut']
     require(len(g.animation_data.drivers) == 3, 'plane drivers')
@@ -417,6 +470,7 @@ def verify():
         p = scene.objects[name]
         require(sum(not x for x in p.lock_location) == 1 and not p.lock_location[axis], f'{name} axis lock')
         require(p.data.materials[0].name == 'Section CT', f'{name} material')
+        require(len(p.data.materials[0].node_tree.animation_data.drivers) == 5, f'{name} display drivers')
     holder = scene.objects['Scan frame']
     require(np.allclose(np.array(holder.matrix_world), RAS * [[.001], [.001], [.001], [1]], atol=1e-9),
             'scan frame')

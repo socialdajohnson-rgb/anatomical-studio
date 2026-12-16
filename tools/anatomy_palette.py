@@ -8,6 +8,15 @@ GROUPS = ('Body surface', 'Skeleton', 'Muscles', 'Arteries', 'Veins', 'Heart and
           'Urinary and reproductive', 'Glands', 'Nervous system', 'Other', 'Interior detail')
 KINDS = {'bright': ('brighter interior', (1.0, .80, .42)), 'dark': ('darker interior', (.10, .30, .42)),
          'dense': ('dense interior', (.80, .26, .30))}
+# Tissue bands for colouring the CT on section planes: (name, lowest HU, linear RGB).
+# Bands are by intensity only; contrast-bright tissue and bone can overlap in HU.
+TISSUES = (('Air', -1024, (.02, .02, .03)), ('Lung', -900, (.50, .64, .78)),
+           ('Partial air (lung edge, gas mix)', -500, (.32, .36, .42)), ('Fat', -190, (.96, .80, .38)),
+           ('Soft tissue and muscle', -30, (.72, .28, .26)), ('Contrast-bright tissue', 150, (.96, .52, .52)),
+           ('Bone and dense calcium', 400, (.95, .93, .85)))
+SOURCE = {'S1': 'Synthetic case S1: fabricated shapes, not anatomy.',
+          'A1': ('TCIA Pancreas-CT v2 (CC BY 3.0), one public subject. Contrast-enhanced abdominal CT, '
+                 'portal-venous phase. Roth H. et al. (2016), doi:10.7937/K9/TCIA.2016.tNB1kqBU.')}
 _ORGANS = {
     'liver': (.50, .17, .13), 'spleen': (.47, .16, .30), 'kidney_left': (.74, .33, .27),
     'kidney_right': (.74, .33, .27), 'kidney_cyst_left': (.55, .78, .86), 'kidney_cyst_right': (.55, .78, .86),

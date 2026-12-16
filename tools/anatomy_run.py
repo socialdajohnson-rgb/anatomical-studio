@@ -139,6 +139,81 @@ def mesh_structure(mask, ras, step=1):
     return np.vstack(vs), np.vstack(fs), flags
 
 
+SMOOTH_MM = 1.2  # Gaussian width for display surfaces: removes voxel steps, keeps form
+TAUBIN = (.5, -.53, 12)  # lambda, mu, iterations: smooths slice terracing without shrinking
+
+
+def taubin(v, f, lam=TAUBIN[0], mu=TAUBIN[1], iterations=TAUBIN[2]):
+    """Taubin lambda/mu smoothing on the mesh's own edges (volume-preserving)."""
+    from scipy import sparse
+    n = len(v)
+    i = np.concatenate([f[:, 0], f[:, 1], f[:, 2], f[:, 1], f[:, 2], f[:, 0]])
+    j = np.concatenate([f[:, 1], f[:, 2], f[:, 0], f[:, 0], f[:, 1], f[:, 2]])
+    adj = sparse.csr_matrix((np.ones(len(i)), (i, j)), shape=(n, n))
+    adj.data[:] = 1
+    deg = np.asarray(adj.sum(1)).ravel()
+    deg[deg == 0] = 1
+    avg = sparse.diags(1 / deg) @ adj
+    v = v.astype(np.float64)
+    for _ in range(iterations):
+        v = v + lam * (avg @ v - v)
+        v = v + mu * (avg @ v - v)
+    return v
+
+
+def smooth_surfaces(mask, ras, step=1, sigma_mm=SMOOTH_MM):
+    """Display surfaces from the lightly blurred mask (iso 0.5), full and browser detail.
+
+    The raw voxel mesh stays the reference. Blur width is set in millimetres per axis,
+    at least 0.8 voxel, so anisotropic slices smooth evenly. Thin parts that would vanish
+    are retried with a narrower blur. Remaining slice terracing is removed with Taubin
+    smoothing, which does not shrink the surface. Returns {'display': (v, f), 'web': (v, f)} in RAS mm.
+    """
+    from skimage.measure import marching_cubes
+    if step > 1:
+        mask = mask[::step, ::step, ::step]
+        ras = ras @ np.diag([step, step, step, 1])
+    spacing_zyx = np.linalg.norm(ras[:3, :3], axis=0)[::-1]
+    box = ndimage.find_objects(mask.astype(np.uint8))[0]
+    for scale in (1, .6, .35):
+        sigma = np.maximum(sigma_mm * scale / spacing_zyx, .8 * scale)
+        pad = int(np.ceil(3 * sigma.max())) + 2
+        lo = [b.start - pad for b in box]
+        crop = np.pad(mask, pad)[tuple(slice(b.start, b.stop + 2 * pad) for b in box)]
+        field = ndimage.gaussian_filter(crop.astype(np.float32), sigma)
+        if field.max() > .55:
+            break
+    out = {}
+    for key, size in (('display', 1), ('web', 2)):
+        try:
+            v, f, _, _ = marching_cubes(field, .5, step_size=size, allow_degenerate=False)
+        except (RuntimeError, ValueError):
+            v, f, _, _ = marching_cubes(field, .5, step_size=1, allow_degenerate=False)
+        if size == 2 and len(f) < 200:  # tiny structures keep full detail in the browser
+            v, f, _, _ = marching_cubes(field, .5, step_size=1, allow_degenerate=False)
+        v = taubin(v, f)
+        xyz = (v + lo)[:, ::-1]
+        w = xyz @ ras[:3, :3].T + ras[:3, 3]
+        a, b, c = w[f].transpose(1, 0, 2)
+        if np.einsum('ij,ij->', a - w.mean(0), np.cross(b - w.mean(0), c - w.mean(0))) < 0:
+            f = f[:, [0, 2, 1]]
+        out[key] = (w, f.astype(np.uint32))
+    return out
+
+
+def _write_smooth(run, name, mask, ras, step=1):
+    from label_surface import export
+    surf = smooth_surfaces(mask, ras, step, 3.0 if name == 'body' else SMOOTH_MM)
+    (run / '04-meshes' / 'smooth').mkdir(exist_ok=True)
+    (run / '04-meshes' / 'web').mkdir(exist_ok=True)
+    v, f = surf['display']
+    export(run / '04-meshes' / 'smooth' / f'{name}.obj', v, f.astype(np.int64))
+    wv, wf = surf['web']
+    np.savez(run / '04-meshes' / 'web' / f'{name}.npz', v=wv.astype(np.float32), f=wf)
+    return dict(smooth_file=f'smooth/{name}.obj', smooth_faces=len(f), web_file=f'web/{name}.npz',
+                web_faces=len(wf))
+
+
 def stage_meshes(run):
     from label_surface import export
     info = case_run._load(run / '01-import' / 'import.json')
@@ -160,7 +235,8 @@ def stage_meshes(run):
         path = dest / f'{name}.obj'
         export(path, v, f)
         records.append(dict(object=name, file=path.name, vertices=len(v), faces=len(f), flags=flags,
-                            sha256=case_run._sha(path), seconds=round(time.monotonic() - t, 2)))
+                            sha256=case_run._sha(path), **_write_smooth(run, name, mask, ras, step),
+                            seconds=round(time.monotonic() - t, 2)))
     _save(dest / 'meshes.json', dict(frame='RAS mm', meshes=records, failed=failed))
     return dict(meshes=len(records), failed=sorted(failed), faces=sum(r['faces'] for r in records))
 
@@ -243,7 +319,8 @@ def stage_interior(run):
             path = dest / f'{obj}.obj'
             export(path, v, f)
             records.append(dict(object=obj, parent=name, kind=kind, file=f'interior/{path.name}',
-                                vertices=len(v), faces=len(f), flags=flags, sha256=case_run._sha(path)))
+                                vertices=len(v), faces=len(f), flags=flags, sha256=case_run._sha(path),
+                                **_write_smooth(run, obj, mask, ras)))
     _save(run / '04-meshes' / 'interior.json', dict(meshes=records, failed=failed))
     return dict(layers=len(records), failed=sorted(failed))
 
@@ -251,6 +328,13 @@ def stage_interior(run):
 def _palette(names):
     import anatomy_palette
     return {n: anatomy_palette.colour(n) for n in names}
+
+
+HU_CODING = 'byte = clip((HU + 1024) / 8, 0, 255); HU = byte * 8 - 1024'
+
+
+def hu_code(hu):
+    return np.clip(np.round((hu + 1024) / 8), 0, 255).astype(np.uint8)
 
 
 def stage_atlas(run):
@@ -270,10 +354,10 @@ def stage_atlas(run):
     lut = np.zeros((256, 4), np.uint8)
     for i, name in table.items():
         lut[int(i)] = [round(255 * c) for c in _palette([name])[name]] + [255]
-    window = np.clip((hu - (50 - 250)) / 500, 0, 1)  # W500 L50: soft tissue and bone edges
+    code = hu_code(hu)
     for k in range(Z):
         r, c = divmod(k, cols)
-        grey[r * Y:(r + 1) * Y, c * X:(c + 1) * X] = np.round(window[k] * 255)
+        grey[r * Y:(r + 1) * Y, c * X:(c + 1) * X] = code[k]
         tile = lut[labels[k]]
         # Alpha: 255 segmented structure, 128 other tissue inside the body, 0 outside.
         tile[..., 3] = np.where(labels[k] > 0, 255, np.where(body[k], 128, 0))
@@ -282,7 +366,7 @@ def stage_atlas(run):
     dest.mkdir()
     np.save(dest / 'ct.npy', grey)
     np.save(dest / 'labels.npy', colour)
-    _save(dest / 'atlas.json', dict(cols=cols, rows=rows, tile_xy=[X, Y], slices=Z, window='W500 L50'))
+    _save(dest / 'atlas.json', dict(cols=cols, rows=rows, tile_xy=[X, Y], slices=Z, coding=HU_CODING))
     return dict(cols=cols, rows=rows)
 
 

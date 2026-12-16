@@ -48,10 +48,11 @@ name=segment; step "${box[@]}" "${seg[@]}" -- "${py[@]}" "$PWD/tools/anatomy_run
 for name in meshes interior atlas; do
     step "${box[@]}" -- "${py[@]}" "$PWD/tools/anatomy_run.py" "$name" "$out"
 done
+name=dashboard; step "${box[@]}" -- "${py[@]}" "$PWD/tools/anatomy_web.py" "$out"
 bl=("${box[@]}" --ro-bind "$blender" /blender --ro-bind /etc/fonts /etc/fonts -- /blender/blender -b
     --factory-startup --disable-autoexec --offline-mode -t 8)
 name=build; step "${bl[@]}" --python-exit-code 1 --python "$PWD/tools/anatomy_scene.py" -- build "$out"
 for name in verify render; do
     step "${bl[@]}" "$out/06-scene/Anatomy-$case_id.blend" --python-exit-code 1 --python "$PWD/tools/anatomy_scene.py" -- "$name" "$out"
 done
-echo "DONE | $case_id | $out/06-scene/Anatomy-$case_id.blend"
+echo "DONE | $case_id | $out/06-scene/Anatomy-$case_id.blend | $out/07-dashboard/Anatomy-$case_id.html"
