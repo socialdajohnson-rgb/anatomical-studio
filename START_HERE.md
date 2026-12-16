@@ -6,7 +6,7 @@
 
 **Phase** · M1 public CT pilot. **0/5 milestones accepted, 0/3 cases selected, 0/6 scored runs.**
 
-**Next action** · Opus owns delivery. The [mask adapter](evidence/AS-629.md) passes its synthetic Blender reopen check. Next: one command per case from import through Slicer masks to a Blender scene, on synthetic inputs. See [Opus handoff](CLAUDE.md). A1 spleen review can proceed in parallel.
+**Next action** · Opus owns delivery. `bash tools/run_case.sh S1` now takes a synthetic DICOM series to a verified, editable Blender scene with overlays, repeatably ([S1 evidence](evidence/S1-case-runner.md)). Next: record the three A1 spleen views, then run A1 with the `totalseg` engine. Meanwhile, add reversible display smoothing and a turntable. See [Opus handoff](CLAUDE.md).
 
 ## Case gate
 
@@ -16,4 +16,4 @@ A1 is already [verified locally](evidence/AS-161.md). No repeat download. Both k
 
 ## Reuse
 
-[Interface](tasks/AS-629.txt) · [Mask adapter](pipeline/mask_adapter.py) · [Blender check](evidence/AS-630.md) · [Setup](plan/setup.md) · [Synthetic inference](evidence/AS-365.md) · [Editable masks](evidence/AS-554.md) · [Blender render](evidence/AS-555.md)
+[Interface](tasks/AS-629.txt) · [Mask adapter](pipeline/mask_adapter.py) · [Case runner](tools/run_case.sh) · [Blender check](evidence/AS-630.md) · [Setup](plan/setup.md) · [Synthetic inference](evidence/AS-365.md) · [Editable masks](evidence/AS-554.md) · [Blender render](evidence/AS-555.md)
