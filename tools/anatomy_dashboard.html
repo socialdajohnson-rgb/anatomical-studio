@@ -245,7 +245,7 @@ const CAM = { target: VIEW_CENTRE.slice(), dist: 0, yaw: -0.6, pitch: 0.4 };
 const VIEWS = { front: [0, 0.12], back: [Math.PI, 0.12], right: [Math.PI / 2, 0.1], left: [-Math.PI / 2, 0.1], top: [0, 1.5], three: [-0.6, 0.4] };
 const groups = Object.fromEntries(META.groups.map(g => [g, { visible: true, opacity: 1 }]));
 const objects = META.objects.map((o, i) => ({ ...o, index: i, visible: true, opacity: 1 }));
-let quadVAO, ctTex, labTex, palTex, pickFBO = null;
+let quadVAO, ctTex, labTex, palTex, pickFBO = null, READY = false;
 
 async function load() {
   status('Unpacking meshes…');
@@ -366,6 +366,7 @@ function useMesh(cam, pick) {
   planeUniforms(meshProg); gl.uniform1i(meshProg.u.uPick, pick ? 1 : 0);
 }
 function render(pick) {
+  if (!READY) return;  // nothing to draw until every mesh and volume is on the GPU
   const cam = camera(); frameMats = cam;
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.clearColor(0, 0, 0, 0);
@@ -415,6 +416,7 @@ function orientationLabels(cam) {
 
 // ---------- picking ----------
 function pickAt(x, y) {
+  if (!READY) return null;
   const w = canvas.width, h = canvas.height;
   if (!pickFBO || pickFBO.w !== w || pickFBO.h !== h) {
     if (pickFBO) { gl.deleteFramebuffer(pickFBO.fb); gl.deleteTexture(pickFBO.tex); gl.deleteRenderbuffer(pickFBO.rb); }
@@ -427,10 +429,13 @@ function pickAt(x, y) {
     pickFBO = { fb, tex, rb, w, h };
   }
   gl.bindFramebuffer(gl.FRAMEBUFFER, pickFBO.fb);
+  const t0 = performance.now();
   render(true);
   const px = new Uint8Array(4), dpr = canvas.width / canvas.clientWidth;
   gl.readPixels(Math.round(x * dpr), Math.round(h - y * dpr), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  // Without GPU acceleration a pick can take a second: keep click-to-identify, drop hover.
+  if (performance.now() - t0 > 80 && hoverOn) { hoverOn = false; $('#hud').textContent += ' · software rendering: hover names off, click to identify'; }
   redraw();
   if (px[3] === 255) return { object: px[0] + (px[1] << 8) - 1 };
   if (px[3] === 128) return { label: px[0], hu: px[1] * 8 - 1024 };
@@ -472,9 +477,10 @@ canvas.addEventListener('pointerup', e => {
   showTip(hit, e);
 });
 canvas.addEventListener('wheel', e => { e.preventDefault(); CAM.dist = Math.max(RADIUS * 0.15, Math.min(RADIUS * 12, CAM.dist * Math.exp(e.deltaY * 0.0012))); redraw(); }, { passive: false });
-let hoverTimer = null;
+let hoverTimer = null, hoverOn = true;
 function scheduleHover(e) {
   clearTimeout(hoverTimer);
+  if (!hoverOn) return;
   hoverTimer = setTimeout(() => { const r = canvas.getBoundingClientRect(); showTip(pickAt(e.clientX - r.left, e.clientY - r.top), e); }, 180);
 }
 function showTip(hit, e) {
@@ -604,7 +610,7 @@ $('#about').innerHTML = `<p>${esc(META.note)}</p>
 $('#hud').textContent = `${objects.length} objects · ${(objects.reduce((s, o) => s + o.i_count, 0) / 3e6).toFixed(2)} M triangles`;
 
 new ResizeObserver(redraw).observe(canvas);
-load().then(() => { window.DASHBOARD_READY = true; redraw(); }).catch(err => { status('Could not load the scene: ' + err.message); console.error(err); });
+load().then(() => { READY = true; render(false); window.DASHBOARD_READY = true; redraw(); }).catch(err => { status('Could not load the scene: ' + err.message); console.error(err); });
 </script>
 </body>
 </html>

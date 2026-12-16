@@ -6,7 +6,7 @@
 
 **Phase** · M1 public CT pilot. **0/5 milestones accepted, 0/3 cases selected, 0/6 scored runs.**
 
-**Next action** · Opus owns delivery. `bash tools/run_anatomy.sh A1` builds a full-anatomy Blender scene (60 structures, 16 interior-detail layers, sliding section planes) from the public A1 scan ([guide and evidence](evidence/A1-anatomy-scene.md)). Alex to review that scene and check A1 for the right kidney the model misses ([A1 run](evidence/A1-dev-run.md)), then record the three spleen views. See [Opus handoff](CLAUDE.md).
+**Next action** · Opus owns delivery. `bash tools/run_anatomy.sh A1` builds a full-anatomy Blender scene (smooth surfaces, interior-detail layers, tissue-coloured sliding section planes) and an offline browser dashboard from the public A1 scan ([guide and evidence](evidence/A1-anatomy-scene.md)). Alex to review that scene and check A1 for the right kidney the model misses ([A1 run](evidence/A1-dev-run.md)), then record the three spleen views. See [Opus handoff](CLAUDE.md).
 
 ## Case gate
 
