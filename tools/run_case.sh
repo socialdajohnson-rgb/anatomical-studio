@@ -50,7 +50,10 @@ stages=(source import segment masks meshes overlays)
 for name in "${stages[@]}"; do
     extra=(); args=()
     [[ $name == segment ]] && { extra=("${seg[@]}"); args=("$engine"); }
-    step "${box[@]}" "${extra[@]}" -- "${py[@]}" "$name" "$out" "${args[@]}"
+    run=("${py[@]}")
+    # DICOM reading uses the verified metadata env (pydicom, DuckDB index), as AS-126 set up.
+    [[ $name == import ]] && run=("$PWD/.venv/meta/bin/python" -I -B "$PWD/tools/case_run.py")
+    step "${box[@]}" "${extra[@]}" -- "${run[@]}" "$name" "$out" "${args[@]}"
 done
 bl=("${box[@]}" --ro-bind "$blender" /blender --ro-bind /etc/fonts /etc/fonts -- /blender/blender -b
     --factory-startup --disable-autoexec --offline-mode -t 4)

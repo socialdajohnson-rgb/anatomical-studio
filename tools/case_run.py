@@ -5,7 +5,7 @@ Usage: case_run.py STAGE RUN_DIR [ENGINE]. Each stage reads the previous stage's
 and writes only its own. Nothing here prints scan values, identifiers or paths.
 
 Frames: the importer builds the DICOM voxel XYZ (column, row, slice) -> LPS mm affine.
-The scan NIfTI and the label NIfTI carry the RAS form. The .seg.nrrd stores LPS, as
+The scan array and the label NIfTI carry the RAS form; scan.nrrd beside the masks is LPS. The .seg.nrrd stores LPS, as
 Slicer does. Meshes are built from the reopened .seg.nrrd, so a mask edited in Slicer
 flows into the meshes on the next run of the 'meshes' stage.
 """
@@ -69,10 +69,9 @@ def stage_import(run):
     lps = np.array(make_affine(first['ImageOrientationPatient'], first['ImagePositionPatient'],
                                first['PixelSpacing'], step))
     volume = np.stack([local_planes.plane(raw[i], headers[i]) for i in order])  # Z, Y, X
-    import nibabel as nib
     dest = run / '01-import'
     dest.mkdir()
-    nib.save(nib.Nifti1Image(volume.transpose(2, 1, 0), FLIP @ lps), dest / 'scan.nii.gz')
+    np.save(dest / 'scan.npy', volume)  # runs in the metadata env, which has no NIfTI writer
     info = dict(slices=len(raw), shape_zyx=list(volume.shape), xyz_to_lps=lps.tolist(),
                 xyz_to_ras=(FLIP @ lps).tolist(), spacing_xyz=np.linalg.norm(lps[:3, :3], axis=0).tolist(),
                 source_manifest_sha256=manifest)
@@ -105,11 +104,11 @@ def _a1_series():
 
 def _scan(run):
     import nibabel as nib
-    img = nib.load(run / '01-import' / 'scan.nii.gz')
     info = _load(run / '01-import' / 'import.json')
-    if not np.allclose(img.affine, info['xyz_to_ras'], rtol=0, atol=1e-5):
-        raise ValueError('scan frame changed after import')
-    return img, info
+    volume = np.load(run / '01-import' / 'scan.npy')
+    if list(volume.shape) != info['shape_zyx']:
+        raise ValueError('scan grid changed after import')
+    return nib.Nifti1Image(volume.transpose(2, 1, 0), np.array(info['xyz_to_ras'])), info
 
 
 def stage_segment(run, engine):
@@ -184,6 +183,15 @@ def stage_masks(run):
     for (n0, c0, m0), (n1, c1, m1) in zip(segments, again, strict=True):
         if n0 != n1 or c0 != c1 or not np.array_equal(m0, m1):
             raise ValueError(f'{n0}: segmentation changed on reopen')
+    # The scan beside its masks, so both open together in Slicer for editing.
+    import SimpleITK as sitk
+    lps = np.array(info['xyz_to_lps'])
+    spacing = np.linalg.norm(lps[:3, :3], axis=0)
+    scan = sitk.GetImageFromArray(np.asarray(img.dataobj).transpose(2, 1, 0))
+    scan.SetSpacing(spacing.tolist())
+    scan.SetOrigin(lps[:3, 3].tolist())
+    scan.SetDirection((lps[:3, :3] / spacing).ravel().tolist())
+    sitk.WriteImage(scan, str(dest / 'scan.nrrd'), useCompression=True)
     _save(dest / 'masks.json', dict(segments=[n for n, _, _ in segments], sha256=_sha(path)))
     return dict(segments=len(segments))
 
