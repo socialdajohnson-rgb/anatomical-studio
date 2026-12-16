@@ -5,10 +5,12 @@
 ```
 DICOM folder ──list──▶ series table ──import──▶ 01-import  scan.npy (HU, ZYX) + import.json (affine)
                                                   │
-                                       segment ───▶ 02-segment labels.npy, body.npy, labels.json
-                                                  │   TotalSegmentator 'total' (117 classes, CPU)
-                                                  │   + body outline (largest part + soft-tissue limbs, no table)
-                                                  │   + unlabelled bone (HU ≥ 250 outside dilated labels, ≥ 1 ml)
+                                       segment ───▶ 02-segment model_labels.npy   TotalSegmentator 'total' (117 classes, CPU)
+                                       refine ────▶ 02-segment labels.npy, body.npy, labels.json
+                                                  │   body outline: in-plane 4 mm opening breaks off couch shells
+                                                  │   and straps; parts kept only if they hold model-labelled tissue
+                                                  │   (drops cushions, water bags); regrown 8 mm inside the raw outline
+                                                  │   unlabelled bone: HU ≥ 250 inside the body, outside dilated labels, ≥ 1 ml
                                        meshes ────▶ 04-meshes  raw voxel surfaces + smooth surfaces per label
                                        interior ──▶ 04-meshes  intensity layers inside the body (by HU band)
                                        viewer ────▶ 07-dashboard  one self-contained HTML (WebGL 2)
@@ -40,12 +42,17 @@ RAS mm and placed in Blender at ×0.001 (metres), X = patient right, Y = anterio
 RAS↔LPS conversion happens once (`FLIP`). The Blender `verify` stage reopens the saved file and
 checks every vertex against the source meshes (max displacement is reported).
 
+`refine` reads only the model labels, so `studio rebuild` reapplies outline and surface fixes
+to a kept workspace without running the model again.
+
 ### Surfaces
 
 - Masks are blurred 1.2 mm (Gaussian) then iso-surfaced at 0.5, then Taubin-smoothed.
 - Thick slices (z spacing > 1.6 × in-plane): shape-based interpolation first (per-slice signed
   distance, linear in z, up to 6× upsampling), so 5 mm stacks do not show terraces.
-- Raw voxel surfaces are kept as hidden reference objects in Blender.
+- Raw voxel surfaces are kept as hidden reference objects in Blender. Each 6-connected piece must
+  be a closed, consistently oriented surface; pieces whose voxels touch only along an edge are
+  filled with a 2×2×2 closing and retried, and pieces that still fail are dropped and flagged.
 
 ### Viewer
 
@@ -83,7 +90,8 @@ headless-Chrome viewer check (`devtools/`).
 
 - intake policy: clean series, missing declarations, minors, float noise, tilt, missing slice,
   compressed syntax, unrelated files, empty folder, byte-checked import that keeps no identifiers;
-- surfaces: thick-slice interpolation, body outline keeps limbs and drops the table;
+- surfaces: thick-slice interpolation, non-manifold pieces repaired, body outline keeps limbs
+  and drops the table and a soft-tissue-density cushion;
 - naming and validation of `case.json`;
 - isolation: the worker refuses with network; the sandbox blocks network and outside writes;
 - end to end: `demo --engine truth`, checking report, permissions, canaries and workspace cleanup;

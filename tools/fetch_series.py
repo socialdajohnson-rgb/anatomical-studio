@@ -50,7 +50,7 @@ SOURCES = {
 # matched on body part or protocol text, chosen by the same seeded order. Never fdg_pet_ct_lesions
 # (reserved C) or the pancreas_ct pool. Contents beyond the catalog text are unknown until run.
 REGIONS = {
-    'H1': ('Head', 'cmb_%', r'^HEAD \|', (100, 400), None),
+    'H1': ('Head (picked series proved to be chest CT, 16 Dec)', 'cmb_%', r'^HEAD \|', (100, 400), None),
     'R1': ('Breast (female chest)', 'acrin_flt_breast', r'^BREAST \|', (80, 400), 'F'),
     'P1': ('Male pelvis', 'tcga_prad', r'^PROSTATE \|', (80, 400), 'M'),
     'P2': ('Female pelvis', 'cptac_ucec', r'^PELVIS \|', (60, 400), 'F'),

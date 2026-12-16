@@ -14,7 +14,7 @@ flags="--enable-unsafe-swiftshader"
 [[ ${2:-} == angle-gl ]] && flags="--use-gl=angle --use-angle=gl"
 [[ ${2:-} == software ]] && flags="--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader"
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+trap 'sleep 1; rm -rf "$work" 2>/dev/null || true' EXIT
 timeout 300 bwrap --dev-bind / / --unshare-net -- bash -c '
   google-chrome --headless=new --no-sandbox --no-first-run --disable-background-networking --disable-component-update \
     --user-data-dir="$1/profile" --window-size=1600,1000 --enable-webgl --ignore-gpu-blocklist $4 \
