@@ -1,6 +1,6 @@
 # Notices
 
-Anatomical Studio source code: the licence is set by the project owner before any redistribution.
+Anatomical Studio source code: Apache License 2.0 (`LICENSE`). Copyright 2026 Anatomical Studio.
 
 ## Included
 
