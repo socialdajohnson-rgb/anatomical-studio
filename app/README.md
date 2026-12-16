@@ -48,7 +48,7 @@ one extra "unlabelled bone" object, and the skin outline is built for every scan
 | Python | 3.12 with venv (`sudo apt install python3.12 python3.12-venv bubblewrap`) | downloaded by setup |
 | Memory | 16 GB minimum; 32 GB or more for long scans (legs, whole body) | same |
 | Disk | about 8 GB for setup, 12 GB free while building | 25 GB |
-| Time | 2 to 35 minutes per scan on an 8-core CPU (no GPU needed) | similar |
+| Time | 5 to 45 minutes per scan on the CPU (no GPU needed); long scans take longest | not measured |
 | Blender | optional, 4.2 or newer (tested 5.3) | optional |
 
 ## Setup (once)

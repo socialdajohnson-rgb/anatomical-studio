@@ -1,4 +1,4 @@
-# Anatomical Studio | 15 December 2026
+# Anatomical Studio | 16 December 2026
 
 [Dashboard](delivery/dashboard/index.html) · [Original plan](plan/Anatomical-Studio-Plan.md) · [Decisions](plan/decisions.md) · [Case rules](plan/cases.md)
 
@@ -6,7 +6,7 @@
 
 **Phase** · M1 public CT pilot. **0/5 milestones accepted, 0/3 cases selected, 0/6 scored runs.**
 
-**Next action** · Opus owns delivery. `bash tools/run_anatomy.sh A1` builds a full-anatomy Blender scene (smooth surfaces, interior-detail layers, tissue-coloured sliding section planes) and an offline browser dashboard from the public A1 scan ([guide and evidence](evidence/A1-anatomy-scene.md)). Two more public scans ran cleanly the same way: B1 abdomen and T1 chest ([B1 and T1 runs](evidence/B1-T1-public-runs.md)), unscored. Alex to review those scenes and check A1 for the right kidney the model misses ([A1 run](evidence/A1-dev-run.md)), then record the three spleen views. See [Opus handoff](CLAUDE.md).
+**Next action** · Release 0.9.0 is built: one app (`app/`, branch `release/merge-codex`) merging the Claude Code pipeline with Codex's Mac preview. `app/studio.sh build FOLDER` turns any CT DICOM folder into an offline viewer and an editable Blender scene, each stage without network access. Nine public scans across chest, breast, abdomen, both pelvises, arms and legs passed visual QA after four fixes ([release evidence](evidence/release-0.9.0.md), [engineering notes](app/docs/ENGINEERING.md)). The zip is in Git-ignored `dist/`. Alex to try the release, decide whether to merge the branch, and choose the source licence. The Mac path and online setup are untested. The older pilot steps below still stand: A1 right kidney check, then the three spleen views.
 
 ## Case gate
 

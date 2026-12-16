@@ -433,7 +433,8 @@ def deliver(s, result, out):
     src = s.run
     files = [(src / '07-dashboard' / f'Anatomy-{name}.html', dest / f'{name} viewer.html')]
     blend = src / '06-scene' / f'Anatomy-{name}.blend'
-    if blend.exists():
+    has_scene = blend.exists()
+    if has_scene:
         files.append((blend, dest / f'{name}.blend'))
     for png in sorted((src / '06-scene' / 'verification').glob('*.png')):
         files.append((png, dest / 'renders' / png.name))
@@ -446,7 +447,7 @@ def deliver(s, result, out):
     partial = result['failed_surfaces'] or result['scene']['status'] == 'failed'
     say(('Partial result: some parts failed (see report.json). ' if partial else 'Done. ') + f'Saved in {dest}')
     say(f"   {result['structures']} structures; viewer {result['viewer']['bytes'] / 1e6:.0f} MB"
-        + (f"; Blender scene {name}.blend" if blend.exists() else '; no Blender scene'))
+        + (f"; Blender scene {name}.blend" if has_scene else '; no Blender scene'))
     say('   ' + NOTICE)
     return dest
 

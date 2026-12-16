@@ -249,6 +249,23 @@ class EndToEnd(unittest.TestCase):
                     self.assertEqual(path.stat().st_mode & 0o077, 0, path.name)
                     self.assertFalse(any(c in path.read_bytes() for c in CANARIES), path.name)
             self.assertEqual(list((d / 'home' / 'work').iterdir()), [], 'workspace not cleaned up')
+            self.assertIn('no Blender scene', done.stdout)
+
+    @unittest.skipUnless(studio.find_blender(None), 'Blender not installed')
+    def test_demo_with_blender_scene(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            env = dict(os.environ, STUDIO_HOME=str(d / 'home'))
+            done = subprocess.run([sys.executable, '-I', '-B', str(APP / 'studio' / 'studio.py'), 'demo',
+                                   '--engine', 'truth', '--out', str(d / 'out'), '--threads', '2'],
+                                  env=env, capture_output=True, text=True, timeout=900)
+            self.assertEqual(done.returncode, 0, done.stdout[-800:] + done.stderr[-800:])
+            (result,) = (d / 'out').iterdir()
+            self.assertTrue((result / 'Demo.blend').is_file())
+            self.assertIn('Blender scene Demo.blend', done.stdout)
+            report = json.loads((result / 'report.json').read_text())
+            self.assertEqual(report['scene']['status'], 'ok')
+            self.assertLess(report['scene']['checks']['max_vertex_displacement_mm'], 0.01)
 
 
 if __name__ == '__main__':
