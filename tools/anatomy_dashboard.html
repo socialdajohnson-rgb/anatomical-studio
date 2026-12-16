@@ -153,22 +153,35 @@ void main(){ vW=aPos; vN=aNrm; gl_Position=uVP*vec4(aPos,1.0); }`;
 const MESH_FS = `#version 300 es
 precision highp float;
 in vec3 vW; in vec3 vN;
-uniform vec3 uColor, uPlane, uCut, uEye; uniform float uAlpha, uHi; uniform int uPick; uniform vec4 uId;
+uniform vec3 uColor, uPlane, uCut, uEye, uKey, uFill; uniform float uAlpha, uHi, uGhost; uniform int uPick; uniform vec4 uId;
 out vec4 o;
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
 void main(){
   vec3 d=(vW-uPlane)*uCut; if(max(d.x,max(d.y,d.z))>0.0) discard;
   if(uPick==1){ o=uId; return; }
   vec3 n=normalize(vN); bool front=gl_FrontFacing; if(!front) n=-n;
   vec3 v=normalize(uEye-vW);
-  vec3 L=normalize(v+vec3(0.0,0.0,0.7));
-  float diff=max(dot(n,L),0.0), hemi=0.5+0.5*n.z;
-  float spec=pow(max(dot(n,normalize(L+v)),0.0),40.0)*0.22;
-  float rim=pow(1.0-max(dot(n,v),0.0),3.0)*0.3;
-  vec3 c=uColor*(0.22+0.20*hemi+0.70*diff)+vec3(spec)+uColor*rim;
-  if(!front) c*=0.5;
-  c=mix(c,vec3(1.0,0.85,0.35),uHi*0.45);
-  o=vec4(pow(max(c,0.0),vec3(1.0/2.2)),uAlpha);
+  float ndv=max(dot(n,v),0.0), fres=pow(1.0-ndv,3.0);
+  float key=max(dot(n,uKey),0.0);
+  float fill=max((dot(n,uFill)+0.35)/1.35,0.0);
+  vec3 sky=mix(vec3(0.10,0.09,0.10),vec3(0.26,0.29,0.34),0.5+0.5*n.z);
+  vec3 c=uColor*(sky+key*vec3(1.05,0.98,0.90)*1.05+fill*vec3(0.45,0.55,0.72)*0.35);
+  float spec=pow(max(dot(n,normalize(uKey+v)),0.0),56.0)*0.35+pow(max(dot(n,normalize(uKey+v)),0.0),12.0)*0.06;
+  c+=vec3(spec)*(front?1.0:0.0);
+  c+=mix(uColor,vec3(0.75,0.85,1.0),0.5)*fres*0.35;
+  if(!front) c=uColor*0.28+vec3(0.02);
+  c=mix(c,vec3(1.0,0.82,0.35),uHi*(0.25+0.5*fres));
+  float a=uAlpha;
+  if(uGhost>0.5){ c=mix(vec3(0.75,0.80,0.88),uColor,0.4)*(0.35+0.9*fres); a=clamp(uAlpha*(0.25+2.2*fres),0.0,0.9); }
+  else if(a<0.999) a=clamp(a+(1.0-a)*fres*0.6*min(1.0,a*4.0),0.0,1.0);
+  o=vec4(pow(aces(c*1.1),vec3(1.0/2.2)),a);
 }`;
+const BG_VS = `#version 300 es
+out vec2 vP; void main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); vP=p; gl_Position=vec4(p*2.0-1.0,0.0,1.0); }`;
+const BG_FS = `#version 300 es
+precision highp float; in vec2 vP; out vec4 o;
+void main(){ vec3 top=vec3(0.16,0.18,0.21), bot=vec3(0.045,0.05,0.06);
+  vec3 c=mix(bot,top,smoothstep(0.0,1.0,vP.y)); float vig=1.0-0.35*dot(vP-0.5,vP-0.5); o=vec4(c*vig,1.0); }`;
 const PLANE_VS = `#version 300 es
 layout(location=0) in vec2 aUV;
 uniform int uAxis; uniform float uPos; uniform vec3 uMin, uMax; uniform mat4 uVP; out vec3 vW;
@@ -214,18 +227,22 @@ function program(vs, fs) {
   for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name.replace('[0]', '')] = gl.getUniformLocation(p, name); }
   return { p, u };
 }
-const meshProg = program(MESH_VS, MESH_FS), planeProg = program(PLANE_VS, PLANE_FS);
+const meshProg = program(MESH_VS, MESH_FS), planeProg = program(PLANE_VS, PLANE_FS), bgProg = program(BG_VS, BG_FS);
+const bgVAO = gl.createVertexArray();
 
 // ---------- scene state ----------
 const VOL = META.volume, [BMIN, BMAX] = VOL.bounds;
-const CENTRE = BMIN.map((v, i) => (v + BMAX[i]) / 2), RADIUS = Math.hypot(...sub(BMAX, BMIN)) / 2;
+const CENTRE = BMIN.map((v, i) => (v + BMAX[i]) / 2);
+// Frame the camera on the body outline when there is one, not on the air around it.
+const FRAME = META.objects.find(o => o.kind === 'body') || { centre: CENTRE, size: sub(BMAX, BMIN) };
+const RADIUS = Math.hypot(...FRAME.size) / 2, VIEW_CENTRE = FRAME.centre;
 const S = { organ: 1, interior: 1, skin: 0.15, tissue: 0.75, window: 450, level: 40, tint: 0.3, planeAlpha: 1,
   planes: [0, 1, 2].map(a => ({ show: a === 2, pos: CENTRE[a], cut: a === 2 ? 1 : 0 })), selected: -1 };
 const FOV = 0.52;
 // Distance at which the whole scan fits the canvas, whatever its shape.
 const fitDist = () => RADIUS * 1.08 / (Math.tan(FOV / 2) * Math.min(1, canvas.clientWidth / Math.max(canvas.clientHeight, 1)));
-const CAM = { target: CENTRE.slice(), dist: 0, yaw: 0, pitch: 0.12 };
-const VIEWS = { front: [0, 0.12], back: [Math.PI, 0.12], right: [Math.PI / 2, 0.1], left: [-Math.PI / 2, 0.1], top: [0, 1.5], three: [-0.6, 0.45] };
+const CAM = { target: VIEW_CENTRE.slice(), dist: 0, yaw: -0.6, pitch: 0.4 };
+const VIEWS = { front: [0, 0.12], back: [Math.PI, 0.12], right: [Math.PI / 2, 0.1], left: [-Math.PI / 2, 0.1], top: [0, 1.5], three: [-0.6, 0.4] };
 const groups = Object.fromEntries(META.groups.map(g => [g, { visible: true, opacity: 1 }]));
 const objects = META.objects.map((o, i) => ({ ...o, index: i, visible: true, opacity: 1 }));
 let quadVAO, ctTex, labTex, palTex, pickFBO = null;
@@ -317,6 +334,7 @@ function drawMesh(o, cam, pick) {
   if (pick) gl.uniform4f(u.uId, ((o.index + 1) & 255) / 255, ((o.index + 1) >> 8) / 255, 0, 1);
   else {
     gl.uniform3fv(u.uColor, o.colour); gl.uniform1f(u.uAlpha, alphaOf(o)); gl.uniform1f(u.uHi, o.index === S.selected ? 1 : 0);
+    gl.uniform1f(u.uGhost, o.kind === 'body' && alphaOf(o) < 0.6 ? 1 : 0);
   }
   gl.bindVertexArray(o.vao); gl.drawElements(gl.TRIANGLES, o.i_count, gl.UNSIGNED_INT, 0);
 }
@@ -341,13 +359,18 @@ function useMesh(cam, pick) {
   gl.useProgram(meshProg.p);
   gl.uniformMatrix4fv(meshProg.u.uVP, false, cam.vp);
   gl.uniform3fv(meshProg.u.uEye, cam.eye);
+  // Lights follow the camera: key from upper left and front, cool fill from the right.
+  const v = cam.view, right = [v[0], v[4], v[8]], up = [v[1], v[5], v[9]], back = [v[2], v[6], v[10]];
+  const mix3 = (a, b, c) => norm(right.map((_, k) => a * right[k] + b * up[k] + c * back[k]));
+  gl.uniform3fv(meshProg.u.uKey, mix3(-0.45, 0.65, 0.62)); gl.uniform3fv(meshProg.u.uFill, mix3(0.8, -0.1, 0.4));
   planeUniforms(meshProg); gl.uniform1i(meshProg.u.uPick, pick ? 1 : 0);
 }
 function render(pick) {
   const cam = camera(); frameMats = cam;
   gl.viewport(0, 0, canvas.width, canvas.height);
-  gl.clearColor(pick ? 0 : 0.10, pick ? 0 : 0.11, pick ? 0 : 0.125, pick ? 0 : 1);
+  gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  if (!pick) { gl.disable(gl.DEPTH_TEST); gl.useProgram(bgProg.p); gl.bindVertexArray(bgVAO); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
   const items = [];
   for (const o of objects) {
@@ -382,7 +405,7 @@ const ORI = [['R', [1, 0, 0]], ['L', [-1, 0, 0]], ['A', [0, 1, 0]], ['P', [0, -1
 const oriEls = ORI.map(([t]) => { const e = document.createElement('div'); e.className = 'ori'; e.textContent = t; $('main').appendChild(e); return e; });
 function orientationLabels(cam) {
   ORI.forEach(([, d], i) => {
-    const p = project(cam.vp, CENTRE.map((c, k) => c + d[k] * RADIUS * 0.95));
+    const p = project(cam.vp, VIEW_CENTRE.map((c, k) => c + d[k] * RADIUS * 0.95));
     const el = oriEls[i];
     if (!p || Math.abs(p[0]) > 0.97 || Math.abs(p[1]) > 0.97) { el.style.display = 'none'; return; }
     el.style.display = 'block';
@@ -483,7 +506,7 @@ document.querySelectorAll('[data-win]').forEach(b => b.addEventListener('click',
   for (const [el, v] of [[winEl, w], [levEl, l]]) { el.value = v; el.dispatchEvent(new Event('input')); }
 }));
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
-  [CAM.yaw, CAM.pitch] = VIEWS[b.dataset.view]; CAM.target = CENTRE.slice(); CAM.dist = fitDist(); redraw();
+  [CAM.yaw, CAM.pitch] = VIEWS[b.dataset.view]; CAM.target = VIEW_CENTRE.slice(); CAM.dist = fitDist(); redraw();
 }));
 $('#shot').addEventListener('click', () => {
   render(false);

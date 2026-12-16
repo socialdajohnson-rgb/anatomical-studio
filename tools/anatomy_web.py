@@ -70,7 +70,8 @@ def pack_meshes(run, records, label_of):
         objects.append(dict(name=name, label=pal.pretty(name), group=pal.group(name), colour=pal.colour(name),
                             kind=kind, parent=r.get('parent'), flags=r['flags'], label_index=label_of.get(name),
                             v_off=v_off, v_count=len(q), i_off=i_off, i_count=len(idx),
-                            centre=((d['v'].min(0) + d['v'].max(0)) / 2).round(2).tolist()))
+                            centre=((d['v'].min(0) + d['v'].max(0)) / 2).round(2).tolist(),
+                            size=(d['v'].max(0) - d['v'].min(0)).round(2).tolist()))
     return bytes(blob), objects, lo.tolist(), span.tolist()
 
 
@@ -109,7 +110,7 @@ def main():
     dest.mkdir(exist_ok=True)
     out = dest / f'Anatomy-{case}.html'
     out.write_text(html)
-    report = dict(file=out.name, bytes=out.stat().st_size, sha256=hashlib.sha256(out.read_bytes()).hexdigest(),
+    report = dict(template_sha256=hashlib.sha256(TEMPLATE.read_bytes()).hexdigest(), file=out.name, bytes=out.stat().st_size, sha256=hashlib.sha256(out.read_bytes()).hexdigest(),
                   objects=len(objects), triangles=sum(o['i_count'] for o in objects) // 3,
                   volume_xyz=vol['shape_xyz'], in_plane_factor=vol['factor'])
     (dest / 'dashboard.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
