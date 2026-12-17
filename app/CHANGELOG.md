@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.1
+
+- Clarify which release ZIP to download and how to open the Mac launcher.
+- Add `./Start.command setup` for Terminal installation and show clearer setup errors.
+- Retry interrupted downloads and reuse verified packages and model archives on retry.
+- Correct the macOS sandbox so scan workers can write only to their workspace, apart from `/dev/null`.
+- Allow Apple silicon users to opt in to Metal segmentation. CPU remains the default.
+
 ## 0.9.0 (16 December 2026)
 
 First combined release.

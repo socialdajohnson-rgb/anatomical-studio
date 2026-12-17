@@ -107,8 +107,7 @@ def packages_mac(home):
     subprocess.run(pip + ['install', '--no-index', '--no-cache-dir', '--no-deps', '--no-compile',
                           '--only-binary=:all:', '--quiet', *map(str, files)], check=True)
     subprocess.run(pip + ['check'], check=True)
-    for item in wheels:
-        (cache / item['file']).unlink(missing_ok=True)
+    return files
 
 
 def stage_model(archive, model, dest):
@@ -170,8 +169,9 @@ def install(home, wheels=None, models_from=None):
     if shutil.disk_usage(home).free < 8 * 1024**3:
         raise SystemExit('Setup needs about 8 GB free.')
     say('1 of 3   Installing pinned packages' + (' from local wheel folders' if wheels else ' (download, about 1 GB)'))
+    cached_wheels = []
     if sys.platform == 'darwin':
-        packages_mac(home)
+        cached_wheels = packages_mac(home)
     else:
         packages_linux(home, wheels)
     say('2 of 3   Preparing segmentation models' + ('' if models_from else ' (download, about 1.3 GB)'))
@@ -179,6 +179,8 @@ def install(home, wheels=None, models_from=None):
     say('3 of 3   Checking the installation')
     subprocess.run([str(runtime_python(home)), '-I', '-B', '-c', IMPORT_TEST], check=True)
     (home / 'installed').write_text(stamp() + '\n')
+    for path in cached_wheels:
+        path.unlink(missing_ok=True)
     say('Setup complete. Building scans needs no network.')
 
 
