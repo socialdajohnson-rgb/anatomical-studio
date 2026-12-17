@@ -63,7 +63,8 @@ def fetch(folder, item):
     with tempfile.TemporaryDirectory(dir=folder) as d:
         tmp = Path(d) / 'payload'
         subprocess.run(['curl', '-q', '--fail', '--silent', '--show-error', '--location', '--proto', '=https',
-                        '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '30', '--max-time', '1800',
+                        '--proto-redir', '=https', '--retry', '2', '--retry-all-errors',
+                        '--connect-timeout', '30', '--max-time', '1800',
                         '--max-filesize', str(item['size']), '-o', str(tmp), item['url']], check=True)
         if not assets.valid(tmp, item):
             raise ValueError('asset checksum')
@@ -133,6 +134,7 @@ def models(home, source):
     dest = home / 'weights-v1'
     if assets.check_models(dest):
         return
+    archives = []
     with tempfile.TemporaryDirectory(dir=home) as temp:
         staged = Path(temp) / 'weights'
         if source:
@@ -149,12 +151,14 @@ def models(home, source):
                 say(f'         model {i} of {len(assets.MODELS)}')
                 archive = fetch(cache, item)
                 stage_model(archive, item, staged)
-                archive.unlink()
+                archives.append(archive)
         if dest.exists():
             dest.rename(Path(temp) / 'old')
         staged.rename(dest)
     if not assets.check_models(dest):
         raise RuntimeError('incomplete model files')
+    for archive in archives:
+        archive.unlink()
 
 
 def install(home, wheels=None, models_from=None):

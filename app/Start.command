@@ -10,12 +10,13 @@ fail() { printf '\n%s\n' "$1" >&2; exit 1; }
 [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 14 ] || fail 'This preview needs macOS 14 or later.'
 [ -x /usr/bin/sandbox-exec ] || fail 'The required Mac network isolation tool is unavailable.'
 shasum -a 256 -c SHA256SUMS >/dev/null || fail 'Incomplete or changed download. Please get a fresh copy.'
-ROOT="$HOME/Library/Application Support/Anatomical Studio"
+ROOT="${STUDIO_HOME:-$HOME/Library/Application Support/Anatomical Studio}"
 [ ! -L "$ROOT" ] || fail 'Choose a local installation.'
 mkdir -p "$ROOT"
 [ -O "$ROOT" ] || fail 'Cannot confirm the local app folder owner.'
 chmod 700 "$ROOT"
 cd "$ROOT"
+ROOT="$PWD"
 
 export PYTHONNOUSERSITE=1
 unset PYTHONHOME PYTHONPATH
@@ -42,4 +43,7 @@ if ! { [ -x "$PY" ] && "$PY" -I -B "$APP/setup/install.py" "$ROOT" --check; }; t
   echo 'Setup complete. No more downloads are needed for this version.'
 fi
 export STUDIO_HOME="$ROOT"
+if [ "$#" -gt 0 ]; then
+  exec "$PY" -I -B "$APP/studio/studio.py" "$@"
+fi
 exec "$PY" -I -B "$APP/mac/dialogs.py"

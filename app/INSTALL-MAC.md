@@ -69,8 +69,8 @@ installation works.
    are searched.
 3. If the folder holds several series, pick one. The one with the most slices is usually best.
    Series that cannot be built are listed in the Terminal window with the reason.
-4. Wait. Segmentation takes roughly 5 to 45 minutes on the CPU; longer scans take longest. Keep
-   the Mac awake and plugged in. Press Control-C in the Terminal window to cancel.
+4. Wait. Segmentation time depends on the size of the scan and the device. Keep the Mac awake
+   and plugged in. Press Control-C in the Terminal window to cancel.
 5. Click **Open viewer** or **Show folder**.
 
 ## Where the results go
@@ -133,6 +133,10 @@ Move the `AnatomicalStudio-0.9.0` folder and
 
 ## For Terminal users
 
+To try the Apple GPU through Metal, run `STUDIO_DEVICE=mps ./Start.command`. The Terminal shows
+which device is in use. A fabricated scan was verified on an Apple M5. If Metal is unavailable
+or a scan runs out of shared memory, retry with `STUDIO_DEVICE=cpu ./Start.command`.
+
 After setup, the same commands as on Linux are available:
 
 ```bash
@@ -140,5 +144,5 @@ cd ~/Downloads/AnatomicalStudio-0.9.0
 PY="$HOME/Library/Application Support/Anatomical Studio/cpython-3.12.16/python/bin/python3.12"
 "$PY" -I studio/studio.py doctor
 "$PY" -I studio/studio.py list ~/CT/disc
-"$PY" -I studio/studio.py build ~/CT/disc --series 3 --name Chest --render
+"$PY" -I studio/studio.py build ~/CT/disc --series 3 --name Chest --render --device mps
 ```

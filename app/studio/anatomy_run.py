@@ -24,6 +24,10 @@ SIX = ndimage.generate_binary_structure(3, 1)
 BODY_HU = -500  # air/tissue boundary for the body outline
 
 
+class MPSUnavailable(RuntimeError):
+    pass
+
+
 def _save(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
 
@@ -97,7 +101,7 @@ def unlabelled_bone(hu, labels, body, spacing_xyz, min_ml=1.0):
     return np.isin(lab, [i + 1 for i in range(n) if sizes[i] >= min_ml])
 
 
-def stage_segment(run, engine):
+def stage_segment(run, engine, device='cpu'):
     img, info = scan_core._scan(run)
     hu = np.asarray(img.dataobj).transpose(2, 1, 0)
     if engine == 'truth':
@@ -108,7 +112,7 @@ def stage_segment(run, engine):
             labels[truth[name]] = i
         table = {i: n for i, n in enumerate(names, 1)}
     elif engine == 'totalseg':
-        labels, table = _totalseg_all(img)
+        labels, table = _totalseg_all(img, device)
     else:
         raise ValueError(engine)
     if labels.shape != hu.shape or not labels.any():
@@ -116,7 +120,8 @@ def stage_segment(run, engine):
     dest = run / '02-segment'
     dest.mkdir()
     np.save(dest / 'model_labels.npy', labels)
-    _save(dest / 'model_labels.json', dict(engine=engine, table={str(k): v for k, v in table.items()}))
+    _save(dest / 'model_labels.json', dict(engine=engine, device=device if engine == 'totalseg' else None,
+                                          table={str(k): v for k, v in table.items()}))
     return stage_refine(run)
 
 
@@ -130,7 +135,7 @@ def stage_refine(run):
         old[old == BONE_LABEL] = 0
         meta = json.loads((dest / 'labels.json').read_text())
         np.save(dest / 'model_labels.npy', old)
-        _save(dest / 'model_labels.json', dict(engine=meta['engine'], table={
+        _save(dest / 'model_labels.json', dict(engine=meta['engine'], device=meta.get('device'), table={
             k: v for k, v in meta['table'].items() if int(k) != BONE_LABEL}))
     labels = np.load(dest / 'model_labels.npy')
     model = json.loads((dest / 'model_labels.json').read_text())
@@ -146,14 +151,17 @@ def stage_refine(run):
     present = {int(i): table[int(i)] for i in np.unique(labels) if i}
     np.save(dest / 'labels.npy', labels)
     np.save(dest / 'body.npy', body)
-    _save(dest / 'labels.json', dict(engine=engine, table={str(k): v for k, v in present.items()},
+    _save(dest / 'labels.json', dict(engine=engine, device=model.get('device'),
+                                     table={str(k): v for k, v in present.items()},
                                      not_found=sorted(set(table.values()) - set(present.values()))))
     return dict(engine=engine, structures=len(present))
 
 
-def _totalseg_all(img):
+def _totalseg_all(img, device):
     import os
     import torch
+    if device == 'mps' and not torch.backends.mps.is_available():
+        raise MPSUnavailable
     cfg = Path(os.environ['TOTALSEG_HOME_DIR']) / 'config.json'
     cfg.parent.mkdir(exist_ok=True)
     cfg.write_text(json.dumps(dict(send_usage_stats=False, prediction_counter=0, totalseg_id='offline')))
@@ -162,7 +170,7 @@ def _totalseg_all(img):
     allowed = [np.dtype, (np._core.multiarray.scalar, 'numpy.core.multiarray.scalar'),
                np.dtypes.Float64DType, np.dtypes.Float32DType]
     with torch.serialization.safe_globals(allowed):
-        out = totalsegmentator(img, output=None, task='total', ml=True, device='cpu', nr_thr_resamp=2,
+        out = totalsegmentator(img, output=None, task='total', ml=True, device=device, nr_thr_resamp=2,
                                nr_thr_saving=1, quiet=True)
     if out.shape != img.shape or not np.allclose(out.affine, img.affine, atol=1e-4, rtol=0):
         raise ValueError('segmentation frame mismatch')
