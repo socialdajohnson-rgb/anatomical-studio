@@ -24,7 +24,7 @@ process, wrapped by `boxed()`:
 | Platform | Isolation | Writes allowed |
 |---|---|---|
 | Linux | `bwrap --unshare-net --unshare-ipc --unshare-pid`, root read-only | the build workspace only |
-| macOS | `sandbox-exec` profile: deny network*, deny writes to the input folder | workspace (profile allows others; untested) |
+| macOS | `sandbox-exec` profile: deny networking except Unix sockets and deny file writes by default | workspace and `/dev/null` |
 | Linux fallback | `unshare --user --net` | not confined (reported by `doctor`) |
 
 The worker refuses to run if it can see any network interface but loopback (Linux) or can open a

@@ -63,7 +63,8 @@ def fetch(folder, item):
     with tempfile.TemporaryDirectory(dir=folder) as d:
         tmp = Path(d) / 'payload'
         subprocess.run(['curl', '-q', '--fail', '--silent', '--show-error', '--location', '--proto', '=https',
-                        '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '30', '--max-time', '1800',
+                        '--proto-redir', '=https', '--retry', '2', '--retry-all-errors',
+                        '--connect-timeout', '30', '--max-time', '1800',
                         '--max-filesize', str(item['size']), '-o', str(tmp), item['url']], check=True)
         if not assets.valid(tmp, item):
             raise ValueError('asset checksum')
@@ -106,8 +107,7 @@ def packages_mac(home):
     subprocess.run(pip + ['install', '--no-index', '--no-cache-dir', '--no-deps', '--no-compile',
                           '--only-binary=:all:', '--quiet', *map(str, files)], check=True)
     subprocess.run(pip + ['check'], check=True)
-    for item in wheels:
-        (cache / item['file']).unlink(missing_ok=True)
+    return files
 
 
 def stage_model(archive, model, dest):
@@ -133,6 +133,7 @@ def models(home, source):
     dest = home / 'weights-v1'
     if assets.check_models(dest):
         return
+    archives = []
     with tempfile.TemporaryDirectory(dir=home) as temp:
         staged = Path(temp) / 'weights'
         if source:
@@ -149,12 +150,14 @@ def models(home, source):
                 say(f'         model {i} of {len(assets.MODELS)}')
                 archive = fetch(cache, item)
                 stage_model(archive, item, staged)
-                archive.unlink()
+                archives.append(archive)
         if dest.exists():
             dest.rename(Path(temp) / 'old')
         staged.rename(dest)
     if not assets.check_models(dest):
         raise RuntimeError('incomplete model files')
+    for archive in archives:
+        archive.unlink()
 
 
 def install(home, wheels=None, models_from=None):
@@ -166,8 +169,9 @@ def install(home, wheels=None, models_from=None):
     if shutil.disk_usage(home).free < 8 * 1024**3:
         raise SystemExit('Setup needs about 8 GB free.')
     say('1 of 3   Installing pinned packages' + (' from local wheel folders' if wheels else ' (download, about 1 GB)'))
+    cached_wheels = []
     if sys.platform == 'darwin':
-        packages_mac(home)
+        cached_wheels = packages_mac(home)
     else:
         packages_linux(home, wheels)
     say('2 of 3   Preparing segmentation models' + ('' if models_from else ' (download, about 1.3 GB)'))
@@ -175,6 +179,8 @@ def install(home, wheels=None, models_from=None):
     say('3 of 3   Checking the installation')
     subprocess.run([str(runtime_python(home)), '-I', '-B', '-c', IMPORT_TEST], check=True)
     (home / 'installed').write_text(stamp() + '\n')
+    for path in cached_wheels:
+        path.unlink(missing_ok=True)
     say('Setup complete. Building scans needs no network.')
 
 

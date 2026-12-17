@@ -38,15 +38,17 @@ MAC_PROFILE = """(version 1)
 (allow default)
 (deny network*)
 (allow network* (local unix-socket) (remote unix-socket))
-(deny file-write* (subpath (param "INPUT")))
+(deny file-write*)
 (allow file-write* (subpath (param "WORK")))
+(allow file-write-data (literal "/dev/null"))
 """
 LABELS = {'fixture': 'Making a fabricated test scan', 'list': 'Reading series headers',
           'import': 'Checking the selection and decoding slices',
-          'segment': 'Segmenting on the CPU (often 10-40 minutes)', 'meshes': 'Building 3D surfaces',
+          'segment': 'Segmenting', 'meshes': 'Building 3D surfaces',
           'interior': 'Building intensity layers', 'viewer': 'Writing the offline viewer',
           'atlas': 'Preparing section textures', 'refine': 'Outlining the body and unlabelled bone', 'build': 'Building the Blender scene',
           'verify': 'Reopening and checking the scene', 'render': 'Rendering preview images'}
+SEGMENT_LABELS = {'cpu': 'Segmenting on the CPU', 'mps': 'Segmenting on the Apple GPU (Metal)'}
 TIMEOUT = dict(segment=4 * 3600, render=3600)
 MIN_FREE = 12 * 1024**3
 BLENDER_MIN = (4, 2)
@@ -131,9 +133,7 @@ def boxed(cmd, work, inputs=(), method=None):
     if method == 'unshare':
         return ['unshare', '--user', '--map-root-user', '--net', '--'] + cmd
     if method == 'sandbox-exec':
-        source = str(inputs[0]) if inputs else str(work / 'unused')
-        return ['/usr/bin/sandbox-exec', '-D', 'INPUT=' + source, '-D', 'WORK=' + str(work),
-                '-p', MAC_PROFILE] + cmd
+        return ['/usr/bin/sandbox-exec', '-D', 'WORK=' + str(work.resolve()), '-p', MAC_PROFILE] + cmd
     raise Stopped('No network isolation is available. Linux: install bubblewrap (bwrap). '
                   'See README, "Isolation".')
 
@@ -202,8 +202,9 @@ class Session:
             (self.work / '.keep').touch()
             say(f'   Workspace kept: {self.work}  (contains the decoded scan; delete it when done)')
 
-    def _go(self, name, cmd, inputs=(), stdin=None, timeout=None):
-        say('   ' + LABELS[name] + '...')
+    def _go(self, name, cmd, inputs=(), stdin=None, timeout=None, *, label=None):
+        label = label or LABELS[name]
+        say('   ' + label + '...')
         t = time.monotonic()
         log = (self.logs / f'{name}.log').open('wb')
         cmd = boxed(cmd, self.work, inputs, self.method)
@@ -214,22 +215,24 @@ class Session:
         except (subprocess.TimeoutExpired, KeyboardInterrupt):
             os.killpg(proc.pid, 9)
             proc.wait()
-            raise Stopped(f'Stopped while {LABELS[name].lower()} (timed out or cancelled).') from None
+            raise Stopped(f'Stopped while {label.lower()} (timed out or cancelled).') from None
         finally:
             log.close()
         self.timings[name] = round(time.monotonic() - t, 1)
         if proc.returncode:
             reason = [ln for ln in (self.logs / f'{name}.log').read_text(errors='replace').splitlines()
                       if ln.startswith('stage failed')]
-            raise Stopped(f'Stopped while {LABELS[name].lower()}: {reason[-1][14:] if reason else "error"}. '
+            if name == 'segment' and reason and reason[-1] == 'stage failed: MPSUnavailable':
+                raise Stopped('The Apple GPU is unavailable. Try again with --device cpu or STUDIO_DEVICE=cpu.')
+            raise Stopped(f'Stopped while {label.lower()}: {reason[-1][14:] if reason else "error"}. '
                           'Check free space and memory; see README, "Troubleshooting".')
         lines = [ln for ln in out.decode(errors='replace').splitlines() if ln.startswith('{')]
         return json.loads(lines[-1]) if lines else {}
 
-    def py(self, job, inputs=(), **request):
+    def py(self, job, inputs=(), *, label=None, **request):
         request = dict(job=job, run=str(self.run), **request)
         cmd = [sys.executable, '-I', '-B', str(HERE / 'worker.py')]
-        return self._go(job, cmd, inputs, json.dumps(request).encode() + b'\n')
+        return self._go(job, cmd, inputs, json.dumps(request).encode() + b'\n', label=label)
 
     def blender(self, binary, mode):
         cmd = [str(binary), '-b', '--factory-startup', '--disable-autoexec', '--offline-mode',
@@ -353,6 +356,11 @@ def build(args, demo=False):
     if not NAME.fullmatch(name):
         raise Stopped('--name: 1-64 letters, digits, - or _ (it appears in file names).')
     engine = getattr(args, 'engine', 'totalseg')
+    device = args.device or os.environ.get('STUDIO_DEVICE', 'cpu')
+    if device not in SEGMENT_LABELS:
+        raise Stopped('Choose cpu or mps for STUDIO_DEVICE.')
+    if engine == 'totalseg' and device == 'mps' and not DARWIN:
+        raise Stopped('Metal segmentation requires macOS. Use --device cpu.')
     if engine == 'totalseg' and not assets.check_models(weights_dir(home)):
         raise Stopped('Segmentation models are missing or changed. Run setup again (see README).')
     blender = None if args.no_blender else find_blender(args.blender)
@@ -384,9 +392,8 @@ def build(args, demo=False):
         (s.run / 'case.json').write_text(json.dumps(dict(name=name, kind=kind, source=source)))
         (s.run / 'intake.json').write_text(json.dumps(dict(row={k: v for k, v in row.items() if k != 'token'},
                                                            notes=notes)))
-        if engine == 'truth':
-            say('   (truth engine: using the fabricated shapes instead of the model)')
-        s.py('segment', engine=engine)
+        label = SEGMENT_LABELS[device] if engine == 'totalseg' else 'Using the fabricated shapes instead of the model'
+        s.py('segment', engine=engine, device=device, label=label)
         result = finish(s, blender, args.render, notes, row, engine)
         dest = deliver(s, result, out)
         ok = True
@@ -422,7 +429,8 @@ def finish(s, blender, render, notes, row, engine):
                 case=json.loads((s.run / 'case.json').read_text()),
                 series=dict(slices=row['slices'], matrix=row['matrix'], pixel_mm=row['spacing_mm'],
                             length_mm=row['length_mm']),
-                notes=notes, engine=engine, structures=len(segs['table']), not_found=len(segs['not_found']),
+                notes=notes, engine=engine, device=segs.get('device'),
+                structures=len(segs['table']), not_found=len(segs['not_found']),
                 failed_surfaces=failed, viewer=dict(objects=viewer['objects'], triangles=viewer['triangles'],
                                                     bytes=viewer['bytes'], sha256=viewer['sha256']),
                 scene=scene, seconds=s.timings, isolation=s.method or 'none (STUDIO_UNISOLATED=1)',
@@ -533,16 +541,19 @@ def main(argv=None):
     out.add_argument('--render', action='store_true', help='also render preview images in Blender (slow)')
     out.add_argument('--keep-work', action='store_true',
                      help='keep the workspace (decoded scan and masks) for `studio rebuild`')
+    segmentation = argparse.ArgumentParser(add_help=False)
+    segmentation.add_argument('--device', choices=SEGMENT_LABELS,
+                              help='segmentation device: CPU or Apple GPU (default: STUDIO_DEVICE or cpu)')
     d = sub.add_parser('doctor', parents=[common], help='check the installation')
     d.add_argument('--blender')
     sub.add_parser('list', parents=[common], help='list CT series in a folder').add_argument('folder')
-    b = sub.add_parser('build', parents=[common, out], help='build one series')
+    b = sub.add_parser('build', parents=[common, out, segmentation], help='build one series')
     b.add_argument('folder')
     b.add_argument('--series', type=int, help='series number from `studio list`')
     b.add_argument('--name', help='short name used in titles and file names (default Scan)')
     b.add_argument('--public-source', metavar='CREDIT',
                    help='for public datasets: credit line shown in the viewer (marks the build as public)')
-    m = sub.add_parser('demo', parents=[common, out], help='fabricated test scan through the whole chain')
+    m = sub.add_parser('demo', parents=[common, out, segmentation], help='fabricated test scan through the whole chain')
     m.add_argument('--engine', choices=('totalseg', 'truth'), default='totalseg',
                    help='truth: skip the model and use the fabricated shapes (fast smoke test)')
     m.add_argument('--name')

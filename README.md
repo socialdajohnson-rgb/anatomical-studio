@@ -19,8 +19,8 @@ Claude or Codex install it for you), and exploring your model.
 
 | | |
 |---|---|
-| **Download** | [AnatomicalStudio-0.9.0.zip](https://github.com/socialdajohnson-rgb/anatomical-studio/releases/download/v0.9.0/AnatomicalStudio-0.9.0.zip) (no account needed) · [all releases](https://github.com/socialdajohnson-rgb/anatomical-studio/releases) |
-| **Mac** (Apple silicon) | [Mac install guide](app/INSTALL-MAC.md): double-click to install. *Preview: not yet tested on a real Mac.* |
+| **Download** | Get `AnatomicalStudio-0.9.1.zip` under **Assets** on the [official Releases page](https://github.com/socialdajohnson-rgb/anatomical-studio/releases). GitHub lists separate **Source code** archives for developers. |
+| **Mac** (Apple silicon) | [Mac install guide](app/INSTALL-MAC.md) for the 0.9.1 preview. |
 | **Linux** | [Linux guide](app/README.md): three commands |
 | **Windows** | Not yet. [Help wanted!](CONTRIBUTING.md) |
 | **Cost** | Free and open source |
@@ -51,8 +51,9 @@ telling us what was confusing helps a lot. See [CONTRIBUTING.md](CONTRIBUTING.md
 1. Reads one CT series from a folder of DICOM files (for example, a copied hospital disc) and
    checks it.
 2. Finds up to 117 structures (organs, bones, vessels, muscles) with
-   [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) on the CPU, plus the skin
-   outline and any unlabelled bone.
+   [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) on the CPU by default, plus
+   the skin outline and any unlabelled bone. The [Mac guide](app/INSTALL-MAC.md#for-terminal-users)
+   shows how to try the Apple GPU.
 3. Builds smooth 3D surfaces in true position and scale, and section planes that show the CT.
 4. Writes a single-file offline viewer and, if Blender is installed, an editable Blender scene,
    then reopens it to check it.
@@ -62,6 +63,8 @@ with head, and legs and feet: see [evidence/release-0.9.0.md](evidence/release-0
 [app/docs/ENGINEERING.md](app/docs/ENGINEERING.md).
 
 ## For developers
+
+On Linux:
 
 ```bash
 cd app

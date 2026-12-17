@@ -46,15 +46,16 @@ Only **CT** scans work for now (not MRI, ultrasound or X-ray). Scans of any part
 ## Step 1: Download
 
 1. Go to the **[download page](https://github.com/socialdajohnson-rgb/anatomical-studio/releases)**.
-2. Under the newest version, click **AnatomicalStudio-0.9.0.zip** (in the "Assets" list).
+2. Under **Anatomical Studio 0.9.1**, open **Assets** and click **AnatomicalStudio-0.9.1.zip**.
+   GitHub's separate **Source code (zip)** archive does not contain the files needed by the launcher.
 3. Your browser saves it, usually in your **Downloads** folder.
-4. Double-click the zip file to unpack it. You get a folder called **AnatomicalStudio-0.9.0**.
+4. Double-click the zip file to unpack it. You get a folder called **AnatomicalStudio-0.9.1**.
 
 ## Step 2: Set it up (once)
 
-**On a Mac:** follow [the Mac guide](app/INSTALL-MAC.md). In short: double-click
-**Start.command**. The first time, macOS will block it because the app isn't from the App Store;
-the guide shows exactly how to allow it. Then click **Install** and wait.
+**On a Mac:** double-click **Start.command** in the unpacked folder. If macOS blocks it because
+the developer cannot be verified, follow [the Mac guide](app/INSTALL-MAC.md#3-open-the-launcher).
+Click **Install** when prompted, then use **Test** to make a model from fabricated shapes.
 
 **On Linux:** open a terminal in the folder and run:
 
@@ -119,7 +120,7 @@ can read instructions and run the commands, and explain what they're doing as th
 are separate products from other companies and may need an account or a subscription.
 
 1. Install the assistant by following its own instructions.
-2. Open it **in the AnatomicalStudio-0.9.0 folder** you unpacked.
+2. Open it **in the AnatomicalStudio-0.9.1 folder** you unpacked.
 3. Copy and paste this message to it:
 
 ```text

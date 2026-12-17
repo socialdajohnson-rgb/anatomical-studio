@@ -4,8 +4,8 @@ Anatomical Studio turns a CT scan (a folder of DICOM files, for example copied f
 CD) into a 3D model you can explore in your browser and edit in Blender. Everything runs on
 your Mac; the scan never leaves it.
 
-> **Preview status.** Release 0.9.0 was built and tested on Linux. The Mac launcher, packages
-> and network isolation are included, but they have not yet been run on a real Mac. If a step
+> **Mac preview.** Use 0.9.1. The installer and fabricated-scan demo were tested on an Apple M5
+> with macOS 27.2.1. The first-time Finder security prompt was not part of that test. If a step
 > below fails, note the message and the step number.
 
 ## What you need
@@ -13,7 +13,7 @@ your Mac; the scan never leaves it.
 | | |
 |---|---|
 | Mac | Apple silicon (M1, M2, M3, M4 or later). Intel Macs are not supported. |
-| macOS | 14 (Sonoma) or later. Check with  > About This Mac. |
+| macOS | 14 (Sonoma) or later. Check in **Apple menu > About This Mac**. |
 | Memory | 16 GB minimum; 32 GB for long scans (whole legs, chest to pelvis). |
 | Disk | 25 GB free. |
 | Internet | Only for the one-time setup (about 1.8 GB). Building scans is offline. |
@@ -25,34 +25,31 @@ Download Blender for **macOS Apple Silicon** from blender.org, open the `.dmg`, 
 **Blender** into **Applications**. Anatomical Studio looks for it at
 `/Applications/Blender.app`. Without Blender you still get the browser viewer.
 
-## 2. Unzip
+## 2. Download and unzip
 
-Double-click `AnatomicalStudio-0.9.0.zip` in Downloads. You get a folder
-`AnatomicalStudio-0.9.0`. You can move it anywhere, for example into your home folder.
+On the [official Releases page](https://github.com/socialdajohnson-rgb/anatomical-studio/releases),
+open **Assets** under **Anatomical Studio 0.9.1** and download `AnatomicalStudio-0.9.1.zip`.
+GitHub also lists **Source code (zip)**. That archive is for developers and lacks the launcher
+checksums. Double-click `AnatomicalStudio-0.9.1.zip` in Downloads to unpack it.
 
-## 3. Allow the launcher to open (first time only)
+## 3. Open the launcher
 
-The app is not signed by Apple, so macOS blocks it the first time.
+In the unpacked `AnatomicalStudio-0.9.1` folder, double-click **Start.command**. If Terminal opens,
+continue to setup.
 
-1. Double-click **Start.command** in the folder. macOS says it cannot verify the app. Click
-   **Done** (or **Cancel**). Do not move it to the Bin.
-2. Open  > **System Settings** > **Privacy & Security**. Scroll down to the message about
-   "Start.command" and click **Open Anyway**. Confirm with your password or Touch ID.
-3. Double-click **Start.command** again and click **Open**.
-
-Alternative in Terminal (does the same thing for the whole folder):
-
-```bash
-xattr -dr com.apple.quarantine ~/Downloads/AnatomicalStudio-0.9.0
-```
+This preview is unsigned, so macOS may say it can't verify the developer. If you downloaded the
+release ZIP from the official page and trust it, dismiss the warning. Then open **System Settings >
+Privacy & Security**, scroll to the message for `Start.command`, and choose **Open Anyway**.
+Follow the prompts to confirm. See [Apple's guidance](https://support.apple.com/en-us/102445).
 
 ## 4. Setup (once, about 10 to 20 minutes)
 
 A Terminal window opens, then a dialog asks **Install the local 3D preview?** Click
-**Install**. Setup downloads a private Python runtime, 114 pinned packages and the
-segmentation models. Every file is checked against a fixed SHA-256 fingerprint, and
-everything is stored in `~/Library/Application Support/Anatomical Studio`. When it says
-**Setup complete**, the dialogs start.
+**Install**. Setup downloads a private Python runtime, 114 pinned packages and the segmentation
+models, and verifies their checksums. The app stores them in
+`~/Library/Application Support/Anatomical Studio`. When it says **Setup complete**, the dialogs
+start. If a download is interrupted, run **Start.command** again. Setup can reuse verified package
+and model downloads.
 
 ## 5. Try it with test shapes
 
@@ -69,8 +66,8 @@ installation works.
    are searched.
 3. If the folder holds several series, pick one. The one with the most slices is usually best.
    Series that cannot be built are listed in the Terminal window with the reason.
-4. Wait. Segmentation takes roughly 5 to 45 minutes on the CPU; longer scans take longest. Keep
-   the Mac awake and plugged in. Press Control-C in the Terminal window to cancel.
+4. Wait. Segmentation time depends on the size of the scan and the device. Keep the Mac awake
+   and plugged in. Press Control-C in the Terminal window to cancel.
 5. Click **Open viewer** or **Show folder**.
 
 ## Where the results go
@@ -108,10 +105,12 @@ open it to show single structures. **Save image** saves a picture.
 | Message | What to do |
 |---|---|
 | "This preview needs an Apple silicon Mac running natively." | Intel Mac, or Terminal set to open using Rosetta: Finder > Applications > Utilities > Terminal > Get Info, untick **Open using Rosetta**. |
-| "Incomplete or changed download." | A file in the folder was changed. Unzip a fresh copy. |
+| "This is a source checkout or source ZIP." | Download `AnatomicalStudio-0.9.1.zip` from **Assets**. GitHub's **Source code** archive lacks the checksum list. |
+| "Incomplete or changed download." | Unpack a fresh copy of the release ZIP. |
 | "Please free up 25 GB and try again." | Free disk space, then double-click Start.command again. |
-| "An incomplete runtime exists." | Setup was interrupted. In Finder, Go > Go to Folder, enter `~/Library/Application Support/Anatomical Studio`, move the `cpython-3.12.16` folder to the Bin, and start again. |
-| "Setup could not finish." | Usually the network dropped. Double-click Start.command to retry; finished downloads are kept. |
+| "An incomplete Python runtime exists." | In Finder, choose **Go > Go to Folder** and enter `~/Library/Application Support/Anatomical Studio`. Move `cpython-3.12.16` to the Bin and run Start.command again. |
+| "Setup is required." | Run `./Start.command setup` in Terminal, then try the original command again. |
+| "Setup could not finish." | Read the error immediately above this message in Terminal. If the network dropped, double-click Start.command to retry. Verified package and model downloads are kept when possible. |
 | "Stopped while segmenting" | Usually memory. Close other apps and retry. |
 | No Blender scene | Install Blender 4.2 or later in Applications. The viewer is complete without it. |
 | Viewer page is blank | Use a current browser with hardware acceleration on. |
@@ -127,18 +126,22 @@ is sent to its company's servers. Questions and feedback are welcome on the
 
 ## Removing it
 
-Move the `AnatomicalStudio-0.9.0` folder and
+Move the `AnatomicalStudio-0.9.1` folder and
 `~/Library/Application Support/Anatomical Studio` to the Bin. Your results in
 `~/Anatomical Studio` stay until you delete them.
 
 ## For Terminal users
 
-After setup, the same commands as on Linux are available:
+Run these commands from the unpacked folder. `setup` explicitly starts installation, `doctor`
+checks it, and `demo` builds a viewer from fabricated shapes.
 
 ```bash
-cd ~/Downloads/AnatomicalStudio-0.9.0
-PY="$HOME/Library/Application Support/Anatomical Studio/cpython-3.12.16/python/bin/python3.12"
-"$PY" -I studio/studio.py doctor
-"$PY" -I studio/studio.py list ~/CT/disc
-"$PY" -I studio/studio.py build ~/CT/disc --series 3 --name Chest --render
+cd ~/Downloads/AnatomicalStudio-0.9.1
+./Start.command setup
+./Start.command doctor
+./Start.command demo
 ```
+
+Use `./Start.command demo --device mps` to test the Apple GPU through Metal. The launcher uses
+the CPU by default. To use Metal with the launcher dialogs, run
+`STUDIO_DEVICE=mps ./Start.command` from this folder. If Metal fails, launch normally to use the CPU.

@@ -49,13 +49,13 @@ Codex) do the setup, is at
 
 ## Requirements
 
-| | Linux (tested) | macOS (untested, see below) |
+| | Linux (tested) | macOS (preview, see below) |
 |---|---|---|
 | System | x86_64, Ubuntu 24.04 or similar, bubblewrap (`bwrap`) | Apple silicon, macOS 14 or later |
 | Python | 3.12 with venv (`sudo apt install python3.12 python3.12-venv bubblewrap`) | downloaded by setup |
 | Memory | 16 GB minimum; 32 GB or more for long scans (legs, whole body) | same |
 | Disk | about 8 GB for setup, 12 GB free while building | 25 GB |
-| Time | 5 to 45 minutes per scan on the CPU (no GPU needed); long scans take longest | not measured |
+| Time | 5 to 45 minutes per scan on the CPU (no GPU needed); long scans take longest | Varies with scan size and device |
 | Blender | optional, 4.2 or newer (tested 5.3) | optional |
 
 ## Setup (once)
@@ -71,18 +71,25 @@ the six TotalSegmentator model archives from its GitHub release. Every file is c
 SHA-256 hash in `locks/` before use. Offline install from local copies:
 `./studio.sh setup --wheels DIR --models-from WEIGHTS_DIR`.
 
-macOS: see **[INSTALL-MAC.md](INSTALL-MAC.md)** for step-by-step instructions (unzip, allow the
-unsigned launcher once, double-click `Start.command`). It asks before downloading, then shows dialogs.
+macOS: see **[INSTALL-MAC.md](INSTALL-MAC.md)**. Download the named ZIP from **Assets** on the
+[official Releases page](https://github.com/socialdajohnson-rgb/anatomical-studio/releases).
+Double-click `Start.command` to set up in Finder, or run `./Start.command setup` in Terminal.
 
-Check the result with `./studio.sh doctor`.
+Check the result with `./studio.sh doctor` on Linux or `./Start.command doctor` on macOS.
 
 ## Use
+
+On Linux:
 
 ```bash
 ./studio.sh demo                      # fabricated test scan, real model: checks everything works
 ./studio.sh list ~/CT/disc            # CT series in a folder (subfolders included)
 ./studio.sh build ~/CT/disc --series 3 --name Chest
 ```
+
+On macOS, double-click `Start.command` for dialogs or use `./Start.command` in place of
+`./studio.sh` in these commands. See the [Mac guide](INSTALL-MAC.md#for-terminal-users) for
+the optional Metal GPU setting.
 
 Results appear in `~/Documents/Anatomical Studio/<name>-<date>/` on Linux and in
 `~/Anatomical Studio/<name>-<date>/` on macOS, away from iCloud-synced Documents (change with `--out`):
@@ -130,13 +137,12 @@ Bone presets). **Save image** saves a PNG.
 | `The Blender scene could not be finished` | The viewer is still complete. Check the Blender version (`doctor`). |
 | Viewer page is blank | Use a current browser with WebGL 2 enabled (hardware acceleration on). |
 
-## Platform status (0.9.0)
+## Platform status (0.9.1)
 
-- **Linux x86_64**: tested end to end on nine public CT scans (chest, breast, abdomen, male
-  and female pelvis, arms raised with head and skull, legs and feet) plus fabricated data. The online setup path (downloads)
-  uses the same pinned hashes as the tested offline install, but was not run for this release.
-- **macOS arm64**: the launcher, dialogs, pinned packages and sandbox profile are included but
-  **have not been run on a Mac**. Treat it as a preview.
+- **Linux x86_64**: 0.9.0 was tested end to end on nine public CT scans and fabricated data.
+  Those tests used an offline setup with the same pinned download hashes.
+- **macOS arm64**: the 0.9.1 installer and fabricated-scan demo were tested on an Apple M5 running
+  macOS 27.2.1. Support remains a preview.
 
 ## Help, feedback and ideas
 
